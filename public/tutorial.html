@@ -146,8 +146,13 @@
         <span class="w-9 h-9 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black flex items-center justify-center">2</span>
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="s2Title">Step 2: How to Get Website Cookies (3 Easy Methods)</h2>
-          <p class="text-xs text-slate-400" data-i18n="s2Sub">Use this if you want Web Cookie Automation / Keep-Alive for any website.</p>
+          <p class="text-xs text-slate-400" data-i18n="s2Sub">Use this for general websites (Web Cookie Automation). For Discord itself, use Step 3 (Discord Token) instead!</p>
         </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/40 text-xs text-rose-200 flex items-start gap-2.5">
+        <i data-lucide="alert-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+        <span data-i18n="s2DiscordWarn"><strong>Important for Discord Users:</strong> Exporting cookies from <code>discord.com</code> only gives <code>_cfuvid</code>, <code>__dcfduid</code>, <code>__sdcfduid</code>, and <code>dbind</code> — those are only Cloudflare/device cookies and <strong>CANNOT</strong> log in to Discord! For Discord Always-Online / AFK / Auto-Send, skip Step 2 and follow <a href="#sec-token" class="underline text-sky-300 font-bold">Step 3 (Get Discord Token)</a>.</span>
       </div>
 
       <!-- Method A: PC Extension -->
@@ -318,7 +323,8 @@
         s1Title: 'Step 1: Mandatory Login with Discord (100% Free)',
         s1List: '<li>Open <a href="/login" class="text-sky-400 font-bold underline">https://userbot.dorashin.my.id/login</a>.</li><li>Click the blue <strong>Continue with Discord OAuth2</strong> button and press <strong>Authorize</strong> on Discord\'s official page.</li><li>You will automatically enter your private <strong>Web Dashboard</strong>. All settings, encrypted cookies, and bots are locked to your Discord ID so nobody else can see them.</li>',
         s2Title: 'Step 2: How to Get Website Cookies (3 Easy Methods)',
-        s2Sub: 'Use this if you want Web Cookie Automation / Keep-Alive for any website.',
+        s2Sub: 'Use this for general websites (Web Cookie Automation). For Discord itself, use Step 3 (Discord Token) instead!',
+        s2DiscordWarn: '<strong>Important for Discord Users:</strong> Exporting cookies from <code>discord.com</code> only gives <code>_cfuvid</code>, <code>__dcfduid</code>, <code>__sdcfduid</code>, and <code>dbind</code> — those are only Cloudflare/device cookies and <strong>CANNOT</strong> log in to Discord! For Discord Always-Online / AFK / Auto-Send, skip Step 2 and follow <a href="#sec-token" class="underline text-sky-300 font-bold">Step 3 (Get Discord Token)</a>.',
         mATitle: 'Method A (Easiest on PC / Laptop): Using "Cookie-Editor" Extension',
         mAList: '<li>Open Chrome, Edge, or Brave on your PC and install the free extension <strong>Cookie-Editor</strong> from the Chrome Web Store.</li><li>Open the website whose session you want to keep alive, and <strong>log in to your account normally</strong>.</li><li>Click the <strong>Cookie-Editor (cookie icon)</strong> at the top-right corner of your browser (click the puzzle icon if it\'s hidden).</li><li>Click the <strong>Export</strong> button at the bottom, then choose <strong>Export as JSON</strong> (or <strong>Header String</strong>) — it automatically copies all cookies to your clipboard!</li><li>Go to Dorashin Dashboard -> <strong>Cookie &amp; Token Vault</strong> tab -> select type <code>Cookie (Header / JSON)</code> -> <strong>Paste</strong> -> click <strong>Encrypt &amp; Save to Vault</strong>.</li>',
         mBTitle: 'Method B (PC Without Extension): Using Browser DevTools (F12)',
@@ -358,7 +364,8 @@
         s1Title: 'Langkah 1: Wajib Login Pakai Discord (100% Gratis)',
         s1List: '<li>Buka halaman login <a href="/login" class="text-sky-400 font-bold underline">https://userbot.dorashin.my.id/login</a>.</li><li>Klik tombol biru <strong>Lanjutkan dengan Discord OAuth2</strong> lalu klik <strong>Authorize</strong> di halaman resmi Discord.</li><li>Anda otomatis masuk ke <strong>Web Dashboard pribadi</strong>. Semua pengaturan, cookie terenkripsi, dan bot Anda dikunci khusus ke ID Discord Anda agar tidak bisa dilihat orang lain.</li>',
         s2Title: 'Langkah 2: Cara Ambil Cookie Website (3 Cara Paling Mudah)',
-        s2Sub: 'Gunakan cara ini jika Anda ingin memakai fitur Otomasi Cookie Web / Keep-Alive untuk website tertentu.',
+        s2Sub: 'Khusus untuk website biasa (Otomasi Cookie Web). Untuk Discord sendiri, pakai Langkah 3 (Discord Token), bukan Cookie!',
+        s2DiscordWarn: '<strong>Penting untuk Pengguna Discord:</strong> Jika Anda export cookie dari <code>discord.com</code>, isinya hanya <code>_cfuvid</code>, <code>__dcfduid</code>, <code>__sdcfduid</code>, dan <code>dbind</code> — itu hanya cookie Cloudflare/perangkat dan <strong>TIDAK BISA</strong> dipakai login Discord! Untuk Discord Online Terus / AFK / Kirim Pesan, langsung ikuti <a href="#sec-token" class="underline text-sky-300 font-bold">Langkah 3 (Ambil Discord Token)</a>.',
         mATitle: 'Cara A (Paling Gampang di PC / Laptop): Pakai Ekstensi "Cookie-Editor"',
         mAList: '<li>Buka browser Chrome, Edge, atau Brave di laptop/PC lalu pasang ekstensi gratis bernama <strong>Cookie-Editor</strong> dari Chrome Web Store.</li><li>Buka website yang ingin Anda ambil cookienya, lalu <strong>login ke akun Anda seperti biasa</strong>.</li><li>Klik ikon <strong>Cookie-Editor (gambar kue/cookie)</strong> di pojok kanan atas browser (klik ikon puzzle jika tersembunyi).</li><li>Klik tombol <strong>Export</strong> di bagian bawah, lalu pilih <strong>Export as JSON</strong> (atau <strong>Header String</strong>) — semua cookie otomatis tersalin ke clipboard!</li><li>Buka Dashboard Dorashin -> tab <strong>Vault Cookie &amp; Token</strong> -> pilih tipe <code>Cookie (Header / JSON)</code> -> <strong>Paste (Tempel)</strong> -> klik <strong>Enkripsi &amp; Simpan ke Vault</strong>.</li>',
         mBTitle: 'Cara B (Laptop/PC Tanpa Pasang Ekstensi): Pakai DevTools (F12)',

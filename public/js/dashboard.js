@@ -576,6 +576,19 @@ async function previewCredential() {
       .slice(0, 12)
       .map((k) => `<span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-mono text-[10px]">${esc(k)}</span>`)
       .join('');
+
+    const warnEl = document.getElementById('credPreviewWarn');
+    if (warnEl) {
+      if (p.warning === 'DISCORD_COOKIE_NOT_AUTH') {
+        warnEl.classList.remove('hidden');
+        warnEl.innerHTML = currentLang === 'id'
+          ? '⚠️ Cookie Discord (<code>_cfuvid</code>, <code>__dcfduid</code>, <code>__sdcfduid</code>, <code>dbind</code>) TIDAK bisa dipakai untuk login Discord! Untuk Discord Always-Online / AFK / Auto-Send, ganti Tipe ke <strong>Discord / API Token</strong> lalu ambil <code>authorization</code> Token di <code>F12 → Network → /api → Request Headers</code>. (<a href="/tutorial#sec-token" target="_blank" class="underline text-sky-300">Lihat Tutorial</a>)'
+          : '⚠️ Discord cookies (<code>_cfuvid</code>, <code>__dcfduid</code>, <code>__sdcfduid</code>, <code>dbind</code>) do NOT log in to Discord! For Discord Always-Online / AFK / Auto-Send, switch Credential Type to <strong>API / Discord / Bearer Token</strong> and paste your <code>authorization</code> Token from <code>F12 → Network → /api → Request Headers</code>. (<a href="/tutorial#sec-token" target="_blank" class="underline text-sky-300">Read Tutorial</a>)';
+      } else {
+        warnEl.classList.add('hidden');
+        warnEl.innerHTML = '';
+      }
+    }
   } catch {
     box.classList.add('hidden');
   }

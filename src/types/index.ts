@@ -244,6 +244,7 @@ export interface ParsedCookieResult {
   expiresHint: string | null;
   maskedPreview: string;
   formatDetected: 'json_array' | 'cookie_header' | 'multiline_kv' | 'raw_token';
+  warning?: string | null;
 }
 
 export interface RealtimeEvent {

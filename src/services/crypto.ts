@@ -127,6 +127,19 @@ interface JsonCookieEntry {
   expires?: unknown;
 }
 
+function detectDiscordNonAuthCookies(keys: string[], domainHint: string | null): string | null {
+  const lowerKeys = new Set(keys.map((k) => k.toLowerCase()));
+  const hasDiscordFingerprint =
+    lowerKeys.has('__dcfduid') ||
+    lowerKeys.has('__sdcfduid') ||
+    (lowerKeys.has('_cfuvid') && lowerKeys.has('dbind'));
+
+  if (hasDiscordFingerprint || (domainHint && domainHint.toLowerCase().includes('discord.com'))) {
+    return 'DISCORD_COOKIE_NOT_AUTH';
+  }
+  return null;
+}
+
 /**
  * Parse and normalize multi-format userbot credentials:
  * - Cookie-Editor / EditThisCookie JSON array
@@ -145,7 +158,11 @@ export function parseCredentialInput(
 
   // Raw token or session string mode
   if (credType === 'token' || credType === 'session_string') {
-    const cleaned = trimmed.replace(/^Bearer\s+/i, '').trim();
+    const cleaned = trimmed
+      .replace(/^authorization\s*:\s*/i, '')
+      .replace(/^Bearer\s+/i, '')
+      .replace(/^["']+|["']+$/g, '')
+      .trim();
     return {
       normalizedHeader: cleaned,
       pairs: [{ name: credType, value: cleaned }],
@@ -155,6 +172,7 @@ export function parseCredentialInput(
       expiresHint: null,
       maskedPreview: maskSecret(cleaned),
       formatDetected: 'raw_token',
+      warning: null,
     };
   }
 
@@ -217,6 +235,7 @@ export function parseCredentialInput(
           expiresHint,
           maskedPreview: `${previewKeys.join('; ')}${suffix}`,
           formatDetected: 'json_array',
+          warning: detectDiscordNonAuthCookies(keys, domainHint),
         };
       }
     } catch {
@@ -275,5 +294,6 @@ export function parseCredentialInput(
     expiresHint: null,
     maskedPreview: `${previewKeys.join('; ')}${suffix}`,
     formatDetected: isMultiline ? 'multiline_kv' : 'cookie_header',
+    warning: detectDiscordNonAuthCookies(keys, null),
   };
 }

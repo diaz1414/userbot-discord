@@ -45,6 +45,21 @@ describe('Crypto & Cookie Vault', () => {
     const parsedMulti = parseCredentialInput('TOKEN_A=alpha12345\nTOKEN_B=beta67890', 'cookie');
     expect(parsedMulti.formatDetected).toBe('multiline_kv');
     expect(parsedMulti.cookieCount).toBe(2);
+
+    // Detects Discord non-auth device cookies (_cfuvid, __dcfduid, dbind, __sdcfduid)
+    const discordCookies = JSON.stringify([
+      { domain: '.discord.com', name: '_cfuvid', value: 'abc' },
+      { domain: 'discord.com', name: '__dcfduid', value: 'def' },
+      { domain: 'discord.com', name: 'dbind', value: 'ghi' },
+      { domain: 'discord.com', name: '__sdcfduid', value: 'jkl' },
+    ]);
+    const parsedDiscordCookies = parseCredentialInput(discordCookies, 'cookie');
+    expect(parsedDiscordCookies.cookieCount).toBe(4);
+    expect(parsedDiscordCookies.warning).toBe('DISCORD_COOKIE_NOT_AUTH');
+
+    // Strips Authorization / Bearer / quotes cleanly for Discord tokens
+    const cleanedToken = parseCredentialInput('Authorization: "MTIzNDU2Nzg5.abcdef.xyz"', 'token');
+    expect(cleanedToken.normalizedHeader).toBe('MTIzNDU2Nzg5.abcdef.xyz');
   });
 
   test('Masks proxy credentials safely', () => {

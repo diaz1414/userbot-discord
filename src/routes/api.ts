@@ -321,6 +321,7 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
           expiresHint: parsed.expiresHint,
           maskedPreview: parsed.maskedPreview,
           formatDetected: parsed.formatDetected,
+          warning: parsed.warning ?? null,
         },
       });
     } catch (err) {

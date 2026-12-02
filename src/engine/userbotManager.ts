@@ -139,6 +139,14 @@ class UserbotWorkerManager {
       };
     }
 
+    if (bot.platform === 'discord_user' && cred.record.cred_type !== 'token') {
+      return {
+        ok: false,
+        error:
+          'Discord Userbot requires a Discord Token (type: Token), NOT browser cookies (__dcfduid/__sdcfduid/_cfuvid do not log in to Discord). Copy your token from F12 -> Network -> /api -> Request Headers -> authorization.',
+      };
+    }
+
     if (this.workers.has(botId)) {
       return { ok: true, bot: db.getUserbotPublic(botId, ownerId)! };
     }
