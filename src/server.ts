@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { config } from './config.ts';
 import { db } from './db/database.ts';
+import { companionBot } from './engine/companionBot.ts';
 import { userbotManager } from './engine/userbotManager.ts';
 import { getAuthContext, jsonResponse } from './middleware/auth.ts';
 import { handleApiAndAuth } from './routes/api.ts';
@@ -111,9 +112,10 @@ export async function handleRequest(req: Request): Promise<Response> {
 }
 
 export function startServer() {
-  // Ensure DB initialized and start worker engine
+  // Ensure DB initialized and start worker engine + optional Dorashin User Bot companion
   db.getPublicTelemetry();
   userbotManager.startEngine();
+  companionBot.start();
 
   const server = Bun.serve({
     port: config.port,
@@ -126,10 +128,14 @@ export function startServer() {
   });
 
   console.log('====================================================');
-  console.log(`  Dorashin Userbot Cloud (TypeScript + Bun)`);
+  console.log(`  ${config.discord.botName} (TypeScript + Bun)`);
+  console.log(`  Domain: ${config.dashboardUrl}`);
   console.log(`  Listening on http://${server.hostname}:${server.port}`);
   console.log(
     `  Discord OAuth2: ${config.discord.isConfigured ? 'CONFIGURED' : 'NOT CONFIGURED'}`
+  );
+  console.log(
+    `  Companion Bot: ${config.discord.isBotConfigured ? 'ENABLED' : 'NOT SET (optional)'}`
   );
   console.log(`  Demo Login: ${config.allowDemoLogin ? 'ENABLED (dev)' : 'DISABLED'}`);
   console.log(`  Default Language: ${config.defaultLang.toUpperCase()}`);
@@ -137,6 +143,7 @@ export function startServer() {
 
   const shutdown = () => {
     console.log('\n[Shutdown] Stopping all userbot workers...');
+    companionBot.stop();
     userbotManager.stopEngine();
     server.stop(true);
     process.exit(0);

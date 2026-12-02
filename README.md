@@ -1,6 +1,6 @@
-# Dorashin Userbot Cloud (TypeScript + Bun)
+# Dorashin User Bot (`userbot.dorashin.my.id`)
 
-A full-featured, responsive **Userbot Hosting & Cookie Automation Platform** built natively in **TypeScript** for **Bun**, featuring a mandatory **Discord OAuth2 Login Gate**, an **AES-256-GCM Encrypted Cookie/Token Vault**, real-time **SSE Console**, **Auto-Responder Rules**, **Cron/Interval Scheduler**, and **English (default) / Indonesian** language switcher.
+A 100% free, responsive **Userbot Hosting & Automation Platform** built natively in **TypeScript** for **Bun**, featuring a mandatory **Discord OAuth2 Login Gate**, **24/7 Always-Online Discord Presence**, **AFK Auto-Reply (DM & Mention)**, **Scheduled Channel Auto-Sender**, an **AES-256-GCM Encrypted Cookie/Token Vault**, and **English (default) / Indonesian** language switcher.
 
 ---
 
@@ -43,8 +43,10 @@ A full-featured, responsive **Userbot Hosting & Cookie Automation Platform** bui
    cp .env.example .env
    ```
    Fill in:
+   - `DASHBOARD_URL=https://userbot.dorashin.my.id`
    - `SESSION_SECRET` & `ENCRYPTION_KEY` (long random 64+ character strings)
-   - `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `DISCORD_REDIRECT_URI` (from [Discord Developer Portal](https://discord.com/developers/applications) — add `${DASHBOARD_URL}/auth/discord/callback` to Redirects!)
+   - `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, and `DISCORD_REDIRECT_URI=https://userbot.dorashin.my.id/auth/discord/callback` (add this Redirect URI in [Discord Developer Portal](https://discord.com/developers/applications) for **Dorashin User Bot**)
+   - `DISCORD_BOT_TOKEN` *(optional)* — if set, keeps your official **Dorashin User Bot** online 24/7 on Discord with status `userbot.dorashin.my.id`
    - `OWNER_DISCORD_IDS` and `OWNER_PIN` for `/ownerpanel`
    - Keep `ALLOW_DEMO_LOGIN=false` in production (set `true` only if you want a local dev login button before configuring Discord OAuth2).
 

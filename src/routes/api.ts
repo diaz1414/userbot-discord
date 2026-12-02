@@ -1,5 +1,6 @@
 import { config } from '../config.ts';
 import { db } from '../db/database.ts';
+import { companionBot } from '../engine/companionBot.ts';
 import { discordGateway } from '../engine/discordGateway.ts';
 import { userbotManager } from '../engine/userbotManager.ts';
 import {
@@ -75,12 +76,25 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
   const pathname = url.pathname;
   const method = req.method.toUpperCase();
 
+  /* ==================== DISCORD DOMAIN VERIFICATION ==================== */
+  if (method === 'GET' && pathname === '/.well-known/discord') {
+    if (!config.discord.domainVerification) {
+      return new Response('Not configured', { status: 404 });
+    }
+    return new Response(config.discord.domainVerification, {
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
   /* ==================== PUBLIC CONFIG & STATUS ==================== */
   if (method === 'GET' && pathname === '/api/public/status') {
     const telemetry = db.getPublicTelemetry();
     return jsonResponse({
       ok: true,
       status: telemetry.maintenanceMode ? 'Maintenance' : 'Operational',
+      domain: config.dashboardUrl,
+      companionBotName: config.discord.botName,
+      companionBotOnline: companionBot.online,
       discordOAuthConfigured: config.discord.isConfigured,
       allowDemoLogin: config.allowDemoLogin,
       defaultLang: config.defaultLang,
@@ -358,8 +372,12 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       proxyUrl?: string;
       webhookUrl?: string;
       autoRestart?: boolean;
+      autoStart?: boolean;
       rateLimitPerMin?: number;
       jitterMs?: number;
+      presenceStatus?: string;
+      presenceActivityType?: number;
+      presenceActivityText?: string;
       credential?: {
         label?: string;
         credType?: string;
@@ -372,7 +390,7 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       return jsonResponse({ ok: false, error: 'Userbot name must be at least 2 characters.' }, 400);
     }
 
-    const platform: UserbotPlatform = isValidPlatform(body.platform) ? body.platform : 'cookie_web';
+    const platform: UserbotPlatform = isValidPlatform(body.platform) ? body.platform : 'discord_user';
     const created = db.createUserbot({
       ownerDiscordId: ownerId,
       name: body.name,
@@ -388,10 +406,28 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       jitterMs: body.jitterMs,
     });
 
+    if (
+      body.presenceStatus !== undefined ||
+      body.presenceActivityText !== undefined ||
+      body.presenceActivityType !== undefined
+    ) {
+      db.updateUserbot(created.id, ownerId, {
+        presenceStatus: isValidPresenceStatus(body.presenceStatus)
+          ? body.presenceStatus
+          : undefined,
+        presenceActivityType: isValidActivityType(body.presenceActivityType)
+          ? body.presenceActivityType
+          : undefined,
+        presenceActivityText:
+          typeof body.presenceActivityText === 'string' ? body.presenceActivityText : undefined,
+      });
+    }
+
+    let hasCredential = false;
     if (body.credential?.rawPayload && body.credential.rawPayload.trim()) {
       const credType: CredentialType = isValidCredType(body.credential.credType)
         ? body.credential.credType
-        : 'cookie';
+        : 'token';
       db.saveCredential({
         userbotId: created.id,
         ownerDiscordId: ownerId,
@@ -400,6 +436,7 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
         rawPayload: body.credential.rawPayload,
         domainHint: body.credential.domainHint,
       });
+      hasCredential = true;
     }
 
     db.addLog({
@@ -409,6 +446,10 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       category: 'worker',
       message: `Created userbot "${created.name}" (${created.platform}).`,
     });
+
+    if (body.autoStart && hasCredential) {
+      userbotManager.startUserbot(created.id, ownerId);
+    }
 
     return jsonResponse({ ok: true, userbot: db.getUserbotPublic(created.id, ownerId) }, 201);
   }

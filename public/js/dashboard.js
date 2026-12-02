@@ -99,7 +99,8 @@ const DASH_I18N = {
     g3Title: '3. Send Every X Hours',
     g3Body: 'Open <strong>Scheduled Tasks</strong>, choose <strong>Discord Channel Message</strong>, set interval in minutes (e.g. <code>60</code> = 1 hour, <code>120</code> = 2 hours), paste the Discord Channel ID, type your message, and click Create!',
     modalCreateTitle: 'Create New Userbot',
-    lblInitialCred: 'Initial Cookie / Token (Optional, can add later)',
+    lblInitialCred: 'Paste Token or Cookie (for 1-Click Go Online)',
+    lblAutoStartNow: 'Go Always-Online immediately after creating',
     btnCancel: 'Cancel',
     btnCreateBotSubmit: 'Create Userbot'
   },
@@ -201,7 +202,8 @@ const DASH_I18N = {
     g3Title: '3. Kirim Pesan Tiap X Jam',
     g3Body: 'Buka <strong>Tugas Terjadwal</strong>, pilih <strong>Pesan Channel Discord</strong>, atur interval menit (mis. <code>60</code> = 1 jam, <code>120</code> = 2 jam), tempel ID Channel Discord, tulis pesan, lalu klik Buat Jadwal!',
     modalCreateTitle: 'Buat Userbot Baru',
-    lblInitialCred: 'Cookie / Token Awal (Opsional, bisa diisi nanti)',
+    lblInitialCred: 'Tempel Token atau Cookie (1-Klik Langsung Online)',
+    lblAutoStartNow: 'Langsung Online 24/7 setelah dibuat',
     btnCancel: 'Batal',
     btnCreateBotSubmit: 'Buat Userbot'
   }
@@ -354,6 +356,9 @@ async function submitCreateBot() {
   const targetUrl = document.getElementById('newBotTargetUrl').value.trim();
   const credType = document.getElementById('newBotCredType').value;
   const rawPayload = document.getElementById('newBotCredPayload').value.trim();
+  const presenceStatus = document.getElementById('newBotPresStatus')?.value || 'online';
+  const presenceActivityText = document.getElementById('newBotPresText')?.value.trim() || '';
+  const autoStart = Boolean(document.getElementById('newBotAutoStart')?.checked);
 
   if (name.length < 2) {
     showToast('Userbot name must be at least 2 characters.', true);
@@ -361,7 +366,15 @@ async function submitCreateBot() {
   }
 
   try {
-    const payload = { name, platform, targetUrl };
+    const payload = {
+      name,
+      platform,
+      targetUrl,
+      presenceStatus,
+      presenceActivityType: 4,
+      presenceActivityText,
+      autoStart: autoStart && Boolean(rawPayload)
+    };
     if (rawPayload) {
       payload.credential = { label: 'Primary Credential', credType, rawPayload };
     }
@@ -370,10 +383,14 @@ async function submitCreateBot() {
       body: JSON.stringify(payload)
     });
     closeCreateBotModal();
-    document.getElementById('newBotName').value = '';
+    document.getElementById('newBotName').value = 'Dorashin User Bot';
     document.getElementById('newBotTargetUrl').value = '';
     document.getElementById('newBotCredPayload').value = '';
-    showToast(`Userbot "${data.userbot.name}" created!`);
+    showToast(
+      payload.autoStart
+        ? `"${data.userbot.name}" created & going online 24/7!`
+        : `Userbot "${data.userbot.name}" created!`
+    );
     await loadUserbots(data.userbot.id);
   } catch (err) {
     showToast(err.message, true);
