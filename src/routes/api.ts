@@ -48,8 +48,9 @@ function redirect(location: string, headers: Record<string, string> = {}): Respo
 
 function isValidPlatform(val: unknown): val is UserbotPlatform {
   return (
-    val === 'cookie_web' ||
+    val === 'discord_bot' ||
     val === 'discord_user' ||
+    val === 'cookie_web' ||
     val === 'telegram_user' ||
     val === 'custom_webhook'
   );
@@ -472,7 +473,10 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       message: `Created userbot "${created.name}" (${created.platform}).`,
     });
 
-    if (body.autoStart && hasCredential) {
+    if (
+      body.autoStart &&
+      (hasCredential || (created.platform === 'custom_webhook' && Boolean(body.webhookUrl?.trim())))
+    ) {
       userbotManager.startUserbot(created.id, ownerId);
     }
 
@@ -570,7 +574,11 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       });
 
       const refreshedRaw = db.getUserbotRaw(botId, ownerId);
-      if (refreshedRaw && refreshedRaw.status === 'running' && refreshedRaw.platform === 'discord_user') {
+      if (
+        refreshedRaw &&
+        refreshedRaw.status === 'running' &&
+        (refreshedRaw.platform === 'discord_user' || refreshedRaw.platform === 'discord_bot')
+      ) {
         discordGateway.reconcileStandby(refreshedRaw);
         discordGateway.updatePresence(refreshedRaw);
       }

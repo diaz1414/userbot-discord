@@ -180,7 +180,29 @@ describe('Mandatory Discord Auth Gate & Tenant Isolation', () => {
     );
     expect(realDevices).toEqual(['android/mobile']);
 
+    // Legal Discord modes: Official Discord Bot & Webhook scheduled message
+    const legalBot = db.createUserbot({
+      ownerDiscordId: userA.discord_id,
+      name: 'Official Legal Bot',
+      platform: 'discord_bot',
+    });
+    expect(legalBot.platform).toBe('discord_bot');
+
+    const webhookSched = db.createSchedule({
+      userbotId: legalBot.id,
+      ownerDiscordId: userA.discord_id,
+      name: 'Legal Webhook Digest',
+      scheduleType: 'interval',
+      intervalMinutes: 60,
+      actionType: 'discord_webhook_message',
+      targetUrl: 'https://discord.com/api/webhooks/123/abc',
+      payloadJson: JSON.stringify({ content: 'Official webhook update!', username: 'Dorashin' }),
+    });
+    expect(webhookSched.action_type).toBe('discord_webhook_message');
+    expect(webhookSched.interval_minutes).toBe(60);
+
     // Clean up test userbots
+    db.deleteUserbot(legalBot.id, userA.discord_id);
     db.deleteUserbot(botA.id, userA.discord_id);
   });
 });

@@ -71,14 +71,14 @@
         <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center mx-auto mb-3">
           <i data-lucide="crown" class="w-8 h-8"></i>
         </div>
-        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-black mb-2">HOST ROOT CONTROL</div>
+        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-black mb-2" data-i18n="pinBadge">HOST ROOT CONTROL</div>
         <h1 class="text-xl font-extrabold text-white font-anime" data-i18n="pinTitle">Dorashin Owner Panel</h1>
         <p class="text-xs text-slate-400 mt-1" data-i18n="pinDesc">Requires active Discord login + Owner PIN or whitelisted Discord ID.</p>
       </div>
 
       <form onsubmit="submitOwnerPin(event)" class="space-y-3">
         <div class="relative">
-          <input id="ownerPinInput" type="password" required placeholder="Enter OWNER_PIN"
+          <input id="ownerPinInput" type="password" required placeholder="Enter OWNER_PIN" data-i18n-placeholder="phOwnerPin"
             class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center font-mono text-sky-300 text-sm focus:outline-none focus:border-sky-400">
           <button type="button" onclick="togglePinEye()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
             <i id="pinEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
@@ -90,7 +90,7 @@
         </button>
       </form>
       <div class="text-center">
-        <a href="/dashboard" class="text-xs text-slate-400 hover:text-white">← Back to Dashboard</a>
+        <a href="/dashboard" class="text-xs text-slate-400 hover:text-white" data-i18n="backDash">← Back to Dashboard</a>
       </div>
     </div>
   </div>
@@ -125,7 +125,7 @@
           <i data-lucide="octagon-alert" class="w-3.5 h-3.5"></i> <span data-i18n="btnEmergency">Emergency Stop All</span>
         </button>
 
-        <a href="/dashboard" class="px-3 py-2 rounded-xl bg-slate-900 text-slate-200 text-xs font-bold border border-slate-700 hover:border-sky-400">
+        <a href="/dashboard" class="px-3 py-2 rounded-xl bg-slate-900 text-slate-200 text-xs font-bold border border-slate-700 hover:border-sky-400" data-i18n="navDashboard">
           Dashboard
         </a>
       </div>
@@ -136,7 +136,7 @@
       <div class="glass-panel rounded-2xl p-4">
         <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mUsers">Discord Users</div>
         <div id="owUsersCount" class="text-2xl font-black text-white font-mono mt-1">0</div>
-        <div class="text-[10px] text-rose-400 mt-0.5"><span id="owBannedCount">0</span> banned</div>
+        <div class="text-[10px] text-rose-400 mt-0.5"><span id="owBannedCount">0</span> <span data-i18n="lblBannedCount">banned</span></div>
       </div>
       <div class="glass-panel rounded-2xl p-4">
         <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mBots">Total Bots</div>
@@ -156,7 +156,7 @@
       <div class="glass-panel rounded-2xl p-4">
         <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mRuns">Total Cycles</div>
         <div id="owRunsCount" class="text-2xl font-black text-amber-300 font-mono mt-1">0</div>
-        <div class="text-[10px] text-amber-400/80 mt-0.5"><span id="owTriggersCount">0</span> triggers</div>
+        <div class="text-[10px] text-amber-400/80 mt-0.5"><span id="owTriggersCount">0</span> <span data-i18n="lblTriggersCount">triggers</span></div>
       </div>
       <div class="glass-panel rounded-2xl p-4">
         <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mMaint">System Mode</div>
@@ -188,12 +188,12 @@
     <section id="owTab-bots" class="ow-tab glass-panel rounded-3xl p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex flex-wrap gap-1.5">
-          <button onclick="setBotFilter('all')" id="bf-all" class="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-bold">All</button>
-          <button onclick="setBotFilter('running')" id="bf-running" class="px-3 py-1.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 text-xs font-bold">Running</button>
-          <button onclick="setBotFilter('error')" id="bf-error" class="px-3 py-1.5 rounded-xl bg-slate-900 text-rose-400 border border-slate-800 text-xs font-bold">Errors Only</button>
-          <button onclick="setBotFilter('stopped')" id="bf-stopped" class="px-3 py-1.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 text-xs font-bold">Stopped</button>
+          <button onclick="setBotFilter('all')" id="bf-all" class="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-bold" data-i18n="fltAll">All</button>
+          <button onclick="setBotFilter('running')" id="bf-running" class="px-3 py-1.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 text-xs font-bold" data-i18n="fltRunning">Running</button>
+          <button onclick="setBotFilter('error')" id="bf-error" class="px-3 py-1.5 rounded-xl bg-slate-900 text-rose-400 border border-slate-800 text-xs font-bold" data-i18n="fltErrors">Errors Only</button>
+          <button onclick="setBotFilter('stopped')" id="bf-stopped" class="px-3 py-1.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 text-xs font-bold" data-i18n="fltStopped">Stopped</button>
         </div>
-        <input id="owBotSearch" oninput="renderBotsTable()" type="text" placeholder="Search bot name, owner, or Discord ID..."
+        <input id="owBotSearch" oninput="renderBotsTable()" type="text" placeholder="Search bot name, owner, or Discord ID..." data-i18n-placeholder="phBotSearch"
           class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white w-full sm:w-72 focus:outline-none focus:border-sky-400">
       </div>
       <div id="owBotsList" class="space-y-2.5"></div>
@@ -217,7 +217,7 @@
     <section id="owTab-users" class="ow-tab hidden glass-panel rounded-3xl p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h2 class="text-base font-extrabold text-white" data-i18n="usersTitle">Registered Discord Users</h2>
-        <input id="owUserSearch" oninput="renderUsersTable()" type="text" placeholder="Search username or Discord ID..."
+        <input id="owUserSearch" oninput="renderUsersTable()" type="text" placeholder="Search username or Discord ID..." data-i18n-placeholder="phUserSearch"
           class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white w-full sm:w-72 focus:outline-none focus:border-sky-400">
       </div>
       <div id="owUsersList" class="space-y-2.5"></div>
@@ -251,7 +251,7 @@
 
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblAnnounce">Global Announcement Banner</label>
-            <input id="owAnnounce" type="text" placeholder="Optional notice shown in telemetry..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+            <input id="owAnnounce" type="text" placeholder="Optional notice shown in telemetry..." data-i18n-placeholder="phAnnounce" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
           </div>
         </div>
         <button onclick="saveOwnerSettings()" class="anime-btn px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs" data-i18n="btnSaveSettings">
@@ -329,7 +329,20 @@
         btnSaveSettings: 'Save Platform Settings',
         toolsTitle: 'Bulk Server & Database Tools',
         btnBootAuto: '▶ Start All Auto-Restart Bots',
-        btnCleanupDb: '🧹 Purge Logs (>7d) & Optimize SQLite'
+        btnCleanupDb: '🧹 Purge Logs (>7d) & Optimize SQLite',
+        pinBadge: 'HOST ROOT CONTROL',
+        backDash: '← Back to Dashboard',
+        navDashboard: 'Dashboard',
+        lblBannedCount: 'banned',
+        lblTriggersCount: 'triggers',
+        fltAll: 'All',
+        fltRunning: 'Running',
+        fltErrors: 'Errors Only',
+        fltStopped: 'Stopped',
+        phOwnerPin: 'Enter OWNER_PIN',
+        phBotSearch: 'Search bot name, owner, or Discord ID...',
+        phUserSearch: 'Search username or Discord ID...',
+        phAnnounce: 'Optional notice shown in telemetry...'
       },
       id: {
         pinTitle: 'Panel Owner Dorashin',
@@ -364,9 +377,26 @@
         btnSaveSettings: 'Simpan Pengaturan Platform',
         toolsTitle: 'Alat Massal Server & Database',
         btnBootAuto: '▶ Jalankan Semua Bot Auto-Restart',
-        btnCleanupDb: '🧹 Bersihkan Log (>7h) & Optimasi SQLite'
+        btnCleanupDb: '🧹 Bersihkan Log (>7h) & Optimasi SQLite',
+        pinBadge: 'KONTROL ROOT HOST',
+        backDash: '← Kembali ke Dashboard',
+        navDashboard: 'Dashboard',
+        lblBannedCount: 'diblokir',
+        lblTriggersCount: 'pemicu',
+        fltAll: 'Semua',
+        fltRunning: 'Berjalan',
+        fltErrors: 'Error Saja',
+        fltStopped: 'Berhenti',
+        phOwnerPin: 'Masukkan OWNER_PIN',
+        phBotSearch: 'Cari nama bot, pemilik, atau ID Discord...',
+        phUserSearch: 'Cari username atau ID Discord...',
+        phAnnounce: 'Pengumuman opsional di telemetri...'
       }
     };
+
+    function tOw(en, id) {
+      return lang === 'id' ? id : en;
+    }
 
     let lang = 'en';
     let ownerData = null;
@@ -396,12 +426,24 @@
     function setOwnerLang(next) {
       lang = next === 'id' ? 'id' : 'en';
       localStorage.setItem('dorashin_lang', lang);
+      document.documentElement.lang = lang;
       document.getElementById('owLangEn').className = lang === 'en' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
       document.getElementById('owLangId').className = lang === 'id' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const k = el.getAttribute('data-i18n');
         if (OW_I18N[lang][k]) el.textContent = OW_I18N[lang][k];
       });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-placeholder');
+        if (OW_I18N[lang][k]) el.setAttribute('placeholder', OW_I18N[lang][k]);
+      });
+      if (ownerData) {
+        const maint = ownerData.settings.maintenance_mode === 'true';
+        document.getElementById('owMaintBadge').textContent = maint ? tOw('MAINTENANCE', 'MAINTENANCE') : tOw('OPERATIONAL', 'OPERASIONAL');
+        renderBotsTable();
+        renderErrorsList();
+        renderUsersTable();
+      }
     }
 
     function togglePinEye() {
@@ -474,13 +516,13 @@
 
       const maint = data.settings.maintenance_mode === 'true';
       const maintBadge = document.getElementById('owMaintBadge');
-      maintBadge.textContent = maint ? 'MAINTENANCE' : 'OPERATIONAL';
+      maintBadge.textContent = maint ? tOw('MAINTENANCE', 'MAINTENANCE') : tOw('OPERATIONAL', 'OPERASIONAL');
       maintBadge.className = maint ? 'text-sm font-black text-amber-300 mt-2' : 'text-sm font-black text-emerald-300 mt-2';
 
       // Companion bot & process line
       const cb = data.companionBot || {};
       const cbEl = document.getElementById('owCompanionBadge');
-      cbEl.textContent = cb.configured ? `${cb.name}: ${cb.online ? 'ONLINE' : 'CONNECTING'}` : 'Companion Bot: Off';
+      cbEl.textContent = cb.configured ? `${cb.name}: ${cb.online ? 'ONLINE' : tOw('CONNECTING', 'MENYAMBUNG')}` : tOw('Companion Bot: Off', 'Bot Pendamping: Mati');
       cbEl.className = cb.online
         ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
         : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700';
@@ -519,7 +561,7 @@
 
       const container = document.getElementById('owBotsList');
       if (bots.length === 0) {
-        container.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">No matching userbots found.</div>';
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">${esc(tOw('No matching userbots found.', 'Tidak ada userbot yang cocok.'))}</div>`;
         return;
       }
 
@@ -541,19 +583,19 @@
                 <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-mono text-[10px]">${esc(b.platform)}</span>
               </div>
               <div class="text-[11px] text-slate-400 mt-0.5 font-mono">
-                Owner: ${esc(b.owner_username)} (${esc(b.owner_discord_id)}) • Runs: ${b.total_runs} • Latency: ${b.heartbeat_latency_ms ?? '-'}ms
+                ${esc(tOw('Owner:', 'Pemilik:'))} ${esc(b.owner_username)} (${esc(b.owner_discord_id)}) • ${esc(tOw('Runs:', 'Siklus:'))} ${b.total_runs} • ${esc(tOw('Latency:', 'Latensi:'))} ${b.heartbeat_latency_ms ?? '-'}ms
               </div>
               ${b.last_error ? `<div class="mt-1.5 text-[11px] font-mono text-rose-300 bg-rose-500/10 border border-rose-500/30 px-2.5 py-1 rounded-lg">⚠ ${esc(b.last_error)} (err x${b.consecutive_errors})</div>` : ''}
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            <button onclick="ownerBotAction('${esc(b.id)}', 'start')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-bold">Start</button>
-            <button onclick="ownerBotAction('${esc(b.id)}', 'stop')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-bold">Stop</button>
+            <button onclick="ownerBotAction('${esc(b.id)}', 'start')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-bold">${esc(tOw('Start', 'Jalankan'))}</button>
+            <button onclick="ownerBotAction('${esc(b.id)}', 'stop')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-bold">${esc(tOw('Stop', 'Hentikan'))}</button>
             <button onclick="ownerBotAction('${esc(b.id)}', 'restart')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-[11px] font-bold">Restart</button>
-            <button onclick="inspectBotLogs('${esc(b.id)}', '${esc(b.name)}', '${esc(b.owner_username)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">Logs</button>
-            <button onclick="toggleBan('${esc(b.owner_discord_id)}', true)" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px] font-bold">Ban Owner</button>
-            <button onclick="ownerDeleteBot('${esc(b.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 text-[11px] font-bold">Delete</button>
+            <button onclick="inspectBotLogs('${esc(b.id)}', '${esc(b.name)}', '${esc(b.owner_username)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">Log</button>
+            <button onclick="toggleBan('${esc(b.owner_discord_id)}', true)" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px] font-bold">${esc(tOw('Ban Owner', 'Ban Pemilik'))}</button>
+            <button onclick="ownerDeleteBot('${esc(b.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 text-[11px] font-bold">${esc(tOw('Delete', 'Hapus'))}</button>
           </div>
         </div>
       `).join('');
@@ -564,7 +606,7 @@
       const errors = ownerData.recentErrors || [];
       const el = document.getElementById('owErrorsList');
       if (errors.length === 0) {
-        el.innerHTML = '<div class="p-6 text-center text-xs text-emerald-400 font-bold">No errors or warnings recorded! All systems healthy.</div>';
+        el.innerHTML = `<div class="p-6 text-center text-xs text-emerald-400 font-bold">${esc(tOw('No errors or warnings recorded! All systems healthy.', 'Tidak ada error atau peringatan! Semua sistem sehat.'))}</div>`;
         return;
       }
       el.innerHTML = errors.map((e) => `
@@ -573,15 +615,15 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${e.level === 'error' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}">${esc(e.level.toUpperCase())}</span>
               <span class="font-extrabold text-white">${esc(e.bot_name)}</span>
-              <span class="text-slate-400 font-mono">by ${esc(e.owner_username)}</span>
+              <span class="text-slate-400 font-mono">${esc(tOw('by', 'oleh'))} ${esc(e.owner_username)}</span>
               <span class="text-slate-500 font-mono text-[10px]">${new Date(e.created_at).toLocaleString()}</span>
             </div>
             <div class="font-mono text-[11px] text-slate-200 mt-1 break-all">${esc(e.message)}</div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button onclick="ownerBotAction('${esc(e.userbot_id)}', 'restart')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[11px] font-bold">Restart</button>
-            <button onclick="ownerBotAction('${esc(e.userbot_id)}', 'stop')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-bold">Stop</button>
-            <button onclick="inspectBotLogs('${esc(e.userbot_id)}', '${esc(e.bot_name)}', '${esc(e.owner_username)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-[11px] font-bold">Logs</button>
+            <button onclick="ownerBotAction('${esc(e.userbot_id)}', 'stop')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-bold">${esc(tOw('Stop', 'Hentikan'))}</button>
+            <button onclick="inspectBotLogs('${esc(e.userbot_id)}', '${esc(e.bot_name)}', '${esc(e.owner_username)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-[11px] font-bold">Log</button>
           </div>
         </div>
       `).join('');
@@ -611,22 +653,22 @@
                 ${u.is_banned ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/25 text-rose-300">BANNED</span>' : ''}
               </div>
               <div class="text-[11px] text-slate-400 mt-0.5 font-mono">
-                Bots: ${u.bot_count || 0} • Running: ${u.running_count || 0} • Errors: ${u.error_count || 0} • Quota: ${u.max_bots_override ?? 'Global'}
+                Bot: ${u.bot_count || 0} • ${esc(tOw('Running:', 'Aktif:'))} ${u.running_count || 0} • Error: ${u.error_count || 0} • ${esc(tOw('Quota:', 'Kuota:'))} ${u.max_bots_override ?? 'Global'}
               </div>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-            <button onclick="setUserQuota('${esc(u.discord_id)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold">Set Quota</button>
-            <button onclick="stopUserBots('${esc(u.discord_id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold">Stop Bots</button>
+            <button onclick="setUserQuota('${esc(u.discord_id)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold">${esc(tOw('Set Quota', 'Atur Kuota'))}</button>
+            <button onclick="stopUserBots('${esc(u.discord_id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold">${esc(tOw('Stop Bots', 'Hentikan Bot'))}</button>
             <button onclick="toggleUserRole('${esc(u.discord_id)}', '${u.role === 'owner' ? 'user' : 'owner'}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 font-bold">
-              ${u.role === 'owner' ? 'Demote' : 'Make Owner'}
+              ${u.role === 'owner' ? tOw('Demote', 'Turunkan Role') : tOw('Make Owner', 'Jadikan Owner')}
             </button>
             <button onclick="toggleBan('${esc(u.discord_id)}', ${u.is_banned ? 'false' : 'true'})"
               class="px-2.5 py-1.5 rounded-lg font-bold ${u.is_banned ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
-              ${u.is_banned ? 'Unban' : 'Ban Account'}
+              ${u.is_banned ? tOw('Unban', 'Buka Ban') : tOw('Ban Account', 'Ban Akun')}
             </button>
-            <button onclick="deleteUserAccount('${esc(u.discord_id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 font-bold">Delete</button>
+            <button onclick="deleteUserAccount('${esc(u.discord_id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 font-bold">${esc(tOw('Delete', 'Hapus'))}</button>
           </div>
         </div>
       `).join('');
@@ -648,7 +690,7 @@
           window.location.replace('/login?next=/ownerpanel');
           return;
         }
-        errEl.textContent = d.error || 'Invalid PIN';
+        errEl.textContent = d.error || tOw('Invalid PIN', 'PIN salah');
         errEl.classList.remove('hidden');
         card.classList.remove('shake-anim');
         void card.offsetWidth;
@@ -661,7 +703,7 @@
     async function ownerBotAction(botId, action) {
       try {
         await owApi(`/api/owner/userbots/${encodeURIComponent(botId)}/${action}`, { method: 'POST', body: '{}' });
-        showToast(`Bot ${action} executed!`);
+        showToast(tOw(`Bot ${action} executed!`, `Aksi ${action} bot dijalankan!`));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -669,10 +711,10 @@
     }
 
     async function ownerDeleteBot(botId) {
-      if (!confirm('Delete this userbot and all its encrypted credentials permanently?')) return;
+      if (!confirm(tOw('Delete this userbot and all its encrypted credentials permanently?', 'Hapus userbot ini beserta semua kredensial terenkripsinya secara permanen?'))) return;
       try {
         await owApi(`/api/owner/userbots/${encodeURIComponent(botId)}`, { method: 'DELETE' });
-        showToast('Userbot deleted.');
+        showToast(tOw('Userbot deleted.', 'Userbot berhasil dihapus.'));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -682,12 +724,12 @@
     async function inspectBotLogs(botId, botName, ownerName) {
       try {
         const data = await owApi(`/api/owner/userbots/${encodeURIComponent(botId)}/logs`);
-        document.getElementById('modalBotTitle').textContent = `Logs: ${botName}`;
-        document.getElementById('modalBotSub').textContent = `Bot ID: ${botId} • Owner: ${ownerName} • Status: ${data.bot?.status || '-'}`;
+        document.getElementById('modalBotTitle').textContent = `Log: ${botName}`;
+        document.getElementById('modalBotSub').textContent = `Bot ID: ${botId} • ${tOw('Owner:', 'Pemilik:')} ${ownerName} • Status: ${data.bot?.status || '-'}`;
         const body = document.getElementById('modalBotLogsBody');
         const logs = data.logs || [];
         if (logs.length === 0) {
-          body.innerHTML = '<div class="text-slate-500">No logs recorded for this bot.</div>';
+          body.innerHTML = `<div class="text-slate-500">${esc(tOw('No logs recorded for this bot.', 'Belum ada log tercatat untuk bot ini.'))}</div>`;
         } else {
           const colors = { error: 'text-rose-400', warn: 'text-amber-300', success: 'text-emerald-400', info: 'text-sky-300' };
           body.innerHTML = logs.map((l) => `
@@ -709,13 +751,13 @@
     }
 
     async function toggleBan(discordId, banned) {
-      if (banned && !confirm(`Ban Discord account ${discordId} and stop all their userbots?`)) return;
+      if (banned && !confirm(tOw(`Ban Discord account ${discordId} and stop all their userbots?`, `Ban akun Discord ${discordId} dan hentikan semua userbotnya?`))) return;
       try {
         await owApi(`/api/owner/users/${encodeURIComponent(discordId)}/ban`, {
           method: 'POST',
           body: JSON.stringify({ banned })
         });
-        showToast(banned ? 'User banned & bots stopped!' : 'User unbanned!');
+        showToast(banned ? tOw('User banned & bots stopped!', 'Pengguna di-ban & semua bot dihentikan!') : tOw('User unbanned!', 'Ban pengguna dibuka!'));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -725,7 +767,7 @@
     async function stopUserBots(discordId) {
       try {
         const data = await owApi(`/api/owner/users/${encodeURIComponent(discordId)}/stop-bots`, { method: 'POST', body: '{}' });
-        showToast(`Stopped ${data.stoppedCount} running bot(s).`);
+        showToast(tOw(`Stopped ${data.stoppedCount} running bot(s).`, `Berhasil menghentikan ${data.stoppedCount} bot aktif.`));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -733,7 +775,7 @@
     }
 
     async function setUserQuota(discordId) {
-      const raw = prompt('Enter max userbot slots for this user (leave empty to reset to global default):');
+      const raw = prompt(tOw('Enter max userbot slots for this user (leave empty to reset to global default):', 'Masukkan batas maksimal slot userbot untuk pengguna ini (kosongkan untuk reset ke default global):'));
       if (raw === null) return;
       const num = raw.trim() === '' ? null : Number(raw.trim());
       try {
@@ -741,7 +783,7 @@
           method: 'POST',
           body: JSON.stringify({ maxBots: num })
         });
-        showToast('User quota updated!');
+        showToast(tOw('User quota updated!', 'Kuota pengguna diperbarui!'));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -749,13 +791,13 @@
     }
 
     async function toggleUserRole(discordId, role) {
-      if (!confirm(`Change role of ${discordId} to ${role.toUpperCase()}?`)) return;
+      if (!confirm(tOw(`Change role of ${discordId} to ${role.toUpperCase()}?`, `Ubah role akun ${discordId} menjadi ${role.toUpperCase()}?`))) return;
       try {
         await owApi(`/api/owner/users/${encodeURIComponent(discordId)}/role`, {
           method: 'POST',
           body: JSON.stringify({ role })
         });
-        showToast(`Role updated to ${role}.`);
+        showToast(tOw(`Role updated to ${role}.`, `Role diubah menjadi ${role}.`));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -763,10 +805,10 @@
     }
 
     async function deleteUserAccount(discordId) {
-      if (!confirm(`PERMANENTLY DELETE user ${discordId} and ALL their bots/cookies?`)) return;
+      if (!confirm(tOw(`PERMANENTLY DELETE user ${discordId} and ALL their bots/cookies?`, `HAPUS PERMANEN pengguna ${discordId} beserta SEMUA bot dan cookienya?`))) return;
       try {
         await owApi(`/api/owner/users/${encodeURIComponent(discordId)}`, { method: 'DELETE' });
-        showToast('User account deleted.');
+        showToast(tOw('User account deleted.', 'Akun pengguna berhasil dihapus.'));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -784,7 +826,7 @@
             globalAnnouncement: document.getElementById('owAnnounce').value.trim()
           })
         });
-        showToast('Platform settings saved!');
+        showToast(tOw('Platform settings saved!', 'Pengaturan platform disimpan!'));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -792,10 +834,10 @@
     }
 
     async function emergencyStopAll() {
-      if (!confirm('EMERGENCY STOP: Stop ALL running userbots across ALL users?')) return;
+      if (!confirm(tOw('EMERGENCY STOP: Stop ALL running userbots across ALL users?', 'DARURAT: Hentikan SEMUA userbot yang sedang berjalan milik SEMUA pengguna?'))) return;
       try {
         const data = await owApi('/api/owner/emergency-stop', { method: 'POST', body: '{}' });
-        showToast(`Stopped ${data.stoppedCount} running userbot(s)!`);
+        showToast(tOw(`Stopped ${data.stoppedCount} running userbot(s)!`, `${data.stoppedCount} userbot aktif dihentikan!`));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -805,7 +847,7 @@
     async function bootAutoRestartAll() {
       try {
         const data = await owApi('/api/owner/boot-auto-restart', { method: 'POST', body: '{}' });
-        showToast(`Started ${data.startedCount} auto-restart userbot(s)!`);
+        showToast(tOw(`Started ${data.startedCount} auto-restart userbot(s)!`, `${data.startedCount} bot auto-restart berhasil dijalankan!`));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);
@@ -818,7 +860,7 @@
           method: 'POST',
           body: JSON.stringify({ olderThanDays: 7 })
         });
-        showToast(`Purged ${data.purgedLogs} old log(s) & optimized SQLite!`);
+        showToast(tOw(`Purged ${data.purgedLogs} old log(s) & optimized SQLite!`, `${data.purgedLogs} log lama dihapus & SQLite dioptimalkan!`));
         await loadOwnerOverview();
       } catch (err) {
         showToast(err.message, true);

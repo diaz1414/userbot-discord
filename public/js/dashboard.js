@@ -108,7 +108,82 @@ const DASH_I18N = {
     lblInitialCred: 'Paste Token or Cookie (for 1-Click Go Online)',
     lblAutoStartNow: 'Go Always-Online immediately after creating',
     btnCancel: 'Cancel',
-    btnCreateBotSubmit: 'Create Userbot'
+    btnCreateBotSubmit: 'Create Userbot',
+    optNoBotsYet: 'No userbots yet...',
+    waitingLogs: 'Waiting for logs...',
+    emptyCreds: 'No credentials stored in Vault yet. Paste a Cookie or Token on the left!',
+    optCredCookie: 'Cookie (Header / JSON / Key=Val)',
+    optCredToken: 'Discord User / Bot / API Token',
+    optCredSession: 'Telegram / Custom Session String',
+    optCredHeaderJson: 'Custom Auth Headers (JSON)',
+    optPresOnline: '🟢 Online',
+    optPresIdle: '🌙 Idle',
+    optPresDnd: '⛔ Do Not Disturb (DND)',
+    optPresInvisible: '👻 Invisible',
+    optActCustom: 'Custom Status',
+    optActPlaying: 'Playing ...',
+    optActListening: 'Listening to ...',
+    optActWatching: 'Watching ...',
+    optActStreaming: 'Streaming ...',
+    optPlatDiscordUser: 'Discord Userbot / Self-Account (Always-Online / AFK / Auto-Send)',
+    optPlatDiscordBot: 'Official Discord Bot — 100% Legal (Developer Portal Bot Token)',
+    optPlatWebhook: 'Discord Webhook Relay — 100% Legal (No Account Token)',
+    optPlatCookieWeb: 'Web Cookie Keep-Alive',
+    optPlatTelegram: 'Telegram Session Userbot',
+    optPlatDiscordUserShort: 'Discord Userbot (Always-Online / AFK / Auto-Send)',
+    optPlatDiscordBotShort: 'Official Discord Bot — 100% Legal (Bot Token)',
+    optPlatWebhookShort: 'Discord Webhook Relay — 100% Legal (No Token)',
+    optNewCredToken: 'Discord User / Official Bot / API Token',
+    optNewCredCookie: 'Cookie (Header / JSON)',
+    optNewCredSession: 'Session String',
+    optNewOnline: '🟢 Online (Always On)',
+    optRuleContains: 'Contains Text',
+    optRuleExact: 'Exact Match',
+    optRuleRegex: 'Regex Pattern',
+    optRuleStatus: 'HTTP Status Code',
+    optRuleWebhook: 'Webhook Event',
+    optRuleLog: 'Log Match',
+    optRuleForward: 'Forward to Discord Webhook',
+    optRuleReply: 'Render Reply Template',
+    optRulePause: 'Auto-Pause Userbot',
+    optSchedInterval: 'Interval (Every X min)',
+    optSchedDaily: 'Daily (HH:MM)',
+    optSchedDiscordMsg: 'Discord Channel Message (Auto-Send)',
+    optSchedWebhookMsg: 'Discord Webhook Message (100% Legal)',
+    optSchedKeepAlive: 'Cookie Keep-Alive Probe',
+    optSchedHttp: 'Authenticated HTTP Request',
+    optSchedDigest: 'Discord Status Digest',
+    optLogAll: 'All Categories',
+    optLogCookie: 'Cookie / Vault',
+    optLogWorker: 'Worker',
+    optLogRule: 'Rules',
+    optLogSched: 'Scheduler',
+    optLogSec: 'Security',
+    optLogWebhook: 'Webhook',
+    legalWebhookTip: '100% Legal & ToS-Safe: Sends straight to your Discord Channel Webhook without needing any account token!',
+    lblSchedWebhookUrl: 'Discord Webhook URL (optional if saved in Worker tab)',
+    lblSchedWebhookName: 'Webhook Sender Name (optional)',
+    lblNewWebhookUrl: 'Discord Webhook URL (100% Legal — No Account Token Needed)',
+    g4Title: '4. 100% Legal Bot & Webhook',
+    g4Body: 'Want zero ban risk? Choose <strong>Official Discord Bot (100% Legal)</strong> with a Developer Portal Bot Token, OR use <strong>Discord Webhook Message</strong> in Scheduled Tasks with no token at all!',
+    phCredLabel: 'Main Account Cookie',
+    phDomainHint: 'e.g. discord.com or api.example.com',
+    phCredPayload: 'Paste Discord Token (single or comma-separated DISCORD_USER_TOKEN=t1, t2), Official Bot Token, Cookie header, or Cookie-Editor JSON...',
+    phActText: 'Always Online via Dorashin 🍡',
+    phAfkMsg: 'Hey {user}, I am currently AFK ({afk_reason}). I will reply when I am back!',
+    phTargetUrl: 'https://example.com/api/me',
+    phRuleName: 'Rule Name (e.g. Expired Alert)',
+    phRulePattern: 'Pattern (e.g. 401 or !ping)',
+    phRuleTemplate: 'Response template: {bot} matched {rule} at {time}',
+    phRuleSim: 'Sample text or HTTP status...',
+    phSchedName: 'Job Name (e.g. Hourly Reminder)',
+    phChannelId: 'e.g. 123456789012345678',
+    phAutoMsg: 'Hello everyone! Automatic reminder every 2 hours.',
+    phWebhookSender: 'Dorashin Auto-Post',
+    phSchedTargetUrl: 'Target URL (optional)',
+    phBotName: 'e.g. Dorashin User Bot',
+    phNewActText: 'Always Online 24/7',
+    phInitialCred: 'Paste your Discord Token, Official Bot Token, or Cookie here...'
   },
   id: {
     sseConnecting: 'Menyambungkan SSE...',
@@ -217,9 +292,88 @@ const DASH_I18N = {
     lblInitialCred: 'Tempel Token atau Cookie (1-Klik Langsung Online)',
     lblAutoStartNow: 'Langsung Online 24/7 setelah dibuat',
     btnCancel: 'Batal',
-    btnCreateBotSubmit: 'Buat Userbot'
+    btnCreateBotSubmit: 'Buat Userbot',
+    optNoBotsYet: 'Belum ada userbot...',
+    waitingLogs: 'Menunggu log masuk...',
+    emptyCreds: 'Belum ada kredensial di Vault. Tempel Cookie atau Token di sebelah kiri!',
+    optCredCookie: 'Cookie (Header / JSON / Key=Val)',
+    optCredToken: 'Token Akun Discord / Bot Resmi / API',
+    optCredSession: 'Session String Telegram / Kustom',
+    optCredHeaderJson: 'Header Autentikasi Kustom (JSON)',
+    optPresOnline: '🟢 Online',
+    optPresIdle: '🌙 Idle (Diam)',
+    optPresDnd: '⛔ Jangan Ganggu (DND)',
+    optPresInvisible: '👻 Tak Terlihat (Invisible)',
+    optActCustom: 'Status Kustom',
+    optActPlaying: 'Sedang Bermain ...',
+    optActListening: 'Mendengarkan ...',
+    optActWatching: 'Menonton ...',
+    optActStreaming: 'Live Streaming ...',
+    optPlatDiscordUser: 'Discord Userbot / Akun Pribadi (Online Terus / AFK / Auto-Kirim)',
+    optPlatDiscordBot: 'Bot Discord Resmi — 100% Legal (Token Developer Portal)',
+    optPlatWebhook: 'Relay Webhook Discord — 100% Legal (Tanpa Token Akun)',
+    optPlatCookieWeb: 'Web Cookie Keep-Alive',
+    optPlatTelegram: 'Userbot Sesi Telegram',
+    optPlatDiscordUserShort: 'Discord Userbot (Online Terus / AFK / Auto-Kirim)',
+    optPlatDiscordBotShort: 'Bot Discord Resmi — 100% Legal (Bot Token)',
+    optPlatWebhookShort: 'Relay Webhook Discord — 100% Legal (Tanpa Token)',
+    optNewCredToken: 'Token Akun Discord / Bot Resmi / API',
+    optNewCredCookie: 'Cookie (Header / JSON)',
+    optNewCredSession: 'Session String',
+    optNewOnline: '🟢 Online (Aktif Terus)',
+    optRuleContains: 'Mengandung Teks',
+    optRuleExact: 'Cocok Persis',
+    optRuleRegex: 'Pola Regex',
+    optRuleStatus: 'Kode Status HTTP',
+    optRuleWebhook: 'Event Webhook',
+    optRuleLog: 'Catat ke Log',
+    optRuleForward: 'Teruskan ke Discord Webhook',
+    optRuleReply: 'Balas Pakai Template',
+    optRulePause: 'Jeda Userbot Otomatis',
+    optSchedInterval: 'Interval (Tiap X Menit)',
+    optSchedDaily: 'Harian (Jam HH:MM)',
+    optSchedDiscordMsg: 'Pesan Channel Discord (Kirim Otomatis)',
+    optSchedWebhookMsg: 'Pesan Webhook Discord (100% Legal)',
+    optSchedKeepAlive: 'Cek Keep-Alive Cookie',
+    optSchedHttp: 'Request HTTP Terautentikasi',
+    optSchedDigest: 'Ringkasan Status ke Discord',
+    optLogAll: 'Semua Kategori',
+    optLogCookie: 'Cookie / Vault',
+    optLogWorker: 'Worker',
+    optLogRule: 'Aturan / Rule',
+    optLogSched: 'Penjadwal',
+    optLogSec: 'Keamanan',
+    optLogWebhook: 'Webhook',
+    legalWebhookTip: '100% Legal & Aman ToS: Pesan dikirim langsung lewat Webhook Channel Discord tanpa perlu token akun sama sekali!',
+    lblSchedWebhookUrl: 'URL Discord Webhook (opsional jika sudah diisi di tab Worker)',
+    lblSchedWebhookName: 'Nama Pengirim Webhook (opsional)',
+    lblNewWebhookUrl: 'URL Discord Webhook (100% Legal — Tanpa Token Akun)',
+    g4Title: '4. Bot Resmi & Webhook (100% Legal)',
+    g4Body: 'Ingin 0% risiko ban? Pilih <strong>Bot Discord Resmi (100% Legal)</strong> pakai Bot Token dari Developer Portal, ATAU pakai <strong>Pesan Webhook Discord</strong> di Tugas Terjadwal tanpa token akun sama sekali!',
+    phCredLabel: 'Cookie Akun Utama',
+    phDomainHint: 'misal discord.com atau api.contoh.com',
+    phCredPayload: 'Tempel Token Discord (satuan atau dipisah koma DISCORD_USER_TOKEN=t1, t2), Bot Token Resmi, Header Cookie, atau JSON Cookie-Editor...',
+    phActText: 'Selalu Online via Dorashin 🍡',
+    phAfkMsg: 'Halo {user}, saya sedang AFK ({afk_reason}). Akan dibalas begitu saya kembali!',
+    phTargetUrl: 'https://contoh.com/api/me',
+    phRuleName: 'Nama Rule (misal Peringatan Kedaluwarsa)',
+    phRulePattern: 'Pola (misal 401 atau !ping)',
+    phRuleTemplate: 'Template balasan: {bot} cocok dengan {rule} pada {time}',
+    phRuleSim: 'Contoh teks atau kode HTTP...',
+    phSchedName: 'Nama Jadwal (misal Pengingat Tiap Jam)',
+    phChannelId: 'misal 123456789012345678',
+    phAutoMsg: 'Halo semuanya! Pengingat otomatis setiap 2 jam.',
+    phWebhookSender: 'Dorashin Auto-Post',
+    phSchedTargetUrl: 'URL Target (opsional)',
+    phBotName: 'misal Dorashin User Bot',
+    phNewActText: 'Selalu Online 24/7',
+    phInitialCred: 'Tempel Token Discord, Bot Token Resmi, atau Cookie di sini...'
   }
 };
+
+function uiText(en, id) {
+  return currentLang === 'id' ? id : en;
+}
 
 let currentLang = 'en';
 let currentUser = null;
@@ -298,6 +452,24 @@ function setDashboardLanguage(lang, syncServer = true) {
     }
   });
 
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (DASH_I18N[currentLang][key]) {
+      el.setAttribute('placeholder', DASH_I18N[currentLang][key]);
+    }
+  });
+
+  const sseText = document.getElementById('sseStatusText');
+  if (sseText && (!sseSource || sseSource.readyState === 0)) {
+    sseText.textContent = DASH_I18N[currentLang].sseConnecting;
+  } else if (sseText && sseSource && sseSource.readyState === 1) {
+    sseText.textContent = DASH_I18N[currentLang].sseLive;
+  }
+
+  if (activeBotDetail) {
+    renderActiveBot();
+  }
+
   if (syncServer && currentUser) {
     fetch('/api/me/language', {
       method: 'POST',
@@ -354,8 +526,34 @@ function switchTab(tabId) {
   if (window.innerWidth < 768) closeMobileSidebar();
 }
 
+function onNewBotPlatformChange() {
+  const platform = document.getElementById('newBotPlatform')?.value || 'discord_user';
+  const webhookBox = document.getElementById('newBotWebhookBox');
+  const credBox = document.getElementById('newBotCredBox');
+  const standbyRow = document.getElementById('newBotStandbyRow');
+  const credTypeEl = document.getElementById('newBotCredType');
+
+  if (platform === 'custom_webhook') {
+    webhookBox?.classList.remove('hidden');
+    credBox?.classList.add('hidden');
+    standbyRow?.classList.add('hidden');
+  } else if (platform === 'discord_bot') {
+    webhookBox?.classList.add('hidden');
+    credBox?.classList.remove('hidden');
+    standbyRow?.classList.add('hidden');
+    if (credTypeEl) credTypeEl.value = 'token';
+  } else {
+    webhookBox?.classList.add('hidden');
+    credBox?.classList.remove('hidden');
+    standbyRow?.classList.toggle('hidden', platform !== 'discord_user');
+    if (credTypeEl && platform === 'cookie_web') credTypeEl.value = 'cookie';
+    else if (credTypeEl && platform === 'discord_user') credTypeEl.value = 'token';
+  }
+}
+
 function openCreateBotModal() {
   document.getElementById('createBotModal').classList.remove('hidden');
+  onNewBotPlatformChange();
 }
 
 function closeCreateBotModal() {
@@ -366,15 +564,25 @@ async function submitCreateBot() {
   const name = document.getElementById('newBotName').value.trim();
   const platform = document.getElementById('newBotPlatform').value;
   const targetUrl = document.getElementById('newBotTargetUrl').value.trim();
+  const webhookUrl = document.getElementById('newBotWebhookUrl')?.value.trim() || '';
   const credType = document.getElementById('newBotCredType').value;
   const rawPayload = document.getElementById('newBotCredPayload').value.trim();
   const presenceStatus = document.getElementById('newBotPresStatus')?.value || 'online';
   const presenceActivityText = document.getElementById('newBotPresText')?.value.trim() || '';
   const autoStart = Boolean(document.getElementById('newBotAutoStart')?.checked);
-  const autoStandbyOnRealDevice = document.getElementById('newBotAutoStandby')?.checked !== false;
+  const autoStandbyOnRealDevice =
+    platform === 'discord_user' && document.getElementById('newBotAutoStandby')?.checked !== false;
 
   if (name.length < 2) {
-    showToast('Userbot name must be at least 2 characters.', true);
+    showToast(uiText('Userbot name must be at least 2 characters.', 'Nama userbot minimal 2 karakter.'), true);
+    return;
+  }
+
+  if (platform === 'custom_webhook' && !webhookUrl) {
+    showToast(
+      uiText('Please paste your Discord Webhook URL first.', 'Tempel URL Discord Webhook Anda terlebih dahulu.'),
+      true
+    );
     return;
   }
 
@@ -383,13 +591,14 @@ async function submitCreateBot() {
       name,
       platform,
       targetUrl,
+      webhookUrl: webhookUrl || undefined,
       presenceStatus,
       presenceActivityType: 4,
       presenceActivityText,
       autoStandbyOnRealDevice,
-      autoStart: autoStart && Boolean(rawPayload)
+      autoStart: autoStart && (Boolean(rawPayload) || (platform === 'custom_webhook' && Boolean(webhookUrl)))
     };
-    if (rawPayload) {
+    if (rawPayload && platform !== 'custom_webhook') {
       payload.credential = { label: 'Primary Credential', credType, rawPayload };
     }
     const data = await apiFetch('/api/userbots', {
@@ -400,10 +609,11 @@ async function submitCreateBot() {
     document.getElementById('newBotName').value = 'Dorashin User Bot';
     document.getElementById('newBotTargetUrl').value = '';
     document.getElementById('newBotCredPayload').value = '';
+    if (document.getElementById('newBotWebhookUrl')) document.getElementById('newBotWebhookUrl').value = '';
     showToast(
       payload.autoStart
-        ? `"${data.userbot.name}" created & going online 24/7!`
-        : `Userbot "${data.userbot.name}" created!`
+        ? uiText(`"${data.userbot.name}" created & going online 24/7!`, `"${data.userbot.name}" dibuat & langsung online 24/7!`)
+        : uiText(`Userbot "${data.userbot.name}" created!`, `Userbot "${data.userbot.name}" berhasil dibuat!`)
     );
     await loadUserbots(data.userbot.id);
   } catch (err) {
@@ -419,7 +629,7 @@ async function loadUserbots(preferBotId = null) {
 
   const sel = document.getElementById('userbotSelector');
   if (userbotsList.length === 0) {
-    sel.innerHTML = '<option value="">No userbots created</option>';
+    sel.innerHTML = `<option value="">${esc(uiText('No userbots created', 'Belum ada userbot'))}</option>`;
     document.getElementById('emptyBotState').classList.remove('hidden');
     document.getElementById('workspaceContent').classList.add('hidden');
     document.getElementById('botLifecycleActions').classList.add('hidden');
@@ -476,18 +686,18 @@ function renderActiveBot() {
   // Overview stats
   document.getElementById('ovStatusVal').textContent = bot.status;
   document.getElementById('ovUptimeVal').textContent = bot.uptime_started_at
-    ? `Since ${new Date(bot.uptime_started_at).toLocaleTimeString()}`
+    ? `${uiText('Since', 'Sejak')} ${new Date(bot.uptime_started_at).toLocaleTimeString()}`
     : 'Offline';
   document.getElementById('ovLatencyVal').textContent =
     bot.heartbeat_latency_ms !== null ? `${bot.heartbeat_latency_ms} ms` : '- ms';
   document.getElementById('ovHttpVal').textContent =
     bot.last_http_status !== null ? `HTTP: ${bot.last_http_status}` : 'HTTP: -';
   document.getElementById('ovCredsVal').textContent = String(bot.credentials_count || 0);
-  document.getElementById('ovCredPreview').textContent = bot.primary_credential_preview || 'None';
+  document.getElementById('ovCredPreview').textContent = bot.primary_credential_preview || uiText('None', 'Kosong');
   document.getElementById('ovRunsVal').textContent = `${bot.total_runs} / ${bot.total_triggers}`;
   document.getElementById('ovLastCheckVal').textContent = bot.last_check_at
     ? new Date(bot.last_check_at).toLocaleTimeString()
-    : 'Never';
+    : uiText('Never', 'Belum pernah');
 
   // Populate Worker Config Form
   document.getElementById('cfgName').value = bot.name || '';
@@ -499,8 +709,8 @@ function renderActiveBot() {
   document.getElementById('cfgJitter').value = bot.jitter_ms ?? 500;
   document.getElementById('cfgProxy').value = '';
   document.getElementById('cfgProxyCurrent').textContent = bot.proxy_masked
-    ? `Current: ${bot.proxy_masked}`
-    : 'No proxy configured';
+    ? `${uiText('Current:', 'Aktif:')} ${bot.proxy_masked}`
+    : uiText('No proxy configured', 'Belum ada proxy terpasang');
   document.getElementById('cfgWebhook').value = bot.webhook_url || '';
   document.getElementById('cfgHeaders').value = bot.custom_headers_json || '{}';
   document.getElementById('cfgAutoRestart').checked = bot.auto_restart === 1;
@@ -525,10 +735,10 @@ function renderActiveBot() {
       sbBadge.textContent = 'OFFLINE';
       sbBadge.className = 'px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 text-[10px] font-bold shrink-0';
     } else if (bot.standby_active) {
-      sbBadge.textContent = `STANDBY (${(bot.active_real_devices || ['REAL']).join(', ')})`;
+      sbBadge.textContent = `STANDBY (${(bot.active_real_devices || [uiText('REAL DEVICE', 'PERANGKAT ASLI')]).join(', ')})`;
       sbBadge.className = 'px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] font-bold shrink-0';
     } else {
-      sbBadge.textContent = 'ACTIVE 24/7';
+      sbBadge.textContent = uiText('ACTIVE 24/7', 'AKTIF 24/7');
       sbBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold shrink-0';
     }
   }
@@ -543,7 +753,7 @@ function renderCredentialsList() {
   const container = document.getElementById('credentialsList');
   const creds = activeBotDetail?.credentials || [];
   if (creds.length === 0) {
-    container.innerHTML = '<div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">No credentials stored in Vault yet. Paste a Cookie or Token on the left!</div>';
+    container.innerHTML = `<div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-xs text-slate-400">${esc(uiText('No credentials stored in Vault yet. Paste a Cookie or Token on the left!', 'Belum ada kredensial di Vault. Tempel Cookie atau Token di sebelah kiri!'))}</div>`;
     return;
   }
 
@@ -599,9 +809,9 @@ async function previewCredential() {
     });
     const p = data.preview;
     box.classList.remove('hidden');
-    document.getElementById('credPreviewFormat').textContent = `Detected: ${p.formatDetected}`;
-    document.getElementById('credPreviewCount').textContent = `${p.cookieCount} key(s)`;
-    document.getElementById('credPreviewMask').textContent = `Masked: ${p.maskedPreview}`;
+    document.getElementById('credPreviewFormat').textContent = `${uiText('Detected:', 'Terdeteksi:')} ${p.formatDetected}`;
+    document.getElementById('credPreviewCount').textContent = `${p.cookieCount} ${uiText('key(s)', 'kunci')}`;
+    document.getElementById('credPreviewMask').textContent = `${uiText('Masked:', 'Disamarkan:')} ${p.maskedPreview}`;
     document.getElementById('credPreviewKeys').innerHTML = (p.keys || [])
       .slice(0, 12)
       .map((k) => `<span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/30 text-sky-300 font-mono text-[10px]">${esc(k)}</span>`)
@@ -632,7 +842,7 @@ async function saveCredentialToVault() {
   const rawPayload = document.getElementById('credPayloadInput').value;
 
   if (!rawPayload.trim()) {
-    showToast('Paste your cookie or credential first.', true);
+    showToast(uiText('Paste your cookie or credential first.', 'Tempel cookie atau token Anda terlebih dahulu.'), true);
     return;
   }
 
@@ -644,7 +854,7 @@ async function saveCredentialToVault() {
     document.getElementById('credPayloadInput').value = '';
     document.getElementById('credPreviewBox').classList.add('hidden');
     activeBotDetail.credentials = data.credentials;
-    showToast('Credential encrypted & saved to Vault!');
+    showToast(uiText('Credential encrypted & saved to Vault!', 'Kredensial berhasil dienkripsi & disimpan ke Vault!'));
     await selectUserbot(activeBotId);
   } catch (err) {
     showToast(err.message, true);
@@ -658,7 +868,7 @@ async function deleteCredential(credId) {
       method: 'DELETE'
     });
     activeBotDetail.credentials = data.credentials;
-    showToast('Credential removed from Vault.');
+    showToast(uiText('Credential removed from Vault.', 'Kredensial dihapus dari Vault.'));
     await selectUserbot(activeBotId);
   } catch (err) {
     showToast(err.message, true);
@@ -689,7 +899,7 @@ async function saveWorkerConfig() {
       method: 'PATCH',
       body: JSON.stringify(payload)
     });
-    showToast('Worker settings saved!');
+    showToast(uiText('Worker settings saved!', 'Pengaturan worker disimpan!'));
     await loadUserbots(activeBotId);
   } catch (err) {
     showToast(err.message, true);
@@ -703,7 +913,12 @@ async function botAction(action) {
       method: 'POST',
       body: '{}'
     });
-    showToast(`Userbot ${action} executed!`);
+    const actLabels = {
+      start: uiText('started', 'dijalankan'),
+      stop: uiText('stopped', 'dihentikan'),
+      restart: uiText('restarted', 'direstart')
+    };
+    showToast(uiText(`Userbot ${action} executed!`, `Userbot berhasil ${actLabels[action] || action}!`));
     if (data.bot) {
       await loadUserbots(activeBotId);
     }
@@ -741,10 +956,10 @@ async function testBotWebhook() {
 
 async function deleteCurrentBot() {
   if (!activeBotId) return;
-  if (!confirm('Delete this userbot and all its encrypted cookies permanently?')) return;
+  if (!confirm(uiText('Delete this userbot and all its encrypted cookies permanently?', 'Hapus userbot ini beserta semua cookie terenkripsinya secara permanen?'))) return;
   try {
     await apiFetch(`/api/userbots/${encodeURIComponent(activeBotId)}`, { method: 'DELETE' });
-    showToast('Userbot deleted.');
+    showToast(uiText('Userbot deleted.', 'Userbot berhasil dihapus.'));
     activeBotId = null;
     await loadUserbots();
   } catch (err) {
@@ -757,7 +972,7 @@ function renderRulesList() {
   const container = document.getElementById('rulesList');
   const rules = activeBotDetail?.rules || [];
   if (rules.length === 0) {
-    container.innerHTML = '<div class="text-xs text-slate-500 p-4 rounded-2xl bg-slate-900/60">No automation rules yet.</div>';
+    container.innerHTML = `<div class="text-xs text-slate-500 p-4 rounded-2xl bg-slate-900/60">${esc(uiText('No automation rules yet.', 'Belum ada rule otomasi.'))}</div>`;
     return;
   }
   container.innerHTML = rules
@@ -804,7 +1019,7 @@ async function createRule() {
     document.getElementById('ruleName').value = '';
     document.getElementById('rulePattern').value = '';
     renderRulesList();
-    showToast('Rule added!');
+    showToast(uiText('Rule added!', 'Rule berhasil ditambahkan!'));
   } catch (err) {
     showToast(err.message, true);
   }
@@ -843,9 +1058,9 @@ async function simulateRules() {
     });
     const resEl = document.getElementById('ruleSimResult');
     if (data.matchedCount === 0) {
-      resEl.textContent = 'No rules matched.';
+      resEl.textContent = uiText('No rules matched.', 'Tidak ada rule yang cocok.');
     } else {
-      resEl.textContent = `Matched ${data.matchedCount}: ` + data.matches.map((m) => `${m.ruleName} -> "${m.rendered}"`).join(' | ');
+      resEl.textContent = `${uiText('Matched', 'Cocok')} ${data.matchedCount}: ` + data.matches.map((m) => `${m.ruleName} -> "${m.rendered}"`).join(' | ');
     }
     await selectUserbot(activeBotId);
   } catch (err) {
@@ -858,25 +1073,25 @@ function renderSchedulesList() {
   const container = document.getElementById('schedulesList');
   const list = activeBotDetail?.schedules || [];
   if (list.length === 0) {
-    container.innerHTML = '<div class="text-xs text-slate-500 p-4 rounded-2xl bg-slate-900/60">No scheduled jobs yet.</div>';
+    container.innerHTML = `<div class="text-xs text-slate-500 p-4 rounded-2xl bg-slate-900/60">${esc(uiText('No scheduled jobs yet.', 'Belum ada jadwal otomatis.'))}</div>`;
     return;
   }
   container.innerHTML = list
     .map((s) => `
       <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-extrabold text-white">${esc(s.name)}</span>
             <span class="px-2 py-0.5 rounded bg-pink-500/15 text-pink-300 font-mono text-[10px]">${esc(s.schedule_type === 'interval' ? `${s.interval_minutes}m` : s.daily_time_hhmm)}</span>
             <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">${esc(s.action_type)}</span>
           </div>
-          <div class="text-[11px] font-mono text-slate-400 mt-1">Runs: ${s.run_count} • Last: ${esc(s.last_status || '-')}</div>
+          <div class="text-[11px] font-mono text-slate-400 mt-1">${esc(uiText('Runs:', 'Eksekusi:'))} ${s.run_count} • ${esc(uiText('Last:', 'Terakhir:'))} ${esc(s.last_status || '-')}</div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="runScheduleNow('${esc(s.id)}')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[11px] font-bold">Run Now</button>
+          <button onclick="runScheduleNow('${esc(s.id)}')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[11px] font-bold">${esc(uiText('Run Now', 'Kirim Sekarang'))}</button>
           <button onclick="toggleSchedule('${esc(s.id)}', ${s.enabled ? 'false' : 'true'})"
             class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${s.enabled ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
-            ${s.enabled ? 'ON' : 'OFF'}
+            ${s.enabled ? uiText('ON', 'AKTIF') : uiText('OFF', 'MATI')}
           </button>
           <button onclick="deleteSchedule('${esc(s.id)}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -906,7 +1121,7 @@ async function savePresenceAndAfk() {
         standbyPauseSchedules: document.getElementById('presStandbySchedules').checked
       })
     });
-    showToast('Presence & AFK settings saved!');
+    showToast(uiText('Presence & AFK settings saved!', 'Pengaturan Online & AFK disimpan!'));
     await loadUserbots(activeBotId);
   } catch (err) {
     showToast(err.message, true);
@@ -916,13 +1131,19 @@ async function savePresenceAndAfk() {
 function onSchedActionChange() {
   const action = document.getElementById('schedAction').value;
   const dcBox = document.getElementById('schedDiscordFields');
+  const whBox = document.getElementById('schedWebhookFields');
   const httpBox = document.getElementById('schedHttpFields');
+
+  dcBox?.classList.add('hidden');
+  whBox?.classList.add('hidden');
+  httpBox?.classList.add('hidden');
+
   if (action === 'discord_channel_message') {
-    dcBox.classList.remove('hidden');
-    httpBox.classList.add('hidden');
+    dcBox?.classList.remove('hidden');
+  } else if (action === 'discord_webhook_message') {
+    whBox?.classList.remove('hidden');
   } else {
-    dcBox.classList.add('hidden');
-    httpBox.classList.remove('hidden');
+    httpBox?.classList.remove('hidden');
   }
 }
 
@@ -936,11 +1157,21 @@ async function createSchedule() {
     const channelId = document.getElementById('schedChannelId').value.trim();
     const content = document.getElementById('schedDiscordMsg').value.trim();
     if (!channelId || !content) {
-      showToast('Channel ID and Message text are required.', true);
+      showToast(uiText('Channel ID and Message text are required.', 'ID Channel dan isi pesan wajib diisi.'), true);
       return;
     }
     targetUrl = channelId;
     payloadJson = JSON.stringify({ channelId, content });
+  } else if (actionType === 'discord_webhook_message') {
+    const webhookUrl = document.getElementById('schedWebhookUrl')?.value.trim() || '';
+    const username = document.getElementById('schedWebhookName')?.value.trim() || '';
+    const content = document.getElementById('schedWebhookMsg')?.value.trim() || '';
+    if (!content) {
+      showToast(uiText('Webhook message text is required.', 'Isi pesan webhook wajib diisi.'), true);
+      return;
+    }
+    targetUrl = webhookUrl;
+    payloadJson = JSON.stringify({ webhookUrl, username, content });
   }
 
   try {
@@ -960,8 +1191,9 @@ async function createSchedule() {
     activeBotDetail.schedules = data.schedules;
     document.getElementById('schedName').value = '';
     if (document.getElementById('schedDiscordMsg')) document.getElementById('schedDiscordMsg').value = '';
+    if (document.getElementById('schedWebhookMsg')) document.getElementById('schedWebhookMsg').value = '';
     renderSchedulesList();
-    showToast('Scheduled job created!');
+    showToast(uiText('Scheduled job created!', 'Jadwal otomatis berhasil dibuat!'));
   } catch (err) {
     showToast(err.message, true);
   }
@@ -976,7 +1208,7 @@ async function runScheduleNow(schedId) {
     });
     activeBotDetail.schedules = data.schedules;
     renderSchedulesList();
-    showToast(`Schedule executed: ${data.result.statusText}`, !data.result.ok);
+    showToast(`${uiText('Schedule executed:', 'Jadwal dijalankan:')} ${data.result.statusText}`, !data.result.ok);
   } catch (err) {
     showToast(err.message, true);
   }
@@ -1021,7 +1253,7 @@ function renderLogs() {
   const logs = activeBotDetail?.logs || [];
   const consoleEl = document.getElementById('liveConsoleBody');
   if (logs.length === 0) {
-    consoleEl.innerHTML = '<div class="text-slate-500">No logs recorded yet.</div>';
+    consoleEl.innerHTML = `<div class="text-slate-500">${esc(uiText('No logs recorded yet.', 'Belum ada catatan log.'))}</div>`;
   } else {
     consoleEl.innerHTML = logs.slice(0, 60).map(formatLogLine).join('');
   }
@@ -1034,7 +1266,7 @@ function renderFullLogs() {
   const fullEl = document.getElementById('fullLogsList');
   if (!fullEl) return;
   if (logs.length === 0) {
-    fullEl.innerHTML = '<div class="text-xs text-slate-500 p-4">No matching logs.</div>';
+    fullEl.innerHTML = `<div class="text-xs text-slate-500 p-4">${esc(uiText('No matching logs.', 'Tidak ada log yang cocok.'))}</div>`;
     return;
   }
   fullEl.innerHTML = `<div class="font-mono text-xs space-y-1.5">${logs.map(formatLogLine).join('')}</div>`;
@@ -1045,7 +1277,7 @@ async function clearBotLogs() {
   await apiFetch(`/api/userbots/${encodeURIComponent(activeBotId)}/logs`, { method: 'DELETE' });
   activeBotDetail.logs = [];
   renderLogs();
-  showToast('Logs cleared.');
+  showToast(uiText('Logs cleared.', 'Log berhasil dibersihkan.'));
 }
 
 function connectSSE() {

@@ -257,7 +257,7 @@
             <div class="flex items-center gap-2 mt-1">
               <select id="userbotSelector" onchange="selectUserbot(this.value)"
                 class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm font-bold text-white focus:outline-none focus:border-sky-400 max-w-xs sm:max-w-sm">
-                <option value="">No userbots yet...</option>
+                <option value="" data-i18n="optNoBotsYet">No userbots yet...</option>
               </select>
             </div>
           </div>
@@ -346,8 +346,8 @@
                 </button>
               </div>
             </div>
-            <div id="liveConsoleBody" class="p-4 bg-slate-950/90 font-mono text-xs h-80 overflow-y-auto custom-scrollbar space-y-1.5">
-              <div class="text-slate-500">Waiting for logs...</div>
+              <div id="liveConsoleBody" class="p-4 bg-slate-950/90 font-mono text-xs h-80 overflow-y-auto custom-scrollbar space-y-1.5">
+              <div class="text-slate-500" data-i18n="waitingLogs">Waiting for logs...</div>
             </div>
           </div>
         </section>
@@ -375,24 +375,24 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblCredLabel">Credential Label</label>
-                  <input id="credLabelInput" type="text" placeholder="Main Account Cookie"
+                  <input id="credLabelInput" type="text" placeholder="Main Account Cookie" data-i18n-placeholder="phCredLabel"
                     class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblCredType">Credential Type</label>
                   <select id="credTypeInput" onchange="previewCredential()"
                     class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
-                    <option value="cookie">Cookie (Header / JSON / Key=Val)</option>
-                    <option value="token">API / Discord / Bearer Token</option>
-                    <option value="session_string">Telegram / Custom Session String</option>
-                    <option value="header_json">Custom Auth Headers (JSON)</option>
+                    <option value="cookie" data-i18n="optCredCookie">Cookie (Header / JSON / Key=Val)</option>
+                    <option value="token" data-i18n="optCredToken">Discord User / Bot / API Token</option>
+                    <option value="session_string" data-i18n="optCredSession">Telegram / Custom Session String</option>
+                    <option value="header_json" data-i18n="optCredHeaderJson">Custom Auth Headers (JSON)</option>
                   </select>
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblDomainHint">Domain / App Hint (Optional)</label>
-                <input id="credDomainInput" type="text" placeholder="e.g. discord.com or api.example.com"
+                <input id="credDomainInput" type="text" placeholder="e.g. discord.com or api.example.com" data-i18n-placeholder="phDomainHint"
                   class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
               </div>
 
@@ -402,7 +402,7 @@
                   <button type="button" onclick="previewCredential()" class="text-[11px] text-sky-400 hover:text-sky-300 font-bold" data-i18n="btnPreviewParse">Preview Parser</button>
                 </div>
                 <textarea id="credPayloadInput" rows="6" oninput="debouncedPreviewCredential()"
-                  placeholder='Paste Discord Token (single or comma-separated DISCORD_USER_TOKEN=t1, t2), Cookie header, or Cookie-Editor JSON...'
+                  placeholder='Paste Discord Token (single or comma-separated DISCORD_USER_TOKEN=t1, t2), Official Bot Token, Cookie header, or Cookie-Editor JSON...' data-i18n-placeholder="phCredPayload"
                   class="w-full bg-slate-950 border border-slate-700 rounded-2xl p-3.5 text-xs font-mono text-amber-200 placeholder-slate-600 focus:outline-none focus:border-amber-400"></textarea>
               </div>
 
@@ -433,7 +433,7 @@
                 </button>
               </div>
               <div id="credentialsList" class="space-y-3">
-                <div class="text-xs text-slate-500">No credentials yet.</div>
+                <div class="text-xs text-slate-500" data-i18n="emptyCreds">No credentials yet.</div>
               </div>
             </div>
           </div>
@@ -456,27 +456,27 @@
                 <div>
                   <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblPresStatus">Online Status</label>
                   <select id="presStatus" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
-                    <option value="online">🟢 Online</option>
-                    <option value="idle">🌙 Idle</option>
-                    <option value="dnd">⛔ Do Not Disturb (DND)</option>
-                    <option value="invisible">👻 Invisible</option>
+                    <option value="online" data-i18n="optPresOnline">🟢 Online</option>
+                    <option value="idle" data-i18n="optPresIdle">🌙 Idle</option>
+                    <option value="dnd" data-i18n="optPresDnd">⛔ Do Not Disturb (DND)</option>
+                    <option value="invisible" data-i18n="optPresInvisible">👻 Invisible</option>
                   </select>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblActType">Activity Type</label>
                   <select id="presActType" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
-                    <option value="4">Custom Status</option>
-                    <option value="0">Playing ...</option>
-                    <option value="2">Listening to ...</option>
-                    <option value="3">Watching ...</option>
-                    <option value="1">Streaming ...</option>
+                    <option value="4" data-i18n="optActCustom">Custom Status</option>
+                    <option value="0" data-i18n="optActPlaying">Playing ...</option>
+                    <option value="2" data-i18n="optActListening">Listening to ...</option>
+                    <option value="3" data-i18n="optActWatching">Watching ...</option>
+                    <option value="1" data-i18n="optActStreaming">Streaming ...</option>
                   </select>
                 </div>
               </div>
 
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblActText">Status / Activity Text</label>
-                <input id="presActText" type="text" placeholder="Always Online via Dorashin 🍡"
+                <input id="presActText" type="text" placeholder="Always Online via Dorashin 🍡" data-i18n-placeholder="phActText"
                   class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
               </div>
 
@@ -530,7 +530,7 @@
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblAfkMsg">AFK Reply Message</label>
                 <textarea id="afkMessage" rows="3"
-                  placeholder="Hey {user}, I am currently AFK ({afk_reason}). I will reply when I am back!"
+                  placeholder="Hey {user}, I am currently AFK ({afk_reason}). I will reply when I am back!" data-i18n-placeholder="phAfkMsg"
                   class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white"></textarea>
                 <p class="text-[11px] text-slate-500 mt-1" data-i18n="hintAfkVars">Variables: <code>{user}</code>, <code>{afk_reason}</code>, <code>{time}</code></p>
               </div>
@@ -576,15 +576,16 @@
               <div>
                 <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblPlatform">Platform / Mode</label>
                 <select id="cfgPlatform" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400">
-                  <option value="cookie_web">Web Cookie Automation</option>
-                  <option value="discord_user">Discord Userbot / Gateway</option>
-                  <option value="telegram_user">Telegram Session Userbot</option>
-                  <option value="custom_webhook">Custom Webhook / API Relay</option>
+                  <option value="discord_user" data-i18n="optPlatDiscordUser">Discord Userbot / Self-Account (Always-Online / AFK / Auto-Send)</option>
+                  <option value="discord_bot" data-i18n="optPlatDiscordBot">Official Discord Bot — 100% Legal (Developer Portal Bot Token)</option>
+                  <option value="custom_webhook" data-i18n="optPlatWebhook">Discord Webhook Relay — 100% Legal (No Account Token)</option>
+                  <option value="cookie_web" data-i18n="optPlatCookieWeb">Web Cookie Keep-Alive</option>
+                  <option value="telegram_user" data-i18n="optPlatTelegram">Telegram Session Userbot</option>
                 </select>
               </div>
               <div class="md:col-span-2">
                 <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblTargetUrl">Keep-Alive / Probe Target URL (Optional)</label>
-                <input id="cfgTargetUrl" type="url" placeholder="https://example.com/api/me"
+                <input id="cfgTargetUrl" type="url" placeholder="https://example.com/api/me" data-i18n-placeholder="phTargetUrl"
                   class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-sky-400">
                 <p class="text-[11px] text-slate-500 mt-1" data-i18n="hintTargetUrl">The worker periodically sends your encrypted Cookie/Token here to verify session health and run response rules.</p>
               </div>
@@ -653,24 +654,24 @@
                 <i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i>
                 <span data-i18n="rulesAddTitle">Add Automation Rule</span>
               </h3>
-              <input id="ruleName" type="text" placeholder="Rule Name (e.g. Expired Alert)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+              <input id="ruleName" type="text" placeholder="Rule Name (e.g. Expired Alert)" data-i18n-placeholder="phRuleName" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
               <div class="grid grid-cols-2 gap-2">
                 <select id="ruleTriggerType" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                  <option value="contains">Contains Text</option>
-                  <option value="exact">Exact Match</option>
-                  <option value="regex">Regex Pattern</option>
-                  <option value="status_code">HTTP Status Code</option>
-                  <option value="webhook_event">Webhook Event</option>
+                  <option value="contains" data-i18n="optRuleContains">Contains Text</option>
+                  <option value="exact" data-i18n="optRuleExact">Exact Match</option>
+                  <option value="regex" data-i18n="optRuleRegex">Regex Pattern</option>
+                  <option value="status_code" data-i18n="optRuleStatus">HTTP Status Code</option>
+                  <option value="webhook_event" data-i18n="optRuleWebhook">Webhook Event</option>
                 </select>
                 <select id="ruleActionType" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                  <option value="log_only">Log Match</option>
-                  <option value="webhook_forward">Forward to Discord Webhook</option>
-                  <option value="reply">Render Reply Template</option>
-                  <option value="pause_bot">Auto-Pause Userbot</option>
+                  <option value="log_only" data-i18n="optRuleLog">Log Match</option>
+                  <option value="webhook_forward" data-i18n="optRuleForward">Forward to Discord Webhook</option>
+                  <option value="reply" data-i18n="optRuleReply">Render Reply Template</option>
+                  <option value="pause_bot" data-i18n="optRulePause">Auto-Pause Userbot</option>
                 </select>
               </div>
-              <input id="rulePattern" type="text" placeholder="Pattern (e.g. 401 or !ping)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono text-white">
-              <textarea id="ruleTemplate" rows="2" placeholder="Response template: {bot} matched {rule} at {time}" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white"></textarea>
+              <input id="rulePattern" type="text" placeholder="Pattern (e.g. 401 or !ping)" data-i18n-placeholder="phRulePattern" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono text-white">
+              <textarea id="ruleTemplate" rows="2" placeholder="Response template: {bot} matched {rule} at {time}" data-i18n-placeholder="phRuleTemplate" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white"></textarea>
               <div class="flex items-center gap-3">
                 <label class="text-xs text-slate-400" data-i18n="lblCooldown">Cooldown (sec):</label>
                 <input id="ruleCooldown" type="number" value="15" min="0" class="w-24 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-mono text-white">
@@ -681,7 +682,7 @@
               <div class="pt-4 border-t border-slate-800 space-y-2">
                 <div class="text-xs font-bold text-sky-300" data-i18n="ruleSimTitle">Test Rule Simulator</div>
                 <div class="flex gap-2">
-                  <input id="ruleSimInput" type="text" placeholder="Sample text or HTTP status..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+                  <input id="ruleSimInput" type="text" placeholder="Sample text or HTTP status..." data-i18n-placeholder="phRuleSim" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
                   <button onclick="simulateRules()" class="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-bold" data-i18n="btnSimulate">Simulate</button>
                 </div>
                 <div id="ruleSimResult" class="text-[11px] font-mono text-slate-400"></div>
@@ -703,17 +704,18 @@
                 <i data-lucide="clock" class="w-4 h-4 text-pink-400"></i>
                 <span data-i18n="schedAddTitle">Create Scheduled Job</span>
               </h3>
-              <input id="schedName" type="text" placeholder="Job Name (e.g. Hourly Cookie Keep-Alive)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+              <input id="schedName" type="text" placeholder="Job Name (e.g. Hourly Reminder)" data-i18n-placeholder="phSchedName" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
               <div class="grid grid-cols-2 gap-2">
                 <select id="schedType" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                  <option value="interval">Interval (Every X min)</option>
-                  <option value="daily">Daily (HH:MM)</option>
+                  <option value="interval" data-i18n="optSchedInterval">Interval (Every X min)</option>
+                  <option value="daily" data-i18n="optSchedDaily">Daily (HH:MM)</option>
                 </select>
                 <select id="schedAction" onchange="onSchedActionChange()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-                  <option value="discord_channel_message">Discord Channel Message (Auto-Send)</option>
-                  <option value="cookie_keepalive">Cookie Keep-Alive Probe</option>
-                  <option value="http_request">Authenticated HTTP Request</option>
-                  <option value="webhook_digest">Discord Status Digest</option>
+                  <option value="discord_channel_message" data-i18n="optSchedDiscordMsg">Discord Channel Message (Auto-Send)</option>
+                  <option value="discord_webhook_message" data-i18n="optSchedWebhookMsg">Discord Webhook Message (100% Legal)</option>
+                  <option value="cookie_keepalive" data-i18n="optSchedKeepAlive">Cookie Keep-Alive Probe</option>
+                  <option value="http_request" data-i18n="optSchedHttp">Authenticated HTTP Request</option>
+                  <option value="webhook_digest" data-i18n="optSchedDigest">Discord Status Digest</option>
                 </select>
               </div>
               <div class="grid grid-cols-2 gap-2">
@@ -731,11 +733,30 @@
               <div id="schedDiscordFields" class="space-y-2">
                 <div>
                   <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblChannelId">Target Discord Channel ID</label>
-                  <input id="schedChannelId" type="text" placeholder="e.g. 123456789012345678" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                  <input id="schedChannelId" type="text" placeholder="e.g. 123456789012345678" data-i18n-placeholder="phChannelId" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
                 </div>
                 <div>
                   <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblAutoMsg">Message to Send Automatically</label>
-                  <textarea id="schedDiscordMsg" rows="3" placeholder="Hello everyone! Automatic reminder every 2 hours." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white"></textarea>
+                  <textarea id="schedDiscordMsg" rows="3" placeholder="Hello everyone! Automatic reminder every 2 hours." data-i18n-placeholder="phAutoMsg" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white"></textarea>
+                </div>
+              </div>
+
+              <!-- 100% Legal Discord Webhook Message Fields -->
+              <div id="schedWebhookFields" class="hidden space-y-2">
+                <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-200" data-i18n="legalWebhookTip">
+                  100% Legal &amp; ToS-Safe: Sends straight to your Discord Channel Webhook without needing any account token!
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblSchedWebhookUrl">Discord Webhook URL (optional if saved in Worker tab)</label>
+                  <input id="schedWebhookUrl" type="url" placeholder="https://discord.com/api/webhooks/..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblSchedWebhookName">Webhook Sender Name (optional)</label>
+                  <input id="schedWebhookName" type="text" placeholder="Dorashin Auto-Post" data-i18n-placeholder="phWebhookSender" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblAutoMsg">Message to Send Automatically</label>
+                  <textarea id="schedWebhookMsg" rows="3" placeholder="Hello everyone! Automatic reminder every 2 hours." data-i18n-placeholder="phAutoMsg" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white"></textarea>
                 </div>
               </div>
 
@@ -747,7 +768,7 @@
                     <option value="POST">POST</option>
                     <option value="PUT">PUT</option>
                   </select>
-                  <input id="schedTargetUrl" type="url" placeholder="Target URL (optional)" class="col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                  <input id="schedTargetUrl" type="url" placeholder="Target URL (optional)" data-i18n-placeholder="phSchedTargetUrl" class="col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
                 </div>
                 <textarea id="schedPayload" rows="2" placeholder='{"action":"ping"}' class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-amber-200">{}</textarea>
               </div>
@@ -768,13 +789,13 @@
               <h3 class="text-base font-extrabold text-white" data-i18n="logsTitle">Userbot Audit &amp; Execution Logs</h3>
               <div class="flex items-center gap-2">
                 <select id="logFilterCat" onchange="renderFullLogs()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
-                  <option value="all">All Categories</option>
-                  <option value="cookie">Cookie / Vault</option>
-                  <option value="worker">Worker</option>
-                  <option value="rule">Rules</option>
-                  <option value="schedule">Scheduler</option>
-                  <option value="security">Security</option>
-                  <option value="webhook">Webhook</option>
+                  <option value="all" data-i18n="optLogAll">All Categories</option>
+                  <option value="cookie" data-i18n="optLogCookie">Cookie / Vault</option>
+                  <option value="worker" data-i18n="optLogWorker">Worker</option>
+                  <option value="rule" data-i18n="optLogRule">Rules</option>
+                  <option value="schedule" data-i18n="optLogSched">Scheduler</option>
+                  <option value="security" data-i18n="optLogSec">Security</option>
+                  <option value="webhook" data-i18n="optLogWebhook">Webhook</option>
                 </select>
                 <button onclick="clearBotLogs()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold" data-i18n="btnClearLogs">Clear</button>
               </div>
@@ -797,7 +818,7 @@
               <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-black">100% FREE</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
                 <div class="text-sm font-extrabold text-emerald-300" data-i18n="g1Title">1. Always-Online Only</div>
                 <p class="text-xs text-slate-400 leading-relaxed" data-i18n="g1Body">Create a bot with platform <strong>Discord Userbot</strong>, paste your token in <strong>Cookie &amp; Token Vault</strong> (type: Token), set Online/Idle/DND + Custom Status in <strong>Always-Online &amp; AFK</strong>, then click <strong>Start</strong>.</p>
@@ -809,6 +830,10 @@
               <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
                 <div class="text-sm font-extrabold text-sky-300" data-i18n="g3Title">3. Send Every X Hours</div>
                 <p class="text-xs text-slate-400 leading-relaxed" data-i18n="g3Body">Open <strong>Scheduled Tasks</strong>, choose <strong>Discord Channel Message</strong>, set interval in minutes (e.g. <code>60</code> = 1 hour, <code>120</code> = 2 hours), paste the Discord Channel ID, type your message, and click Create!</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/40 space-y-2">
+                <div class="text-sm font-extrabold text-emerald-300" data-i18n="g4Title">4. 100% Legal Bot &amp; Webhook</div>
+                <p class="text-xs text-slate-400 leading-relaxed" data-i18n="g4Body">Want zero ban risk? Choose <strong>Official Discord Bot (100% Legal)</strong> with a Developer Portal Bot Token, OR use <strong>Discord Webhook Message</strong> in Scheduled Tasks with no token at all!</p>
               </div>
             </div>
 
@@ -839,24 +864,25 @@
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblBotName">Userbot Name</label>
-          <input id="newBotName" type="text" value="Dorashin User Bot" placeholder="e.g. Dorashin User Bot" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+          <input id="newBotName" type="text" value="Dorashin User Bot" placeholder="e.g. Dorashin User Bot" data-i18n-placeholder="phBotName" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblPlatform">Platform / Mode</label>
-            <select id="newBotPlatform" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
-              <option value="discord_user">Discord Userbot (Always-Online / AFK / Auto-Send)</option>
-              <option value="cookie_web">Web Cookie Automation</option>
-              <option value="telegram_user">Telegram Session Userbot</option>
-              <option value="custom_webhook">Custom Webhook / API Relay</option>
+            <select id="newBotPlatform" onchange="onNewBotPlatformChange()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+              <option value="discord_user" data-i18n="optPlatDiscordUserShort">Discord Userbot (Always-Online / AFK / Auto-Send)</option>
+              <option value="discord_bot" data-i18n="optPlatDiscordBotShort">Official Discord Bot — 100% Legal (Bot Token)</option>
+              <option value="custom_webhook" data-i18n="optPlatWebhookShort">Discord Webhook Relay — 100% Legal (No Token)</option>
+              <option value="cookie_web" data-i18n="optPlatCookieWeb">Web Cookie Keep-Alive</option>
+              <option value="telegram_user" data-i18n="optPlatTelegram">Telegram Session Userbot</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblCredType">Initial Credential Type</label>
             <select id="newBotCredType" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
-              <option value="token">Discord / API Token</option>
-              <option value="cookie">Cookie (Header / JSON)</option>
-              <option value="session_string">Session String</option>
+              <option value="token" data-i18n="optNewCredToken">Discord User / Official Bot / API Token</option>
+              <option value="cookie" data-i18n="optNewCredCookie">Cookie (Header / JSON)</option>
+              <option value="session_string" data-i18n="optNewCredSession">Session String</option>
             </select>
           </div>
         </div>
@@ -864,28 +890,32 @@
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblPresStatus">Online Status</label>
             <select id="newBotPresStatus" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
-              <option value="online">🟢 Online (Always On)</option>
-              <option value="idle">🌙 Idle</option>
-              <option value="dnd">⛔ Do Not Disturb</option>
+              <option value="online" data-i18n="optNewOnline">🟢 Online (Always On)</option>
+              <option value="idle" data-i18n="optPresIdle">🌙 Idle</option>
+              <option value="dnd" data-i18n="optPresDnd">⛔ Do Not Disturb (DND)</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblActText">Custom Status Text</label>
-            <input id="newBotPresText" type="text" value="userbot.dorashin.my.id" placeholder="Always Online 24/7" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+            <input id="newBotPresText" type="text" value="userbot.dorashin.my.id" placeholder="Always Online 24/7" data-i18n-placeholder="phNewActText" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
           </div>
+        </div>
+        <div id="newBotWebhookBox" class="hidden">
+          <label class="block text-xs font-bold text-emerald-300 mb-1" data-i18n="lblNewWebhookUrl">Discord Webhook URL (100% Legal — No Account Token Needed)</label>
+          <input id="newBotWebhookUrl" type="url" placeholder="https://discord.com/api/webhooks/..." class="w-full bg-slate-900 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-xs font-mono text-white">
         </div>
         <div class="hidden">
           <input id="newBotTargetUrl" type="url" value="">
         </div>
-        <div>
+        <div id="newBotCredBox">
           <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblInitialCred">Paste Token or Cookie (for 1-Click Go Online)</label>
-          <textarea id="newBotCredPayload" rows="3" placeholder="Paste your Discord Token or Cookie here..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-amber-200"></textarea>
+          <textarea id="newBotCredPayload" rows="3" placeholder="Paste your Discord Token, Official Bot Token, or Cookie here..." data-i18n-placeholder="phInitialCred" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-amber-200"></textarea>
         </div>
         <label class="flex items-center justify-between p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 cursor-pointer">
           <span class="text-xs font-bold text-emerald-300" data-i18n="lblAutoStartNow">Go Always-Online immediately after creating</span>
           <input id="newBotAutoStart" type="checkbox" checked class="w-4 h-4 rounded text-emerald-500">
         </label>
-        <label class="flex items-center justify-between p-3 rounded-2xl bg-sky-500/10 border border-sky-500/30 cursor-pointer">
+        <label id="newBotStandbyRow" class="flex items-center justify-between p-3 rounded-2xl bg-sky-500/10 border border-sky-500/30 cursor-pointer">
           <span class="text-xs font-bold text-sky-300" data-i18n="togAutoStandby">Auto-Standby when online on Phone / PC</span>
           <input id="newBotAutoStandby" type="checkbox" checked class="w-4 h-4 rounded text-sky-400">
         </label>

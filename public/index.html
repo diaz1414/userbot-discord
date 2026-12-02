@@ -172,7 +172,8 @@
           <div class="flex items-center gap-1.5">
             <span class="text-base sm:text-xl font-black tracking-tight text-white font-anime">Dorashin User Bot</span>
             <span
-              class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-bold border border-emerald-400/40">FREE</span>
+              class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-bold border border-emerald-400/40"
+              data-i18n="badgeFree">FREE</span>
           </div>
           <p class="hidden sm:block text-[11px] text-sky-300 font-medium">userbot.dorashin.my.id</p>
         </div>
@@ -362,7 +363,7 @@
           </div>
           <span id="pubRuntimeBadge"
             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold self-start">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Operational
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> <span data-i18n="statusOperational">Operational</span>
           </span>
         </div>
 
@@ -619,10 +620,10 @@
             class="text-sky-400">userbot.dorashin.my.id</span></span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="/login" class="hover:text-sky-400 transition">Login</a>
-        <a href="/privacy" class="hover:text-sky-400 transition">Privacy</a>
-        <a href="/terms" class="hover:text-sky-400 transition">Terms</a>
-        <a href="/ownerpanel" class="hover:text-amber-400 transition">Owner Panel</a>
+        <a href="/login" class="hover:text-sky-400 transition" data-i18n="footLogin">Login</a>
+        <a href="/privacy" class="hover:text-sky-400 transition" data-i18n="footPrivacy">Privacy</a>
+        <a href="/terms" class="hover:text-sky-400 transition" data-i18n="footTerms">Terms</a>
+        <a href="/ownerpanel" class="hover:text-amber-400 transition" data-i18n="footOwner">Owner Panel</a>
       </div>
     </div>
   </footer>
@@ -630,6 +631,13 @@
   <script>
     const LANDING_I18N = {
       en: {
+        badgeFree: 'FREE',
+        statusOperational: 'Operational',
+        statusMaintenance: 'Maintenance',
+        footLogin: 'Login',
+        footPrivacy: 'Privacy',
+        footTerms: 'Terms',
+        footOwner: 'Owner Panel',
         loaderText: 'Summoning Dorashin Userbot...',
         tagline: 'Free 24/7 Discord &amp; Cookie Userbot Cloud',
         navModes: 'Userbot Modes',
@@ -705,6 +713,13 @@
         faqA3: 'Inside the Dashboard, open the Scheduled Tasks tab, select "Discord Channel Message", paste the target Channel ID (enable Developer Mode in Discord settings to copy ID), choose your interval (e.g. 120 minutes = 2 hours), type your message, and enable it!'
       },
       id: {
+        badgeFree: 'GRATIS',
+        statusOperational: 'Operasional',
+        statusMaintenance: 'Maintenance',
+        footLogin: 'Masuk',
+        footPrivacy: 'Privasi',
+        footTerms: 'Ketentuan',
+        footOwner: 'Panel Owner',
         loaderText: 'Memanggil Dorashin Userbot...',
         tagline: 'Cloud Userbot Discord &amp; Cookie Gratis 24/7',
         navModes: 'Mode Userbot',
@@ -848,7 +863,7 @@
         const badge = document.getElementById('pubRuntimeBadge');
         if (status.maintenanceMode) {
           badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold self-start';
-          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Maintenance';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> <span data-i18n="statusMaintenance">' + LANDING_I18N[currentLang].statusMaintenance + '</span>';
         }
 
         if (auth.authenticated) {

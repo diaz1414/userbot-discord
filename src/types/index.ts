@@ -3,8 +3,9 @@ export type LanguageCode = 'en' | 'id';
 export type UserRole = 'user' | 'owner';
 
 export type UserbotPlatform =
-  | 'cookie_web'
+  | 'discord_bot'
   | 'discord_user'
+  | 'cookie_web'
   | 'telegram_user'
   | 'custom_webhook';
 
@@ -41,7 +42,8 @@ export type ScheduleActionType =
   | 'http_request'
   | 'webhook_digest'
   | 'custom_payload'
-  | 'discord_channel_message';
+  | 'discord_channel_message'
+  | 'discord_webhook_message';
 
 export type DiscordPresenceStatus = 'online' | 'idle' | 'dnd' | 'invisible';
 

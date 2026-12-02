@@ -1,6 +1,10 @@
 import { db } from '../db/database.ts';
 import { realtimeHub } from '../services/realtime.ts';
-import { discordGateway, sendDiscordChannelMessage } from './discordGateway.ts';
+import {
+  discordGateway,
+  sendDiscordChannelMessage,
+  sendDiscordWebhookPlainMessage,
+} from './discordGateway.ts';
 import type {
   LogCategory,
   LogLevel,
@@ -132,18 +136,28 @@ class UserbotWorkerManager {
     if (!bot) return { ok: false, error: 'Userbot not found' };
 
     const cred = db.getDecryptedPrimaryCredential(botId, ownerId);
-    if (!cred) {
-      return {
-        ok: false,
-        error: 'Add at least one Cookie, Token, or Session credential in the Vault before starting.',
-      };
-    }
-
-    if (bot.platform === 'discord_user' && cred.record.cred_type !== 'token') {
+    const hasWebhookOnly = bot.platform === 'custom_webhook' && isValidHttpUrl(bot.webhook_url);
+    if (!cred && !hasWebhookOnly) {
       return {
         ok: false,
         error:
-          'Discord Userbot requires a Discord Token (type: Token), NOT browser cookies (__dcfduid/__sdcfduid/_cfuvid do not log in to Discord). Copy your token from F12 -> Network -> /api -> Request Headers -> authorization.',
+          bot.platform === 'custom_webhook'
+            ? 'Set a Discord Webhook URL in Worker Setup (or add a credential in Vault) before starting.'
+            : 'Add at least one Cookie, Token, or Session credential in the Vault before starting.',
+      };
+    }
+
+    if (
+      (bot.platform === 'discord_user' || bot.platform === 'discord_bot') &&
+      cred &&
+      cred.record.cred_type !== 'token'
+    ) {
+      return {
+        ok: false,
+        error:
+          bot.platform === 'discord_bot'
+            ? 'Official Discord Bot requires a Bot Token (type: Token) from Discord Developer Portal.'
+            : 'Discord Userbot requires a Discord Token (type: Token), NOT browser cookies (__dcfduid/__sdcfduid/_cfuvid do not log in to Discord). Copy your token from F12 -> Network -> /api -> Request Headers -> authorization.',
       };
     }
 
@@ -185,8 +199,12 @@ class UserbotWorkerManager {
     this.workers.set(botId, worker);
     this.emitBotStatus(botId, ownerId);
 
-    // If Discord Userbot with token credential(s), connect all valid tokens to Gateway
-    if (bot.platform === 'discord_user' && cred.record.cred_type === 'token') {
+    // If Discord Userbot or Official Discord Bot with token credential(s), connect all valid tokens to Gateway
+    if (
+      (bot.platform === 'discord_user' || bot.platform === 'discord_bot') &&
+      cred &&
+      cred.record.cred_type === 'token'
+    ) {
       const tokenCreds = db.getAllDecryptedTokenCredentials(botId, ownerId);
       discordGateway.connectMany(
         bot,
@@ -350,6 +368,12 @@ class UserbotWorkerManager {
 
     const cred = db.getDecryptedPrimaryCredential(botId, ownerId);
     if (!cred) {
+      if (bot.platform === 'custom_webhook' && isValidHttpUrl(bot.webhook_url)) {
+        const msg = 'Webhook Scheduler mode ready (no Vault token needed).';
+        db.updateUserbotRuntimeState(botId, { lastCheckAt: Date.now(), lastError: null });
+        this.logAndEmit(botId, ownerId, 'info', 'worker', msg);
+        return { ok: true, httpStatus: null, latencyMs: 1, message: msg };
+      }
       return {
         ok: false,
         httpStatus: null,
@@ -359,7 +383,11 @@ class UserbotWorkerManager {
     }
 
     let probeUrl = bot.target_url.trim();
-    if (!probeUrl && bot.platform === 'discord_user' && cred.record.cred_type === 'token') {
+    if (
+      !probeUrl &&
+      (bot.platform === 'discord_user' || bot.platform === 'discord_bot') &&
+      cred.record.cred_type === 'token'
+    ) {
       probeUrl = 'https://discord.com/api/v10/users/@me';
     }
 
@@ -401,8 +429,13 @@ class UserbotWorkerManager {
     if (cred.record.cred_type === 'cookie') {
       headers['Cookie'] = cred.plaintext;
     } else if (cred.record.cred_type === 'token') {
-      headers['Authorization'] =
-        bot.platform === 'discord_user' ? cred.plaintext : `Bearer ${cred.plaintext}`;
+      if (bot.platform === 'discord_bot') {
+        headers['Authorization'] = `Bot ${cred.plaintext.replace(/^Bot\s+/i, '').trim()}`;
+      } else if (bot.platform === 'discord_user') {
+        headers['Authorization'] = cred.plaintext;
+      } else {
+        headers['Authorization'] = `Bearer ${cred.plaintext}`;
+      }
     } else if (cred.record.cred_type === 'header_json') {
       try {
         const hdrObj = JSON.parse(cred.plaintext) as Record<string, string>;
@@ -670,12 +703,40 @@ class UserbotWorkerManager {
             ok = false;
             statusText = 'Missing Channel ID or message content';
           } else {
-            const sent = await sendDiscordChannelMessage(cred.plaintext, channelId, content);
+            const sent = await sendDiscordChannelMessage(
+              cred.plaintext,
+              channelId,
+              content,
+              undefined,
+              bot.platform === 'discord_bot'
+            );
             ok = sent.ok;
             statusText = sent.ok
               ? `Sent to #${channelId}`
               : `Failed (${sent.error || sent.status})`;
           }
+        }
+      } else if (sched.action_type === 'discord_webhook_message') {
+        let webhookUrl = sched.target_url.trim() || (bot.webhook_url || '').trim();
+        let content = '';
+        let username = bot.name;
+        try {
+          const parsed = JSON.parse(sched.payload_json || '{}') as {
+            webhookUrl?: string;
+            content?: string;
+            username?: string;
+          };
+          if (!webhookUrl && parsed.webhookUrl) webhookUrl = String(parsed.webhookUrl).trim();
+          if (parsed.content) content = String(parsed.content);
+          if (parsed.username) username = String(parsed.username);
+        } catch {}
+        if (!webhookUrl || !content.trim()) {
+          ok = false;
+          statusText = 'Missing Webhook URL or message content';
+        } else {
+          const sent = await sendDiscordWebhookPlainMessage(webhookUrl, content, username);
+          ok = sent.ok;
+          statusText = sent.ok ? 'Webhook Message Sent' : `Failed (${sent.error || sent.status})`;
         }
       } else if (sched.action_type === 'webhook_digest') {
         if (bot.webhook_url) {

@@ -77,6 +77,7 @@ interface GatewayConnection {
   selfUserId: string | null;
   mySessionId: string | null;
   realDevices: string[];
+  isOfficialBot: boolean;
   isYielding: boolean;
   afkCooldowns: Map<string, number>;
   stoppedManually: boolean;
@@ -86,7 +87,8 @@ export async function sendDiscordChannelMessage(
   token: string,
   channelId: string,
   content: string,
-  replyToMessageId?: string
+  replyToMessageId?: string,
+  isOfficialBot = false
 ): Promise<{ ok: boolean; status: number; error?: string }> {
   const cleanChannel = channelId.trim();
   if (!/^\d{15,25}$/.test(cleanChannel)) {
@@ -96,14 +98,16 @@ export async function sendDiscordChannelMessage(
   if (replyToMessageId) {
     body.message_reference = { message_id: replyToMessageId, fail_if_not_exists: false };
   }
+  const cleanToken = token.replace(/^Bot\s+/i, '').trim();
+  const authHeader = isOfficialBot ? `Bot ${cleanToken}` : token;
 
   try {
     const res = await fetch(`https://discord.com/api/v10/channels/${cleanChannel}/messages`, {
       method: 'POST',
       headers: {
-        Authorization: token,
+        Authorization: authHeader,
         'Content-Type': 'application/json',
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        'User-Agent': 'DorashinUserBot/1.0 (+https://userbot.dorashin.my.id)',
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(10_000),
@@ -119,6 +123,44 @@ export async function sendDiscordChannelMessage(
       ok: false,
       status: 0,
       error: err instanceof Error ? err.message : 'Network error',
+    };
+  }
+}
+
+export async function sendDiscordWebhookPlainMessage(
+  webhookUrl: string,
+  content: string,
+  username?: string
+): Promise<{ ok: boolean; status: number; error?: string }> {
+  try {
+    const parsed = new URL(webhookUrl.trim());
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return { ok: false, status: 400, error: 'Invalid Webhook URL protocol.' };
+    }
+  } catch {
+    return { ok: false, status: 400, error: 'Invalid Webhook URL.' };
+  }
+
+  try {
+    const res = await fetch(webhookUrl.trim(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        content: content.slice(0, 2000),
+        username: (username || '').trim() || undefined,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      return { ok: false, status: res.status, error: errText.slice(0, 150) || `HTTP ${res.status}` };
+    }
+    return { ok: true, status: res.status };
+  } catch (err) {
+    return {
+      ok: false,
+      status: 0,
+      error: err instanceof Error ? err.message : 'Webhook request failed',
     };
   }
 }
@@ -198,7 +240,10 @@ class DiscordGatewayManager {
   }
 
   private applyStandbyState(conn: GatewayConnection, bot: UserbotRecord, forcePresenceSync = false): void {
-    const shouldYield = bot.auto_standby_on_real_device !== 0 && conn.realDevices.length > 0;
+    const shouldYield =
+      !conn.isOfficialBot &&
+      bot.auto_standby_on_real_device !== 0 &&
+      conn.realDevices.length > 0;
     const changed = shouldYield !== conn.isYielding;
     conn.isYielding = shouldYield;
 
@@ -273,6 +318,7 @@ class DiscordGatewayManager {
       selfUserId: null,
       mySessionId: null,
       realDevices: [],
+      isOfficialBot: bot.platform === 'discord_bot',
       isYielding: false,
       afkCooldowns: new Map(),
       stoppedManually: false,
@@ -308,10 +354,13 @@ class DiscordGatewayManager {
 
       if (conn.stoppedManually) return;
 
-      const isAuthFailed = evt.code === 4004;
-      const msg = isAuthFailed
-        ? `Discord Gateway rejected token (${credId}) [4004 Authentication Failed]. Please update your token in Vault.`
-        : `Discord Gateway (${credId}) closed (code ${evt.code}).`;
+      const isAuthFailed = evt.code === 4004 || evt.code === 4014;
+      const msg =
+        evt.code === 4014
+          ? `Official Bot (${credId}) missing Privileged Gateway Intents (enable Message Content Intent in Discord Developer Portal).`
+          : evt.code === 4004
+            ? `Discord Gateway rejected token (${credId}) [4004 Authentication Failed]. Please update your token in Vault.`
+            : `Discord Gateway (${credId}) closed (code ${evt.code}).`;
 
       this.logAndEmit(bot.id, bot.owner_discord_id, isAuthFailed ? 'error' : 'warn', 'worker', msg);
 
@@ -399,20 +448,32 @@ class DiscordGatewayManager {
         return;
       }
 
+      const cleanToken = conn.token.replace(/^Bot\s+/i, '').trim();
       conn.ws.send(
         JSON.stringify({
           op: 2,
-          d: {
-            token: conn.token,
-            capabilities: 16381,
-            properties: {
-              os: 'Windows',
-              browser: 'Chrome',
-              device: '',
-            },
-            presence: buildPresencePayload(latestBot),
-            compress: false,
-          },
+          d: conn.isOfficialBot
+            ? {
+                token: `Bot ${cleanToken}`,
+                intents: 37377,
+                properties: {
+                  os: 'linux',
+                  browser: 'dorashin-user-bot',
+                  device: 'dorashin-user-bot',
+                },
+                presence: buildPresencePayload(latestBot),
+              }
+            : {
+                token: conn.token,
+                capabilities: 16381,
+                properties: {
+                  os: 'Windows',
+                  browser: 'Chrome',
+                  device: '',
+                },
+                presence: buildPresencePayload(latestBot),
+                compress: false,
+              },
         })
       );
       return;
@@ -466,7 +527,7 @@ class DiscordGatewayManager {
       if (!bot || bot.status !== 'running') return;
 
       // Smart Auto-Standby: pause AFK replies while user is actively online on Phone/PC
-      if (bot.auto_standby_on_real_device !== 0 && conn.isYielding) {
+      if (!conn.isOfficialBot && bot.auto_standby_on_real_device !== 0 && conn.isYielding) {
         return;
       }
 
@@ -496,7 +557,13 @@ class DiscordGatewayManager {
               .replace(/\{afk_reason\}/g, bot.presence_activity_text || 'Away')
               .replace(/\{time\}/g, new Date().toLocaleTimeString());
 
-            const sent = await sendDiscordChannelMessage(conn.token, msg.channel_id, replyText, msg.id);
+            const sent = await sendDiscordChannelMessage(
+              conn.token,
+              msg.channel_id,
+              replyText,
+              msg.id,
+              conn.isOfficialBot
+            );
             db.updateUserbotRuntimeState(bot.id, { incrementTriggers: 1 });
             this.logAndEmit(
               bot.id,
