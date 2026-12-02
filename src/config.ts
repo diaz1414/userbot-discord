@@ -76,3 +76,35 @@ export const config = {
     pin: (process.env.OWNER_PIN || 'dorashin_owner_2026').trim(),
   },
 } as const;
+
+function isWeakSecret(secret: string): boolean {
+  const s = secret.trim();
+  return (
+    s.length < 32 ||
+    s.includes('change_this_') ||
+    s.includes('dev_dorashin_')
+  );
+}
+
+/**
+ * Guard against accidentally booting production with placeholder or weak keys.
+ */
+export function assertProductionSecurity(): void {
+  if (config.nodeEnv !== 'production') return;
+
+  const errors: string[] = [];
+  if (isWeakSecret(config.sessionSecret)) {
+    errors.push('SESSION_SECRET must be a unique random string (>= 32 chars).');
+  }
+  if (isWeakSecret(config.encryptionKey)) {
+    errors.push('ENCRYPTION_KEY must be a unique random string (>= 32 chars).');
+  }
+  if (config.sessionSecret === config.encryptionKey) {
+    errors.push('SESSION_SECRET and ENCRYPTION_KEY must NOT be identical.');
+  }
+  if (errors.length > 0) {
+    throw new Error(
+      `[SECURITY BLOCK] Refusing to start in production with weak secrets:\n- ${errors.join('\n- ')}\nGenerate strong keys with: bun -e "console.log(crypto.randomBytes(48).toString('base64url'))"`
+    );
+  }
+}

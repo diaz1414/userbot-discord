@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { config } from './config.ts';
+import { assertProductionSecurity, config } from './config.ts';
 import { db } from './db/database.ts';
 import { companionBot } from './engine/companionBot.ts';
 import { userbotManager } from './engine/userbotManager.ts';
@@ -112,6 +112,7 @@ export async function handleRequest(req: Request): Promise<Response> {
 }
 
 export function startServer() {
+  assertProductionSecurity();
   // Ensure DB initialized and start worker engine + optional Dorashin User Bot companion
   db.getPublicTelemetry();
   userbotManager.startEngine();
