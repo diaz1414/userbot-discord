@@ -2,11 +2,12 @@
   "name": "dorashin-userbot",
   "version": "1.0.0",
   "description": "Dorashin Userbot Cloud — Multi-tenant TypeScript Userbot Platform hosted on Bun with Mandatory Discord OAuth2 Login, AES-256-GCM Cookie Vault, Automation Rules, Scheduler, and Responsive Anime Web Dashboard.",
-  "module": "src/server.ts",
+  "main": "index.ts",
+  "module": "index.ts",
   "type": "module",
   "scripts": {
-    "start": "bun run src/server.ts",
-    "dev": "bun --watch src/server.ts",
+    "start": "bun run index.ts",
+    "dev": "bun --watch index.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   },

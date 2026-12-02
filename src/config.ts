@@ -20,7 +20,7 @@ function parseIntSafe(raw: string | undefined, fallback: number, min = 1): numbe
 export const config = {
   rootDir,
   publicDir: path.join(rootDir, 'public'),
-  port: parseIntSafe(process.env.PORT, 3000, 1),
+  port: parseIntSafe(process.env.PORT || process.env.SERVER_PORT, 3000, 1),
   host: process.env.HOST || '0.0.0.0',
   nodeEnv: process.env.NODE_ENV || 'development',
   dashboardUrl: (process.env.DASHBOARD_URL || 'https://userbot.dorashin.my.id').replace(/\/+$/, ''),

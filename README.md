@@ -55,11 +55,20 @@ A 100% free, responsive **Userbot Hosting & Automation Platform** built natively
    # Production
    bun run start
 
+   # Or directly via root entrypoint (Pterodactyl)
+   bun run index.ts
+
    # Development (watch mode)
    bun run dev
    ```
 
-5. **Run tests**:
+5. **Pterodactyl Panel Hosting**:
+   - **Main / App File**: `index.ts`
+   - **Startup Command**: `bun run index.ts`
+   - **Port**: Automatically reads `PORT` or Pterodactyl's `SERVER_PORT` (fallback `3000`).
+   - Upload all files (except `node_modules` / `.git`), upload or configure `.env`, and start the container!
+
+6. **Run tests**:
    ```bash
    bun test
    ```
