@@ -1312,7 +1312,285 @@ function connectSSE() {
   };
 }
 
+/* ---------- CUSTOM ANIME UI/UX DROPDOWN ENGINE ---------- */
+let activeDoraPortal = null;
+let activeDoraTrigger = null;
+let activeDoraSelect = null;
+
+function getOptionBadgeHtml(opt) {
+  const val = opt.value || '';
+  const txt = opt.textContent || '';
+  if (val === 'discord_bot' || val === 'custom_webhook' || val === 'discord_webhook_message') {
+    return '<span class="px-1.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[9px] font-black uppercase tracking-wide shrink-0">100% LEGAL</span>';
+  }
+  if (/\(RUNNING\)/i.test(txt)) {
+    return '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>';
+  }
+  if (/\(ERROR\)/i.test(txt)) {
+    return '<span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>';
+  }
+  if (/\(STOPPED\)/i.test(txt)) {
+    return '<span class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>';
+  }
+  return '';
+}
+
+function closeDoraSelectMenu() {
+  if (activeDoraPortal) {
+    const oldPortal = activeDoraPortal;
+    oldPortal.classList.remove('is-open');
+    setTimeout(() => oldPortal.remove(), 170);
+    activeDoraPortal = null;
+  }
+  if (activeDoraTrigger) {
+    activeDoraTrigger.setAttribute('aria-expanded', 'false');
+    activeDoraTrigger = null;
+  }
+  activeDoraSelect = null;
+}
+
+function syncDoraSelectTrigger(sel) {
+  const btn = sel._doraTrigger;
+  if (!btn) return;
+  const opt = sel.options[sel.selectedIndex] || sel.options[0];
+  const labelEl = btn.querySelector('[data-dora-label]');
+  const badgeEl = btn.querySelector('[data-dora-badge]');
+  if (labelEl) {
+    labelEl.textContent = opt ? opt.textContent.trim() : '-';
+  }
+  if (badgeEl) {
+    badgeEl.innerHTML = opt ? getOptionBadgeHtml(opt) : '';
+  }
+}
+
+function openDoraSelectMenu(sel, btn) {
+  const wasSame = activeDoraSelect === sel && activeDoraPortal;
+  closeDoraSelectMenu();
+  if (wasSame) return;
+
+  activeDoraSelect = sel;
+  activeDoraTrigger = btn;
+  btn.setAttribute('aria-expanded', 'true');
+
+  const portal = document.createElement('div');
+  portal.className = 'dora-select-portal';
+  portal.setAttribute('role', 'listbox');
+
+  const options = Array.from(sel.options);
+  const showSearch = options.length > 6;
+
+  if (showSearch) {
+    const searchWrap = document.createElement('div');
+    searchWrap.className = 'p-1.5 border-b border-slate-800 mb-1';
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.placeholder = uiText('Search option...', 'Cari pilihan...');
+    inp.className = 'w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400';
+    inp.addEventListener('click', (e) => e.stopPropagation());
+    inp.addEventListener('input', () => renderList(inp.value.trim().toLowerCase()));
+    searchWrap.appendChild(inp);
+    portal.appendChild(searchWrap);
+    setTimeout(() => inp.focus(), 20);
+  }
+
+  const listEl = document.createElement('div');
+  listEl.className = 'dora-select-list custom-scrollbar';
+  portal.appendChild(listEl);
+
+  function renderList(filterText = '') {
+    listEl.innerHTML = '';
+    const filtered = options.filter((o) => !filterText || o.textContent.toLowerCase().includes(filterText));
+    if (filtered.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'px-3 py-2 text-[11px] text-slate-500 text-center';
+      empty.textContent = uiText('No match found', 'Tidak ditemukan');
+      listEl.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach((opt) => {
+      const isSelected = sel.value === opt.value;
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.role = 'option';
+      item.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      item.className = `dora-select-opt${isSelected ? ' is-selected' : ''}`;
+
+      const badgeHtml = getOptionBadgeHtml(opt);
+      const checkSvg = isSelected
+        ? '<svg class="w-3.5 h-3.5 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+        : '';
+
+      item.innerHTML = `
+        <span class="flex items-center gap-2 min-w-0 flex-1">
+          ${badgeHtml && !badgeHtml.includes('100% LEGAL') ? badgeHtml : ''}
+          <span class="truncate">${esc(opt.textContent.trim())}</span>
+        </span>
+        <span class="flex items-center gap-1.5 shrink-0">
+          ${badgeHtml && badgeHtml.includes('100% LEGAL') ? badgeHtml : ''}
+          ${checkSvg}
+        </span>
+      `;
+
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const changed = sel.value !== opt.value;
+        sel.value = opt.value;
+        syncDoraSelectTrigger(sel);
+        closeDoraSelectMenu();
+        if (changed) {
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+
+      listEl.appendChild(item);
+    });
+  }
+
+  renderList();
+  document.body.appendChild(portal);
+  activeDoraPortal = portal;
+
+  const rect = btn.getBoundingClientRect();
+  const minW = Math.max(rect.width, 200);
+  const maxW = Math.min(Math.max(minW, rect.width), window.innerWidth - 16);
+  portal.style.minWidth = `${minW}px`;
+  portal.style.maxWidth = `${maxW}px`;
+
+  const portalHeight = Math.min(portal.scrollHeight || 240, 310);
+  const spaceBelow = window.innerHeight - rect.bottom - 10;
+  const spaceAbove = rect.top - 10;
+  const openUpward = spaceBelow < Math.min(portalHeight, 190) && spaceAbove > spaceBelow;
+
+  let left = rect.left;
+  if (left + maxW > window.innerWidth - 8) {
+    left = Math.max(8, window.innerWidth - maxW - 8);
+  }
+  portal.style.left = `${left}px`;
+
+  if (openUpward) {
+    portal.classList.add('is-up');
+    portal.style.top = `${Math.max(8, rect.top - portalHeight - 6)}px`;
+  } else {
+    portal.style.top = `${rect.bottom + 6}px`;
+  }
+
+  requestAnimationFrame(() => {
+    portal.classList.add('is-open');
+    const selectedItem = listEl.querySelector('.is-selected');
+    if (selectedItem) selectedItem.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function upgradeSelectElement(sel) {
+  if (!sel || sel.dataset.doraUpgraded === '1') return;
+  sel.dataset.doraUpgraded = '1';
+
+  const wrap = document.createElement('div');
+  const selClasses = (sel.className || '').split(/\s+/);
+  const layoutClasses = selClasses.filter((c) =>
+    /^(col-span-|max-w-|w-full|w-\d|flex-1|shrink-0|sm:max-w-|md:col-span-)/.test(c)
+  );
+  const isInlineCompact = sel.id === 'logFilterCat' || sel.id === 'schedMethod';
+  const extraSizeCls =
+    sel.id === 'userbotSelector'
+      ? 'min-w-[210px] sm:min-w-[260px]'
+      : isInlineCompact && !layoutClasses.some((c) => c.startsWith('w-'))
+      ? '!w-auto min-w-[140px]'
+      : '';
+  wrap.className = `dora-select-wrap ${layoutClasses.join(' ')} ${extraSizeCls}`.trim();
+
+  sel.parentNode.insertBefore(wrap, sel);
+  sel.className = 'sr-only';
+  sel.tabIndex = -1;
+  wrap.appendChild(sel);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'dora-select-btn';
+  btn.setAttribute('aria-haspopup', 'listbox');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = `
+    <span class="flex items-center gap-2 min-w-0 flex-1">
+      <span data-dora-badge class="flex items-center shrink-0"></span>
+      <span data-dora-label class="truncate"></span>
+    </span>
+    <svg class="dora-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  `;
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openDoraSelectMenu(sel, btn);
+  });
+
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      openDoraSelectMenu(sel, btn);
+    } else if (e.key === 'Escape') {
+      closeDoraSelectMenu();
+    }
+  });
+
+  wrap.appendChild(btn);
+  sel._doraTrigger = btn;
+
+  const nativeDescriptor = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  if (nativeDescriptor) {
+    Object.defineProperty(sel, 'value', {
+      configurable: true,
+      get() {
+        return nativeDescriptor.get.call(this);
+      },
+      set(val) {
+        nativeDescriptor.set.call(this, val);
+        syncDoraSelectTrigger(this);
+      }
+    });
+  }
+
+  sel.addEventListener('change', () => syncDoraSelectTrigger(sel));
+
+  const obs = new MutationObserver(() => syncDoraSelectTrigger(sel));
+  obs.observe(sel, { childList: true, characterData: true, subtree: true });
+
+  syncDoraSelectTrigger(sel);
+}
+
+function initCustomDropdowns() {
+  document.querySelectorAll('select').forEach(upgradeSelectElement);
+
+  if (!window.__doraDropdownBound) {
+    window.__doraDropdownBound = true;
+    document.addEventListener('click', (e) => {
+      if (
+        activeDoraPortal &&
+        !(e.target instanceof Node && activeDoraPortal.contains(e.target)) &&
+        !(e.target instanceof Node && activeDoraTrigger?.contains(e.target))
+      ) {
+        closeDoraSelectMenu();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeDoraPortal) {
+        closeDoraSelectMenu();
+      }
+    });
+    window.addEventListener('resize', closeDoraSelectMenu);
+    window.addEventListener(
+      'scroll',
+      (e) => {
+        if (activeDoraPortal && !(e.target instanceof Node && activeDoraPortal.contains(e.target))) {
+          closeDoraSelectMenu();
+        }
+      },
+      true
+    );
+  }
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
+  initCustomDropdowns();
   const savedLang = localStorage.getItem('dorashin_lang') || 'en';
   setDashboardLanguage(savedLang, false);
 
