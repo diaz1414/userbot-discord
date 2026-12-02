@@ -366,12 +366,27 @@ class UserbotDatabase {
       .run(maxBots, discordId);
   }
 
-  listAllUsers(): Array<DiscordUserRecord & { bot_count: number; running_count: number }> {
+  setUserRole(discordId: string, role: UserRole): void {
+    this.db.prepare('UPDATE users SET role = ? WHERE discord_id = ?').run(role, discordId);
+  }
+
+  deleteUserAccount(discordId: string): boolean {
+    const res = this.db.prepare('DELETE FROM users WHERE discord_id = ?').run(discordId);
+    return res.changes > 0;
+  }
+
+  listAllUsers(): Array<
+    DiscordUserRecord & { bot_count: number; running_count: number; error_count: number }
+  > {
     return this.db
-      .query<DiscordUserRecord & { bot_count: number; running_count: number }, []>(
+      .query<
+        DiscordUserRecord & { bot_count: number; running_count: number; error_count: number },
+        []
+      >(
         `SELECT u.*,
                 COUNT(b.id) AS bot_count,
-                SUM(CASE WHEN b.status = 'running' THEN 1 ELSE 0 END) AS running_count
+                SUM(CASE WHEN b.status = 'running' THEN 1 ELSE 0 END) AS running_count,
+                SUM(CASE WHEN b.status = 'error' OR b.consecutive_errors > 0 THEN 1 ELSE 0 END) AS error_count
          FROM users u
          LEFT JOIN userbots b ON b.owner_discord_id = u.discord_id
          GROUP BY u.discord_id
@@ -1175,6 +1190,44 @@ class UserbotDatabase {
     this.db
       .prepare('DELETE FROM userbot_logs WHERE userbot_id = ? AND owner_discord_id = ?')
       .run(userbotId, ownerDiscordId);
+  }
+
+  listLogsAdmin(userbotId: string, limit = 150): LogRecord[] {
+    return this.db
+      .query<LogRecord, [string, number]>(
+        `SELECT * FROM userbot_logs
+         WHERE userbot_id = ?
+         ORDER BY id DESC
+         LIMIT ?`
+      )
+      .all(userbotId, Math.min(300, Math.max(1, limit)));
+  }
+
+  listGlobalErrorAndWarnLogs(limit = 80): Array<
+    LogRecord & { bot_name: string; bot_status: string; owner_username: string }
+  > {
+    return this.db
+      .query<LogRecord & { bot_name: string; bot_status: string; owner_username: string }, [number]>(
+        `SELECT l.*, b.name AS bot_name, b.status AS bot_status, u.username AS owner_username
+         FROM userbot_logs l
+         JOIN userbots b ON b.id = l.userbot_id
+         JOIN users u ON u.discord_id = l.owner_discord_id
+         WHERE l.level IN ('error', 'warn')
+         ORDER BY l.id DESC
+         LIMIT ?`
+      )
+      .all(Math.min(200, Math.max(1, limit)));
+  }
+
+  purgeLogsOlderThan(days = 7): number {
+    const cutoff = Date.now() - Math.max(1, days) * 24 * 60 * 60 * 1000;
+    const res = this.db.prepare('DELETE FROM userbot_logs WHERE created_at < ?').run(cutoff);
+    return res.changes;
+  }
+
+  optimizeDatabase(): void {
+    this.db.exec('PRAGMA wal_checkpoint(TRUNCATE);');
+    this.db.exec('VACUUM;');
   }
 
   /* ==================== PUBLIC & OWNER AGGREGATES ==================== */

@@ -61,12 +61,15 @@ describe('Mandatory Discord Auth Gate & Tenant Isolation', () => {
     expect(res.headers.get('location')).toBe('/login?next=/dashboard');
   });
 
-  test('Unauthenticated /api/userbots returns 401 DISCORD_AUTH_REQUIRED', async () => {
+  test('Unauthenticated /api/userbots and /api/owner/overview return 401 DISCORD_AUTH_REQUIRED', async () => {
     const res = await handleRequest(new Request('http://localhost:3000/api/userbots'));
     expect(res.status).toBe(401);
     const body = (await res.json()) as { ok: boolean; error: string };
     expect(body.ok).toBe(false);
     expect(body.error).toBe('DISCORD_AUTH_REQUIRED');
+
+    const owRes = await handleRequest(new Request('http://localhost:3000/api/owner/overview'));
+    expect(owRes.status).toBe(401);
   });
 
   test('Strict per-Discord-user tenant isolation in SQLite', () => {

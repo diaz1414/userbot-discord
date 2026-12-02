@@ -149,6 +149,14 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
 
     try {
       const { user, guilds } = await exchangeDiscordCode(code);
+      const existingUser = db.getUserById(user.discordId);
+      if (
+        !existingUser &&
+        !config.owner.discordIds.has(user.discordId) &&
+        db.getSetting('registration_open', 'true') !== 'true'
+      ) {
+        return redirect('/login?error=registration_closed');
+      }
       const dbUser = db.upsertDiscordUser(user);
 
       if (dbUser.is_banned === 1) {
@@ -831,24 +839,48 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
     }
 
     if (method === 'GET' && pathname === '/api/owner/overview') {
+      const mem = process.memoryUsage();
+      const users = db.listAllUsers();
+      const userbots = db.listAllUserbotsForOwnerPanel();
+      const recentErrors = db.listGlobalErrorAndWarnLogs(100);
+
       return jsonResponse({
         ok: true,
         telemetry: db.getPublicTelemetry(),
         activeWorkers: userbotManager.getActiveWorkerCount(),
+        errorBotsCount: userbots.filter((b) => b.status === 'error' || b.consecutive_errors > 0).length,
+        bannedUsersCount: users.filter((u) => u.is_banned === 1).length,
+        companionBot: {
+          configured: config.discord.isBotConfigured,
+          name: config.discord.botName,
+          online: companionBot.online,
+          tag: companionBot.botTag,
+        },
+        processStats: {
+          uptimeSec: Math.round(process.uptime()),
+          rssMb: Math.round(mem.rss / 1024 / 1024),
+          heapMb: Math.round(mem.heapUsed / 1024 / 1024),
+          sseClients: realtimeHub.getConnectedUserStreamCount(),
+        },
         settings: db.getAllSettings(),
-        users: db.listAllUsers(),
-        userbots: db.listAllUserbotsForOwnerPanel(),
+        users,
+        userbots,
+        recentErrors,
       });
     }
 
     if (method === 'POST' && pathname === '/api/owner/settings') {
       const body = await readJsonBody<{
         maintenanceMode?: boolean;
+        registrationOpen?: boolean;
         globalAnnouncement?: string;
         maxUserbotsGlobal?: number;
       }>(req);
       if (typeof body?.maintenanceMode === 'boolean') {
         db.setSetting('maintenance_mode', body.maintenanceMode ? 'true' : 'false');
+      }
+      if (typeof body?.registrationOpen === 'boolean') {
+        db.setSetting('registration_open', body.registrationOpen ? 'true' : 'false');
       }
       if (typeof body?.globalAnnouncement === 'string') {
         db.setSetting('global_announcement', body.globalAnnouncement.trim());
@@ -865,9 +897,78 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       return jsonResponse({ ok: true, stoppedCount: stopped });
     }
 
+    if (method === 'POST' && pathname === '/api/owner/boot-auto-restart') {
+      const started = userbotManager.bootAutoRestartGlobal();
+      return jsonResponse({ ok: true, startedCount: started });
+    }
+
+    if (method === 'POST' && pathname === '/api/owner/maintenance/cleanup') {
+      const body = await readJsonBody<{ olderThanDays?: number }>(req);
+      const purged = db.purgeLogsOlderThan(body?.olderThanDays ?? 7);
+      db.optimizeDatabase();
+      return jsonResponse({ ok: true, purgedLogs: purged });
+    }
+
+    /* ---------- OWNER PER-USERBOT CONTROLS ---------- */
+    const ownerBotMatch = pathname.match(/^\/api\/owner\/userbots\/([a-zA-Z0-9_-]+)(?:\/(.*))?$/);
+    if (ownerBotMatch) {
+      const botId = ownerBotMatch[1];
+      const sub = ownerBotMatch[2] || '';
+      const targetBot = db.getUserbotByIdAdmin(botId);
+      if (!targetBot) {
+        return jsonResponse({ ok: false, error: 'USERBOT_NOT_FOUND' }, 404);
+      }
+
+      if (method === 'GET' && sub === 'logs') {
+        return jsonResponse({
+          ok: true,
+          bot: db.getUserbotPublic(botId, targetBot.owner_discord_id),
+          logs: db.listLogsAdmin(botId, 150),
+        });
+      }
+
+      if (method === 'POST' && sub === 'start') {
+        const res = userbotManager.startUserbot(botId, targetBot.owner_discord_id);
+        return jsonResponse(res, res.ok ? 200 : 400);
+      }
+
+      if (method === 'POST' && sub === 'stop') {
+        const res = userbotManager.stopUserbot(
+          botId,
+          targetBot.owner_discord_id,
+          'Force stopped by Host Owner.'
+        );
+        return jsonResponse(res);
+      }
+
+      if (method === 'POST' && sub === 'restart') {
+        userbotManager.stopUserbot(
+          botId,
+          targetBot.owner_discord_id,
+          'Force restarted by Host Owner.'
+        );
+        const res = userbotManager.startUserbot(botId, targetBot.owner_discord_id);
+        return jsonResponse(res, res.ok ? 200 : 400);
+      }
+
+      if (method === 'DELETE' && sub === '') {
+        userbotManager.stopUserbot(
+          botId,
+          targetBot.owner_discord_id,
+          'Deleted by Host Owner.'
+        );
+        const deleted = db.deleteUserbot(botId, targetBot.owner_discord_id);
+        return jsonResponse({ ok: deleted });
+      }
+    }
+
+    /* ---------- OWNER PER-USER CONTROLS ---------- */
     const banMatch = pathname.match(/^\/api\/owner\/users\/([0-9]+)\/ban$/);
     if (method === 'POST' && banMatch) {
       const targetId = banMatch[1];
+      if (targetId === auth.ctx.user.discord_id) {
+        return jsonResponse({ ok: false, error: 'Cannot ban your own active owner account.' }, 400);
+      }
       const body = await readJsonBody<{ banned?: boolean }>(req);
       const banned = Boolean(body?.banned);
       db.setUserBan(targetId, banned);
@@ -875,6 +976,12 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
         userbotManager.stopAllForOwner(targetId);
       }
       return jsonResponse({ ok: true });
+    }
+
+    const stopUserBotsMatch = pathname.match(/^\/api\/owner\/users\/([0-9]+)\/stop-bots$/);
+    if (method === 'POST' && stopUserBotsMatch) {
+      const stopped = userbotManager.stopAllForOwner(stopUserBotsMatch[1]);
+      return jsonResponse({ ok: true, stoppedCount: stopped });
     }
 
     const quotaMatch = pathname.match(/^\/api\/owner\/users\/([0-9]+)\/quota$/);
@@ -887,6 +994,29 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
           : null;
       db.setUserMaxBotsOverride(targetId, val);
       return jsonResponse({ ok: true });
+    }
+
+    const roleMatch = pathname.match(/^\/api\/owner\/users\/([0-9]+)\/role$/);
+    if (method === 'POST' && roleMatch) {
+      const targetId = roleMatch[1];
+      if (targetId === auth.ctx.user.discord_id) {
+        return jsonResponse({ ok: false, error: 'Cannot demote yourself.' }, 400);
+      }
+      const body = await readJsonBody<{ role?: string }>(req);
+      const nextRole = body?.role === 'owner' ? 'owner' : 'user';
+      db.setUserRole(targetId, nextRole);
+      return jsonResponse({ ok: true });
+    }
+
+    const delUserMatch = pathname.match(/^\/api\/owner\/users\/([0-9]+)$/);
+    if (method === 'DELETE' && delUserMatch) {
+      const targetId = delUserMatch[1];
+      if (targetId === auth.ctx.user.discord_id) {
+        return jsonResponse({ ok: false, error: 'Cannot delete your own owner account.' }, 400);
+      }
+      userbotManager.stopAllForOwner(targetId);
+      const ok = db.deleteUserAccount(targetId);
+      return jsonResponse({ ok });
     }
   }
 

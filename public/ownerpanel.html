@@ -1,15 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Host Owner Panel • Dorashin User Bot (userbot.dorashin.my.id)</title>
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mochiypop+One&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            anime: ['"Mochiypop One"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
   <style>
     .manga-dots {
       background-color: #0b0f19;
@@ -21,27 +38,54 @@
       border: 2px solid #1e293b;
       box-shadow: 4px 4px 0px 0px #0284c7;
     }
+    .anime-btn {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 2px 2px 0px 0px rgba(0, 0, 0, 0.45);
+    }
+    .anime-btn:hover { transform: translate(-1px, -1px); }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake-anim { animation: shake 0.4s ease-in-out; }
   </style>
 </head>
 
 <body class="manga-dots text-slate-100 min-h-screen font-sans">
 
+  <!-- Toast -->
+  <div id="owToast" class="fixed bottom-5 right-5 z-[95] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="owToastInner" class="glass-panel rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-emerald-300 flex items-center gap-2">
+      <i data-lucide="check-circle" class="w-4 h-4"></i>
+      <span id="owToastMsg">Done!</span>
+    </div>
+  </div>
+
   <!-- Owner PIN Gate -->
   <div id="ownerPinGate" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
-    <div class="glass-panel max-w-md w-full rounded-3xl p-7 space-y-5">
+    <div id="pinGateCard" class="glass-panel max-w-md w-full rounded-3xl p-7 space-y-5">
       <div class="text-center">
-        <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center mx-auto mb-3">
-          <i data-lucide="crown" class="w-7 h-7"></i>
+        <div class="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="crown" class="w-8 h-8"></i>
         </div>
-        <h1 class="text-xl font-extrabold text-white" data-i18n="pinTitle">Host Owner Panel</h1>
+        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-black mb-2">HOST ROOT CONTROL</div>
+        <h1 class="text-xl font-extrabold text-white font-anime" data-i18n="pinTitle">Dorashin Owner Panel</h1>
         <p class="text-xs text-slate-400 mt-1" data-i18n="pinDesc">Requires active Discord login + Owner PIN or whitelisted Discord ID.</p>
       </div>
 
       <form onsubmit="submitOwnerPin(event)" class="space-y-3">
-        <input id="ownerPinInput" type="password" required placeholder="Enter OWNER_PIN"
-          class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center font-mono text-sky-300 text-sm focus:outline-none focus:border-sky-400">
+        <div class="relative">
+          <input id="ownerPinInput" type="password" required placeholder="Enter OWNER_PIN"
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center font-mono text-sky-300 text-sm focus:outline-none focus:border-sky-400">
+          <button type="button" onclick="togglePinEye()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+            <i id="pinEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+          </button>
+        </div>
         <p id="ownerPinErr" class="hidden text-xs text-rose-400 text-center font-semibold"></p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs">
+        <button type="submit" class="w-full anime-btn py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs">
           <span data-i18n="btnUnlock">Unlock Owner Panel</span>
         </button>
       </form>
@@ -52,117 +96,358 @@
   </div>
 
   <!-- Main Owner View -->
-  <div id="ownerView" class="hidden max-w-7xl mx-auto p-4 sm:p-8 space-y-6">
-    <header class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+  <div id="ownerView" class="hidden max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+    <!-- Sticky Header -->
+    <header class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <img src="/assets/avatar.jpg" alt="Dorashin" class="w-10 h-10 rounded-xl border border-amber-400">
+        <img src="/assets/avatar.jpg" alt="Dorashin" class="w-11 h-11 rounded-2xl border-2 border-amber-400 shrink-0">
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-white" data-i18n="panelTitle">Dorashin Host Owner Panel</h1>
-          <p class="text-xs text-slate-400" data-i18n="panelSub">Manage registered Discord users, quotas, maintenance &amp; active workers</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold text-white font-anime" data-i18n="panelTitle">Dorashin User Bot • Owner Panel</h1>
+            <span id="owCompanionBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">Bot: -</span>
+          </div>
+          <p class="text-[11px] text-slate-400 font-mono" id="owProcessLine">Uptime: - • RAM: - MB • SSE: 0</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <div class="flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5 text-xs font-bold">
-          <button id="owLangEn" onclick="setOwnerLang('en')" class="px-2 py-0.5 rounded text-sky-400 bg-slate-800">EN</button>
-          <button id="owLangId" onclick="setOwnerLang('id')" class="px-2 py-0.5 rounded text-slate-400">ID</button>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-0.5 text-xs font-bold">
+          <button id="owLangEn" onclick="setOwnerLang('en')" class="px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800">EN</button>
+          <button id="owLangId" onclick="setOwnerLang('id')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">ID</button>
         </div>
-        <button onclick="emergencyStopAll()" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold" data-i18n="btnEmergency">Emergency Stop All</button>
-        <a href="/dashboard" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold border border-slate-700">Dashboard</a>
+
+        <button onclick="loadOwnerOverview()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> <span data-i18n="btnRefresh">Refresh</span>
+        </button>
+
+        <button onclick="emergencyStopAll()" class="anime-btn px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="octagon-alert" class="w-3.5 h-3.5"></i> <span data-i18n="btnEmergency">Emergency Stop All</span>
+        </button>
+
+        <a href="/dashboard" class="px-3 py-2 rounded-xl bg-slate-900 text-slate-200 text-xs font-bold border border-slate-700 hover:border-sky-400">
+          Dashboard
+        </a>
       </div>
     </header>
 
-    <!-- Metrics -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- 6 KPI Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
       <div class="glass-panel rounded-2xl p-4">
-        <div class="text-xs text-slate-400 font-bold" data-i18n="mUsers">Total Users</div>
+        <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mUsers">Discord Users</div>
         <div id="owUsersCount" class="text-2xl font-black text-white font-mono mt-1">0</div>
+        <div class="text-[10px] text-rose-400 mt-0.5"><span id="owBannedCount">0</span> banned</div>
       </div>
       <div class="glass-panel rounded-2xl p-4">
-        <div class="text-xs text-slate-400 font-bold" data-i18n="mBots">Total Userbots</div>
+        <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mBots">Total Bots</div>
         <div id="owBotsCount" class="text-2xl font-black text-sky-400 font-mono mt-1">0</div>
+        <div class="text-[10px] text-slate-400 mt-0.5" data-i18n="mBotsSub">All tenants</div>
       </div>
       <div class="glass-panel rounded-2xl p-4">
-        <div class="text-xs text-slate-400 font-bold" data-i18n="mActive">Running Workers</div>
+        <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mActive">Running Now</div>
         <div id="owWorkersCount" class="text-2xl font-black text-emerald-400 font-mono mt-1">0</div>
+        <div class="text-[10px] text-emerald-400/80 mt-0.5" data-i18n="mActiveSub">Live workers</div>
       </div>
       <div class="glass-panel rounded-2xl p-4">
-        <div class="text-xs text-slate-400 font-bold" data-i18n="mRuns">Total Runs</div>
+        <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mErrors">Error Bots</div>
+        <div id="owErrorsCount" class="text-2xl font-black text-rose-400 font-mono mt-1">0</div>
+        <div class="text-[10px] text-rose-300/80 mt-0.5" data-i18n="mErrorsSub">Need attention</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mRuns">Total Cycles</div>
         <div id="owRunsCount" class="text-2xl font-black text-amber-300 font-mono mt-1">0</div>
+        <div class="text-[10px] text-amber-400/80 mt-0.5"><span id="owTriggersCount">0</span> triggers</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-[10px] text-slate-400 font-bold uppercase" data-i18n="mMaint">System Mode</div>
+        <div id="owMaintBadge" class="text-sm font-black text-emerald-300 mt-2">OPERATIONAL</div>
       </div>
     </div>
 
-    <!-- Global Settings -->
-    <div class="glass-panel rounded-3xl p-5 space-y-4">
-      <h2 class="text-sm font-extrabold text-white" data-i18n="settingsTitle">Global Platform Settings</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
-        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
-          <span class="text-xs font-bold text-slate-300" data-i18n="lblMaint">Maintenance Mode</span>
-          <input id="owMaintCheck" type="checkbox" class="w-4 h-4 rounded">
-        </label>
-        <div>
-          <label class="block text-xs font-bold text-slate-400 mb-1" data-i18n="lblMaxGlobal">Default Max Bots / User</label>
-          <input id="owMaxBots" type="number" min="1" max="50" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+    <!-- Navigation Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button onclick="switchOwTab('bots')" id="owTabBtn-bots"
+        class="px-4 py-2 rounded-2xl bg-sky-500 text-slate-950 font-black text-xs flex items-center gap-2">
+        <i data-lucide="bot" class="w-4 h-4"></i> <span data-i18n="tabBots">All Userbots Control</span>
+      </button>
+      <button onclick="switchOwTab('errors')" id="owTabBtn-errors"
+        class="px-4 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-slate-300 font-bold text-xs flex items-center gap-2 hover:text-white">
+        <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-400"></i> <span data-i18n="tabErrors">Error &amp; Alert Monitor</span>
+      </button>
+      <button onclick="switchOwTab('users')" id="owTabBtn-users"
+        class="px-4 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-slate-300 font-bold text-xs flex items-center gap-2 hover:text-white">
+        <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i> <span data-i18n="tabUsers">Discord Users &amp; Bans</span>
+      </button>
+      <button onclick="switchOwTab('settings')" id="owTabBtn-settings"
+        class="px-4 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-slate-300 font-bold text-xs flex items-center gap-2 hover:text-white">
+        <i data-lucide="settings-2" class="w-4 h-4 text-amber-400"></i> <span data-i18n="tabSettings">Platform Settings &amp; Tools</span>
+      </button>
+    </div>
+
+    <!-- ==================== TAB: ALL USERBOTS ==================== -->
+    <section id="owTab-bots" class="ow-tab glass-panel rounded-3xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setBotFilter('all')" id="bf-all" class="px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-bold">All</button>
+          <button onclick="setBotFilter('running')" id="bf-running" class="px-3 py-1.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 text-xs font-bold">Running</button>
+          <button onclick="setBotFilter('error')" id="bf-error" class="px-3 py-1.5 rounded-xl bg-slate-900 text-rose-400 border border-slate-800 text-xs font-bold">Errors Only</button>
+          <button onclick="setBotFilter('stopped')" id="bf-stopped" class="px-3 py-1.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 text-xs font-bold">Stopped</button>
         </div>
-        <button onclick="saveOwnerSettings()" class="py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs" data-i18n="btnSaveSettings">Save Platform Settings</button>
+        <input id="owBotSearch" oninput="renderBotsTable()" type="text" placeholder="Search bot name, owner, or Discord ID..."
+          class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white w-full sm:w-72 focus:outline-none focus:border-sky-400">
       </div>
-    </div>
+      <div id="owBotsList" class="space-y-2.5"></div>
+    </section>
 
-    <!-- Users Table -->
-    <div class="glass-panel rounded-3xl p-5 space-y-3">
-      <h2 class="text-sm font-extrabold text-white" data-i18n="usersTitle">Discord Users</h2>
-      <div id="owUsersList" class="space-y-2"></div>
+    <!-- ==================== TAB: ERROR MONITOR ==================== -->
+    <section id="owTab-errors" class="ow-tab hidden glass-panel rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400"></i>
+            <span data-i18n="errFeedTitle">Global Error &amp; Warning Feed</span>
+          </h2>
+          <p class="text-xs text-slate-400" data-i18n="errFeedDesc">Automatically captures rejected tokens (4004), expired cookies (401/403), rate limits, and network failures across all bots.</p>
+        </div>
+      </div>
+      <div id="owErrorsList" class="space-y-2 max-h-[560px] overflow-y-auto custom-scrollbar"></div>
+    </section>
+
+    <!-- ==================== TAB: DISCORD USERS ==================== -->
+    <section id="owTab-users" class="ow-tab hidden glass-panel rounded-3xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-base font-extrabold text-white" data-i18n="usersTitle">Registered Discord Users</h2>
+        <input id="owUserSearch" oninput="renderUsersTable()" type="text" placeholder="Search username or Discord ID..."
+          class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white w-full sm:w-72 focus:outline-none focus:border-sky-400">
+      </div>
+      <div id="owUsersList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB: PLATFORM SETTINGS & TOOLS ==================== -->
+    <section id="owTab-settings" class="ow-tab hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+        <h2 class="text-base font-extrabold text-white" data-i18n="settingsTitle">Global Platform Settings</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-bold text-white" data-i18n="lblMaint">Maintenance Mode</div>
+              <div class="text-[11px] text-slate-400" data-i18n="lblMaintSub">Blocks creating new userbots for non-owners</div>
+            </div>
+            <input id="owMaintCheck" type="checkbox" class="w-4 h-4 rounded">
+          </label>
+
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-900 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-bold text-white" data-i18n="lblRegOpen">Allow New User Registration</div>
+              <div class="text-[11px] text-slate-400" data-i18n="lblRegOpenSub">Allow brand new Discord accounts to sign up</div>
+            </div>
+            <input id="owRegCheck" type="checkbox" class="w-4 h-4 rounded">
+          </label>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblMaxGlobal">Default Max Bots / User</label>
+            <input id="owMaxBots" type="number" min="1" max="50" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-mono text-white">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblAnnounce">Global Announcement Banner</label>
+            <input id="owAnnounce" type="text" placeholder="Optional notice shown in telemetry..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+          </div>
+        </div>
+        <button onclick="saveOwnerSettings()" class="anime-btn px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs" data-i18n="btnSaveSettings">
+          Save Platform Settings
+        </button>
+      </div>
+
+      <!-- Bulk Maintenance Tools -->
+      <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+        <h2 class="text-base font-extrabold text-white" data-i18n="toolsTitle">Bulk Server &amp; Database Tools</h2>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="bootAutoRestartAll()" class="anime-btn px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold" data-i18n="btnBootAuto">
+            ▶ Start All Auto-Restart Bots
+          </button>
+          <button onclick="emergencyStopAll()" class="anime-btn px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold" data-i18n="btnEmergency">
+            ■ Emergency Stop All
+          </button>
+          <button onclick="cleanupDatabase()" class="anime-btn px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold" data-i18n="btnCleanupDb">
+            🧹 Purge Logs (&gt;7d) &amp; Optimize SQLite
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Inspect Userbot Logs Modal -->
+  <div id="botLogsModal" class="hidden fixed inset-0 z-[85] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel max-w-3xl w-full rounded-3xl p-6 space-y-4 border-2 border-sky-400">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="modalBotTitle" class="text-base font-extrabold text-white">Inspect Bot Logs</h3>
+          <p id="modalBotSub" class="text-xs text-slate-400 font-mono">-</p>
+        </div>
+        <button onclick="closeBotLogsModal()" class="p-1.5 rounded-xl bg-slate-800 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalBotLogsBody" class="p-4 rounded-2xl bg-slate-950 font-mono text-xs h-80 overflow-y-auto custom-scrollbar space-y-1.5"></div>
     </div>
   </div>
 
   <script>
     const OW_I18N = {
       en: {
-        pinTitle: 'Host Owner Panel',
+        pinTitle: 'Dorashin Owner Panel',
         pinDesc: 'Requires active Discord login + Owner PIN or whitelisted Discord ID.',
         btnUnlock: 'Unlock Owner Panel',
-        panelTitle: 'Dorashin Host Owner Panel',
-        panelSub: 'Manage registered Discord users, quotas, maintenance & active workers',
+        panelTitle: 'Dorashin User Bot • Owner Panel',
+        btnRefresh: 'Refresh',
         btnEmergency: 'Emergency Stop All',
-        mUsers: 'Total Users',
-        mBots: 'Total Userbots',
-        mActive: 'Running Workers',
-        mRuns: 'Total Runs',
+        mUsers: 'Discord Users',
+        mBots: 'Total Bots',
+        mBotsSub: 'All tenants',
+        mActive: 'Running Now',
+        mActiveSub: 'Live workers',
+        mErrors: 'Error Bots',
+        mErrorsSub: 'Need attention',
+        mRuns: 'Total Cycles',
+        mMaint: 'System Mode',
+        tabBots: 'All Userbots Control',
+        tabErrors: 'Error & Alert Monitor',
+        tabUsers: 'Discord Users & Bans',
+        tabSettings: 'Platform Settings & Tools',
+        errFeedTitle: 'Global Error & Warning Feed',
+        errFeedDesc: 'Automatically captures rejected tokens (4004), expired cookies (401/403), rate limits, and network failures across all bots.',
+        usersTitle: 'Registered Discord Users',
         settingsTitle: 'Global Platform Settings',
         lblMaint: 'Maintenance Mode',
+        lblMaintSub: 'Blocks creating new userbots for non-owners',
+        lblRegOpen: 'Allow New User Registration',
+        lblRegOpenSub: 'Allow brand new Discord accounts to sign up',
         lblMaxGlobal: 'Default Max Bots / User',
+        lblAnnounce: 'Global Announcement Banner',
         btnSaveSettings: 'Save Platform Settings',
-        usersTitle: 'Discord Users'
+        toolsTitle: 'Bulk Server & Database Tools',
+        btnBootAuto: '▶ Start All Auto-Restart Bots',
+        btnCleanupDb: '🧹 Purge Logs (>7d) & Optimize SQLite'
       },
       id: {
-        pinTitle: 'Panel Owner Host',
-        pinDesc: 'Wajib login Discord + PIN Owner atau ID Discord terdaftar.',
+        pinTitle: 'Panel Owner Dorashin',
+        pinDesc: 'Wajib login Discord aktif + PIN Owner atau ID Discord terdaftar.',
         btnUnlock: 'Buka Panel Owner',
-        panelTitle: 'Panel Owner Host Dorashin',
-        panelSub: 'Kelola user Discord terdaftar, kuota slot, maintenance & worker aktif',
-        btnEmergency: 'Hentikan Semua Worker',
-        mUsers: 'Total User',
+        panelTitle: 'Dorashin User Bot • Panel Owner',
+        btnRefresh: 'Muat Ulang',
+        btnEmergency: 'Hentikan Semua Bot',
+        mUsers: 'Pengguna Discord',
         mBots: 'Total Userbot',
-        mActive: 'Worker Berjalan',
+        mBotsSub: 'Semua pengguna',
+        mActive: 'Sedang Berjalan',
+        mActiveSub: 'Worker aktif',
+        mErrors: 'Bot Error',
+        mErrorsSub: 'Butuh perhatian',
         mRuns: 'Total Siklus',
+        mMaint: 'Mode Sistem',
+        tabBots: 'Kontrol Semua Userbot',
+        tabErrors: 'Monitor Error & Peringatan',
+        tabUsers: 'Akun Discord & Ban',
+        tabSettings: 'Pengaturan & Alat Server',
+        errFeedTitle: 'Log Error & Peringatan Global',
+        errFeedDesc: 'Otomatis menangkap token ditolak (4004), cookie expired (401/403), rate limit, dan gangguan jaringan di semua bot.',
+        usersTitle: 'Daftar Akun Discord Terdaftar',
         settingsTitle: 'Pengaturan Platform Global',
         lblMaint: 'Mode Maintenance',
+        lblMaintSub: 'Tahan pembuatan bot baru selain oleh owner',
+        lblRegOpen: 'Izinkan Pendaftaran User Baru',
+        lblRegOpenSub: 'Izinkan akun Discord baru mendaftar',
         lblMaxGlobal: 'Maks Bot Default / User',
-        btnSaveSettings: 'Simpan Pengaturan',
-        usersTitle: 'Daftar Pengguna Discord'
+        lblAnnounce: 'Banner Pengumuman Global',
+        btnSaveSettings: 'Simpan Pengaturan Platform',
+        toolsTitle: 'Alat Massal Server & Database',
+        btnBootAuto: '▶ Jalankan Semua Bot Auto-Restart',
+        btnCleanupDb: '🧹 Bersihkan Log (>7h) & Optimasi SQLite'
       }
     };
+
     let lang = 'en';
+    let ownerData = null;
+    let botStatusFilter = 'all';
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('owToast');
+      const inner = document.getElementById('owToastInner');
+      document.getElementById('owToastMsg').textContent = msg;
+      inner.className = isError
+        ? 'glass-panel border-rose-500/50 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-rose-300 flex items-center gap-2'
+        : 'glass-panel border-emerald-500/50 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold text-emerald-300 flex items-center gap-2';
+      t.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window.__owToastTimer);
+      window.__owToastTimer = setTimeout(() => t.classList.add('translate-y-24', 'opacity-0'), 3200);
+    }
 
     function setOwnerLang(next) {
       lang = next === 'id' ? 'id' : 'en';
       localStorage.setItem('dorashin_lang', lang);
-      document.getElementById('owLangEn').className = lang === 'en' ? 'px-2 py-0.5 rounded text-sky-400 bg-slate-800' : 'px-2 py-0.5 rounded text-slate-400';
-      document.getElementById('owLangId').className = lang === 'id' ? 'px-2 py-0.5 rounded text-sky-400 bg-slate-800' : 'px-2 py-0.5 rounded text-slate-400';
+      document.getElementById('owLangEn').className = lang === 'en' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
+      document.getElementById('owLangId').className = lang === 'id' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const k = el.getAttribute('data-i18n');
         if (OW_I18N[lang][k]) el.textContent = OW_I18N[lang][k];
       });
+    }
+
+    function togglePinEye() {
+      const inp = document.getElementById('ownerPinInput');
+      const icon = document.getElementById('pinEyeIcon');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      icon.setAttribute('data-lucide', inp.type === 'password' ? 'eye' : 'eye-off');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchOwTab(name) {
+      document.querySelectorAll('.ow-tab').forEach((el) => el.classList.add('hidden'));
+      ['bots', 'errors', 'users', 'settings'].forEach((k) => {
+        const btn = document.getElementById(`owTabBtn-${k}`);
+        if (k === name) {
+          btn.className = 'px-4 py-2 rounded-2xl bg-sky-500 text-slate-950 font-black text-xs flex items-center gap-2';
+        } else {
+          btn.className = 'px-4 py-2 rounded-2xl bg-slate-900 border border-slate-700 text-slate-300 font-bold text-xs flex items-center gap-2 hover:text-white';
+        }
+      });
+      document.getElementById(`owTab-${name}`).classList.remove('hidden');
+    }
+
+    function setBotFilter(f) {
+      botStatusFilter = f;
+      ['all', 'running', 'error', 'stopped'].forEach((k) => {
+        const el = document.getElementById(`bf-${k}`);
+        el.className = k === f
+          ? 'px-3 py-1.5 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-bold'
+          : 'px-3 py-1.5 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 text-xs font-bold';
+      });
+      renderBotsTable();
+    }
+
+    async function owApi(url, opts = {}) {
+      const res = await fetch(url, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) }
+      });
+      if (res.status === 401) {
+        window.location.replace('/login?next=/ownerpanel');
+        throw new Error('Unauthorized');
+      }
+      const data = await res.json();
+      if (!res.ok || data.ok === false) throw new Error(data.error || data.message || `HTTP ${res.status}`);
+      return data;
     }
 
     async function loadOwnerOverview() {
@@ -174,41 +459,184 @@
       if (res.status === 403) return false;
 
       const data = await res.json();
+      ownerData = data;
       document.getElementById('ownerPinGate').classList.add('hidden');
       document.getElementById('ownerView').classList.remove('hidden');
 
+      // KPIs
       document.getElementById('owUsersCount').textContent = data.telemetry.totalUsers;
+      document.getElementById('owBannedCount').textContent = data.bannedUsersCount || 0;
       document.getElementById('owBotsCount').textContent = data.telemetry.totalUserbots;
       document.getElementById('owWorkersCount').textContent = data.activeWorkers;
+      document.getElementById('owErrorsCount').textContent = data.errorBotsCount || 0;
       document.getElementById('owRunsCount').textContent = data.telemetry.totalRuns;
-      document.getElementById('owMaintCheck').checked = data.settings.maintenance_mode === 'true';
-      document.getElementById('owMaxBots').value = data.settings.max_userbots_global || '5';
+      document.getElementById('owTriggersCount').textContent = data.telemetry.totalTriggers;
 
-      document.getElementById('owUsersList').innerHTML = (data.users || [])
-        .map((u) => `
-          <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div class="flex items-center gap-2.5">
-              <img src="${u.avatar_url}" class="w-8 h-8 rounded-lg object-cover">
-              <div>
-                <div class="font-bold text-white">${u.global_name || u.username} <span class="text-slate-400 font-mono">(${u.discord_id})</span></div>
-                <div class="text-[11px] text-slate-400">Bots: ${u.bot_count || 0} • Running: ${u.running_count || 0} • Role: ${u.role}</div>
+      const maint = data.settings.maintenance_mode === 'true';
+      const maintBadge = document.getElementById('owMaintBadge');
+      maintBadge.textContent = maint ? 'MAINTENANCE' : 'OPERATIONAL';
+      maintBadge.className = maint ? 'text-sm font-black text-amber-300 mt-2' : 'text-sm font-black text-emerald-300 mt-2';
+
+      // Companion bot & process line
+      const cb = data.companionBot || {};
+      const cbEl = document.getElementById('owCompanionBadge');
+      cbEl.textContent = cb.configured ? `${cb.name}: ${cb.online ? 'ONLINE' : 'CONNECTING'}` : 'Companion Bot: Off';
+      cbEl.className = cb.online
+        ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+        : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700';
+
+      const ps = data.processStats || {};
+      document.getElementById('owProcessLine').textContent =
+        `Uptime: ${Math.floor((ps.uptimeSec || 0) / 60)}m • RAM: ${ps.rssMb || 0} MB (Heap ${ps.heapMb || 0} MB) • SSE: ${ps.sseClients || 0}`;
+
+      // Settings form
+      document.getElementById('owMaintCheck').checked = data.settings.maintenance_mode === 'true';
+      document.getElementById('owRegCheck').checked = data.settings.registration_open !== 'false';
+      document.getElementById('owMaxBots').value = data.settings.max_userbots_global || '5';
+      document.getElementById('owAnnounce').value = data.settings.global_announcement || '';
+
+      renderBotsTable();
+      renderErrorsList();
+      renderUsersTable();
+      if (window.lucide) lucide.createIcons();
+      return true;
+    }
+
+    function renderBotsTable() {
+      if (!ownerData) return;
+      const q = (document.getElementById('owBotSearch').value || '').toLowerCase().trim();
+      const bots = (ownerData.userbots || []).filter((b) => {
+        if (botStatusFilter === 'running' && b.status !== 'running') return false;
+        if (botStatusFilter === 'stopped' && b.status !== 'stopped') return false;
+        if (botStatusFilter === 'error' && b.status !== 'error' && !b.last_error && b.consecutive_errors === 0) return false;
+        if (!q) return true;
+        return (
+          b.name.toLowerCase().includes(q) ||
+          b.owner_username.toLowerCase().includes(q) ||
+          b.owner_discord_id.includes(q)
+        );
+      });
+
+      const container = document.getElementById('owBotsList');
+      if (bots.length === 0) {
+        container.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">No matching userbots found.</div>';
+        return;
+      }
+
+      const badgeColors = {
+        running: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+        error: 'bg-rose-500/20 text-rose-300 border-rose-500/30',
+        stopped: 'bg-slate-800 text-slate-300 border-slate-700',
+        validating: 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+      };
+
+      container.innerHTML = bots.map((b) => `
+        <div class="p-4 rounded-2xl bg-slate-900 border ${b.last_error || b.status === 'error' ? 'border-rose-500/40' : 'border-slate-800'} flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-start gap-3 min-w-0">
+            <img src="${esc(b.owner_avatar)}" onerror="this.src='/assets/avatar.jpg'" class="w-10 h-10 rounded-xl object-cover border border-slate-700 shrink-0">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-extrabold text-white">${esc(b.name)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeColors[b.status] || badgeColors.stopped}">${esc(b.status.toUpperCase())}</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-mono text-[10px]">${esc(b.platform)}</span>
               </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="toggleBan('${u.discord_id}', ${u.is_banned ? 'false' : 'true'})"
-                class="px-3 py-1 rounded-lg font-bold ${u.is_banned ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
-                ${u.is_banned ? 'Unban' : 'Ban'}
-              </button>
+              <div class="text-[11px] text-slate-400 mt-0.5 font-mono">
+                Owner: ${esc(b.owner_username)} (${esc(b.owner_discord_id)}) • Runs: ${b.total_runs} • Latency: ${b.heartbeat_latency_ms ?? '-'}ms
+              </div>
+              ${b.last_error ? `<div class="mt-1.5 text-[11px] font-mono text-rose-300 bg-rose-500/10 border border-rose-500/30 px-2.5 py-1 rounded-lg">⚠ ${esc(b.last_error)} (err x${b.consecutive_errors})</div>` : ''}
             </div>
           </div>
-        `).join('');
-      return true;
+
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button onclick="ownerBotAction('${esc(b.id)}', 'start')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[11px] font-bold">Start</button>
+            <button onclick="ownerBotAction('${esc(b.id)}', 'stop')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[11px] font-bold">Stop</button>
+            <button onclick="ownerBotAction('${esc(b.id)}', 'restart')" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-[11px] font-bold">Restart</button>
+            <button onclick="inspectBotLogs('${esc(b.id)}', '${esc(b.name)}', '${esc(b.owner_username)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">Logs</button>
+            <button onclick="toggleBan('${esc(b.owner_discord_id)}', true)" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px] font-bold">Ban Owner</button>
+            <button onclick="ownerDeleteBot('${esc(b.id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 text-[11px] font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderErrorsList() {
+      if (!ownerData) return;
+      const errors = ownerData.recentErrors || [];
+      const el = document.getElementById('owErrorsList');
+      if (errors.length === 0) {
+        el.innerHTML = '<div class="p-6 text-center text-xs text-emerald-400 font-bold">No errors or warnings recorded! All systems healthy.</div>';
+        return;
+      }
+      el.innerHTML = errors.map((e) => `
+        <div class="p-3.5 rounded-2xl bg-slate-900 border ${e.level === 'error' ? 'border-rose-500/40' : 'border-amber-500/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${e.level === 'error' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}">${esc(e.level.toUpperCase())}</span>
+              <span class="font-extrabold text-white">${esc(e.bot_name)}</span>
+              <span class="text-slate-400 font-mono">by ${esc(e.owner_username)}</span>
+              <span class="text-slate-500 font-mono text-[10px]">${new Date(e.created_at).toLocaleString()}</span>
+            </div>
+            <div class="font-mono text-[11px] text-slate-200 mt-1 break-all">${esc(e.message)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="ownerBotAction('${esc(e.userbot_id)}', 'restart')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[11px] font-bold">Restart</button>
+            <button onclick="ownerBotAction('${esc(e.userbot_id)}', 'stop')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-bold">Stop</button>
+            <button onclick="inspectBotLogs('${esc(e.userbot_id)}', '${esc(e.bot_name)}', '${esc(e.owner_username)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-[11px] font-bold">Logs</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderUsersTable() {
+      if (!ownerData) return;
+      const q = (document.getElementById('owUserSearch').value || '').toLowerCase().trim();
+      const users = (ownerData.users || []).filter((u) => {
+        if (!q) return true;
+        return (
+          u.username.toLowerCase().includes(q) ||
+          (u.global_name || '').toLowerCase().includes(q) ||
+          u.discord_id.includes(q)
+        );
+      });
+
+      document.getElementById('owUsersList').innerHTML = users.map((u) => `
+        <div class="p-3.5 rounded-2xl bg-slate-900 border ${u.is_banned ? 'border-rose-500/50' : 'border-slate-800'} flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${esc(u.avatar_url)}" onerror="this.src='/assets/avatar.jpg'" class="w-10 h-10 rounded-xl object-cover shrink-0">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-white">${esc(u.global_name || u.username)}</span>
+                <span class="text-slate-400 font-mono text-[11px]">(${esc(u.discord_id)})</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${u.role === 'owner' ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-300'}">${esc(u.role.toUpperCase())}</span>
+                ${u.is_banned ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/25 text-rose-300">BANNED</span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5 font-mono">
+                Bots: ${u.bot_count || 0} • Running: ${u.running_count || 0} • Errors: ${u.error_count || 0} • Quota: ${u.max_bots_override ?? 'Global'}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button onclick="setUserQuota('${esc(u.discord_id)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold">Set Quota</button>
+            <button onclick="stopUserBots('${esc(u.discord_id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold">Stop Bots</button>
+            <button onclick="toggleUserRole('${esc(u.discord_id)}', '${u.role === 'owner' ? 'user' : 'owner'}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 font-bold">
+              ${u.role === 'owner' ? 'Demote' : 'Make Owner'}
+            </button>
+            <button onclick="toggleBan('${esc(u.discord_id)}', ${u.is_banned ? 'false' : 'true'})"
+              class="px-2.5 py-1.5 rounded-lg font-bold ${u.is_banned ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+              ${u.is_banned ? 'Unban' : 'Ban Account'}
+            </button>
+            <button onclick="deleteUserAccount('${esc(u.discord_id)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     async function submitOwnerPin(e) {
       e.preventDefault();
       const pin = document.getElementById('ownerPinInput').value;
       const errEl = document.getElementById('ownerPinErr');
+      const card = document.getElementById('pinGateCard');
       const res = await fetch('/api/owner/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -222,36 +650,179 @@
         }
         errEl.textContent = d.error || 'Invalid PIN';
         errEl.classList.remove('hidden');
+        card.classList.remove('shake-anim');
+        void card.offsetWidth;
+        card.classList.add('shake-anim');
         return;
       }
       await loadOwnerOverview();
     }
 
-    async function saveOwnerSettings() {
-      await fetch('/api/owner/settings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          maintenanceMode: document.getElementById('owMaintCheck').checked,
-          maxUserbotsGlobal: Number(document.getElementById('owMaxBots').value) || 5
-        })
-      });
-      await loadOwnerOverview();
+    async function ownerBotAction(botId, action) {
+      try {
+        await owApi(`/api/owner/userbots/${encodeURIComponent(botId)}/${action}`, { method: 'POST', body: '{}' });
+        showToast(`Bot ${action} executed!`);
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
     }
 
-    async function emergencyStopAll() {
-      if (!confirm('Stop all running userbots across all users?')) return;
-      await fetch('/api/owner/emergency-stop', { method: 'POST', body: '{}' });
-      await loadOwnerOverview();
+    async function ownerDeleteBot(botId) {
+      if (!confirm('Delete this userbot and all its encrypted credentials permanently?')) return;
+      try {
+        await owApi(`/api/owner/userbots/${encodeURIComponent(botId)}`, { method: 'DELETE' });
+        showToast('Userbot deleted.');
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function inspectBotLogs(botId, botName, ownerName) {
+      try {
+        const data = await owApi(`/api/owner/userbots/${encodeURIComponent(botId)}/logs`);
+        document.getElementById('modalBotTitle').textContent = `Logs: ${botName}`;
+        document.getElementById('modalBotSub').textContent = `Bot ID: ${botId} • Owner: ${ownerName} • Status: ${data.bot?.status || '-'}`;
+        const body = document.getElementById('modalBotLogsBody');
+        const logs = data.logs || [];
+        if (logs.length === 0) {
+          body.innerHTML = '<div class="text-slate-500">No logs recorded for this bot.</div>';
+        } else {
+          const colors = { error: 'text-rose-400', warn: 'text-amber-300', success: 'text-emerald-400', info: 'text-sky-300' };
+          body.innerHTML = logs.map((l) => `
+            <div class="border-b border-slate-900 pb-1">
+              <span class="text-slate-500">[${new Date(l.created_at).toLocaleString()}]</span>
+              <span class="font-bold ${colors[l.level] || 'text-slate-300'}">[${esc(l.level.toUpperCase())}/${esc(l.category)}]</span>
+              <span class="text-slate-200">${esc(l.message)}</span>
+            </div>
+          `).join('');
+        }
+        document.getElementById('botLogsModal').classList.remove('hidden');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function closeBotLogsModal() {
+      document.getElementById('botLogsModal').classList.add('hidden');
     }
 
     async function toggleBan(discordId, banned) {
-      await fetch(`/api/owner/users/${discordId}/ban`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ banned })
-      });
-      await loadOwnerOverview();
+      if (banned && !confirm(`Ban Discord account ${discordId} and stop all their userbots?`)) return;
+      try {
+        await owApi(`/api/owner/users/${encodeURIComponent(discordId)}/ban`, {
+          method: 'POST',
+          body: JSON.stringify({ banned })
+        });
+        showToast(banned ? 'User banned & bots stopped!' : 'User unbanned!');
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function stopUserBots(discordId) {
+      try {
+        const data = await owApi(`/api/owner/users/${encodeURIComponent(discordId)}/stop-bots`, { method: 'POST', body: '{}' });
+        showToast(`Stopped ${data.stoppedCount} running bot(s).`);
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function setUserQuota(discordId) {
+      const raw = prompt('Enter max userbot slots for this user (leave empty to reset to global default):');
+      if (raw === null) return;
+      const num = raw.trim() === '' ? null : Number(raw.trim());
+      try {
+        await owApi(`/api/owner/users/${encodeURIComponent(discordId)}/quota`, {
+          method: 'POST',
+          body: JSON.stringify({ maxBots: num })
+        });
+        showToast('User quota updated!');
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function toggleUserRole(discordId, role) {
+      if (!confirm(`Change role of ${discordId} to ${role.toUpperCase()}?`)) return;
+      try {
+        await owApi(`/api/owner/users/${encodeURIComponent(discordId)}/role`, {
+          method: 'POST',
+          body: JSON.stringify({ role })
+        });
+        showToast(`Role updated to ${role}.`);
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function deleteUserAccount(discordId) {
+      if (!confirm(`PERMANENTLY DELETE user ${discordId} and ALL their bots/cookies?`)) return;
+      try {
+        await owApi(`/api/owner/users/${encodeURIComponent(discordId)}`, { method: 'DELETE' });
+        showToast('User account deleted.');
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function saveOwnerSettings() {
+      try {
+        await owApi('/api/owner/settings', {
+          method: 'POST',
+          body: JSON.stringify({
+            maintenanceMode: document.getElementById('owMaintCheck').checked,
+            registrationOpen: document.getElementById('owRegCheck').checked,
+            maxUserbotsGlobal: Number(document.getElementById('owMaxBots').value) || 5,
+            globalAnnouncement: document.getElementById('owAnnounce').value.trim()
+          })
+        });
+        showToast('Platform settings saved!');
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function emergencyStopAll() {
+      if (!confirm('EMERGENCY STOP: Stop ALL running userbots across ALL users?')) return;
+      try {
+        const data = await owApi('/api/owner/emergency-stop', { method: 'POST', body: '{}' });
+        showToast(`Stopped ${data.stoppedCount} running userbot(s)!`);
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function bootAutoRestartAll() {
+      try {
+        const data = await owApi('/api/owner/boot-auto-restart', { method: 'POST', body: '{}' });
+        showToast(`Started ${data.startedCount} auto-restart userbot(s)!`);
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function cleanupDatabase() {
+      try {
+        const data = await owApi('/api/owner/maintenance/cleanup', {
+          method: 'POST',
+          body: JSON.stringify({ olderThanDays: 7 })
+        });
+        showToast(`Purged ${data.purgedLogs} old log(s) & optimized SQLite!`);
+        await loadOwnerOverview();
+      } catch (err) {
+        showToast(err.message, true);
+      }
     }
 
     window.addEventListener('DOMContentLoaded', async () => {

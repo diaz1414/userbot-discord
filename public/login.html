@@ -265,6 +265,7 @@
         errOAuth: 'Discord OAuth2 is not configured in .env yet (set DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET).',
         errFailed: 'Discord authentication failed or was cancelled. Please try again.',
         errBanned: 'Your account has been suspended by the platform owner.',
+        errRegClosed: 'New user registration is currently closed by the platform owner.',
         loggedOut: 'You have been signed out safely.'
       },
       id: {
@@ -293,6 +294,7 @@
         errOAuth: 'Discord OAuth2 belum dikonfigurasi di file .env (isi DISCORD_CLIENT_ID dan DISCORD_CLIENT_SECRET).',
         errFailed: 'Autentikasi Discord gagal atau dibatalkan. Silakan coba lagi.',
         errBanned: 'Akun Anda telah diblokir oleh pemilik platform.',
+        errRegClosed: 'Pendaftaran akun baru saat ini sedang ditutup oleh pemilik platform.',
         loggedOut: 'Anda telah keluar dari sesi dengan aman.'
       }
     };
@@ -334,6 +336,7 @@
         box.className = 'mb-5 p-3.5 rounded-2xl text-xs font-semibold border bg-rose-500/15 border-rose-500/40 text-rose-300';
         if (err === 'oauth_not_configured') box.textContent = LOGIN_I18N[currentLang].errOAuth;
         else if (err === 'account_banned') box.textContent = LOGIN_I18N[currentLang].errBanned;
+        else if (err === 'registration_closed') box.textContent = LOGIN_I18N[currentLang].errRegClosed;
         else box.textContent = LOGIN_I18N[currentLang].errFailed;
       } else if (loggedOut) {
         box.classList.remove('hidden');

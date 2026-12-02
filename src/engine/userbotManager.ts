@@ -235,6 +235,18 @@ class UserbotWorkerManager {
     return count;
   }
 
+  public bootAutoRestartGlobal(): number {
+    const bots = db.listAutoRestartUserbots();
+    let started = 0;
+    for (const bot of bots) {
+      if (bot.auto_restart === 1 && !this.workers.has(bot.id)) {
+        const res = this.startUserbot(bot.id, bot.owner_discord_id, true);
+        if (res.ok) started++;
+      }
+    }
+    return started;
+  }
+
   public getActiveWorkerCount(): number {
     return this.workers.size;
   }
