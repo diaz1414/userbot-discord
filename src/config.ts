@@ -42,6 +42,10 @@ export const config = {
     botToken: (process.env.DISCORD_BOT_TOKEN || '').trim(),
     botName: (process.env.DISCORD_BOT_NAME || 'Dorashin User Bot').trim(),
     botStatusText: (process.env.DISCORD_BOT_STATUS_TEXT || 'userbot.dorashin.my.id').trim(),
+    userTokens: parseList(process.env.DISCORD_USER_TOKEN).filter(
+      (t) => t.length > 20 && !t.includes('your_token')
+    ),
+    userStatusText: (process.env.DISCORD_USER_STATUS_TEXT || 'userbot.dorashin.my.id').trim(),
     inviteUrl: (process.env.DISCORD_INVITE_URL || '').trim(),
     domainVerification: (process.env.DISCORD_DOMAIN_VERIFICATION || '').trim(),
     get isConfigured(): boolean {

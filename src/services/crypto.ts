@@ -141,11 +141,35 @@ function detectDiscordNonAuthCookies(keys: string[], domainHint: string | null):
 }
 
 /**
+ * Parse single or comma/newline-separated tokens, stripping optional
+ * `DISCORD_USER_TOKEN=`, `Authorization:`, `Bearer`, and quotes.
+ */
+export function parseTokenList(rawInput: string): string[] {
+  const withoutEnvPrefix = rawInput
+    .trim()
+    .replace(/^(?:DISCORD_USER_TOKEN|DISCORD_TOKEN|USER_TOKEN|TOKEN)\s*=\s*/i, '');
+
+  const parts = withoutEnvPrefix
+    .split(/[\r\n,]+/)
+    .map((part) =>
+      part
+        .trim()
+        .replace(/^authorization\s*:\s*/i, '')
+        .replace(/^Bearer\s+/i, '')
+        .replace(/^["']+|["']+$/g, '')
+        .trim()
+    )
+    .filter((t) => t.length > 0);
+
+  return Array.from(new Set(parts));
+}
+
+/**
  * Parse and normalize multi-format userbot credentials:
  * - Cookie-Editor / EditThisCookie JSON array
  * - Standard HTTP Cookie header (`key1=val1; key2=val2`)
  * - Multiline `KEY=VALUE` pairs
- * - Raw Bearer/Userbot token or Telegram StringSession
+ * - Raw Bearer/Userbot token (single or comma/newline-separated) or Session String
  */
 export function parseCredentialInput(
   rawInput: string,
@@ -156,8 +180,42 @@ export function parseCredentialInput(
     throw new Error('Credential payload cannot be empty.');
   }
 
-  // Raw token or session string mode
+  // Raw token or session string mode (supports single or comma/newline list)
   if (credType === 'token' || credType === 'session_string') {
+    if (credType === 'token') {
+      const tokens = parseTokenList(trimmed);
+      if (tokens.length === 0) {
+        throw new Error('Token payload cannot be empty.');
+      }
+      if (tokens.length === 1) {
+        return {
+          normalizedHeader: tokens[0],
+          pairs: [{ name: 'token', value: tokens[0] }],
+          cookieCount: 1,
+          keys: ['token'],
+          domainHint: 'api-token',
+          expiresHint: null,
+          maskedPreview: maskSecret(tokens[0]),
+          formatDetected: 'raw_token',
+          warning: null,
+        };
+      }
+      const preview =
+        tokens.slice(0, 3).map((t) => maskSecret(t)).join(', ') +
+        (tokens.length > 3 ? ` (+${tokens.length - 3} more)` : '');
+      return {
+        normalizedHeader: tokens.join(','),
+        pairs: tokens.map((t, i) => ({ name: `token_${i + 1}`, value: t })),
+        cookieCount: tokens.length,
+        keys: tokens.map((_, i) => `token_${i + 1}`),
+        domainHint: 'multi-token',
+        expiresHint: null,
+        maskedPreview: preview,
+        formatDetected: 'raw_token',
+        warning: null,
+      };
+    }
+
     const cleaned = trimmed
       .replace(/^authorization\s*:\s*/i, '')
       .replace(/^Bearer\s+/i, '')
@@ -168,7 +226,7 @@ export function parseCredentialInput(
       pairs: [{ name: credType, value: cleaned }],
       cookieCount: 1,
       keys: [credType],
-      domainHint: credType === 'token' ? 'api-token' : 'session-string',
+      domainHint: 'session-string',
       expiresHint: null,
       maskedPreview: maskSecret(cleaned),
       formatDetected: 'raw_token',

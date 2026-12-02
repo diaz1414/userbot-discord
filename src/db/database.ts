@@ -7,6 +7,7 @@ import {
   encryptSecret,
   maskProxyUrl,
   parseCredentialInput,
+  parseTokenList,
   randomId,
 } from '../services/crypto.ts';
 import type {
@@ -920,6 +921,33 @@ class UserbotDatabase {
     return this.toPublicCredentialDTO(row);
   }
 
+  saveCredentialBatch(input: {
+    userbotId: string;
+    ownerDiscordId: string;
+    label: string;
+    credType: CredentialType;
+    rawPayload: string;
+    domainHint?: string | null;
+  }): CredentialPublicDTO[] {
+    if (input.credType === 'token') {
+      const tokens = parseTokenList(input.rawPayload);
+      if (tokens.length > 1) {
+        const baseLabel = input.label.trim() || 'Discord Token';
+        return tokens.map((tok, idx) =>
+          this.saveCredential({
+            userbotId: input.userbotId,
+            ownerDiscordId: input.ownerDiscordId,
+            label: `${baseLabel} #${idx + 1}`,
+            credType: 'token',
+            rawPayload: tok,
+            domainHint: input.domainHint,
+          })
+        );
+      }
+    }
+    return [this.saveCredential(input)];
+  }
+
   getDecryptedPrimaryCredential(
     userbotId: string,
     ownerDiscordId: string
@@ -939,6 +967,31 @@ class UserbotDatabase {
       record: this.toPublicCredentialDTO(row),
       plaintext,
     };
+  }
+
+  getAllDecryptedTokenCredentials(
+    userbotId: string,
+    ownerDiscordId: string
+  ): Array<{ record: CredentialPublicDTO; plaintext: string }> {
+    const rows = this.db
+      .query<CredentialRecord, [string, string]>(
+        `SELECT * FROM userbot_credentials
+         WHERE userbot_id = ? AND owner_discord_id = ? AND cred_type = 'token'
+         ORDER BY updated_at DESC`
+      )
+      .all(userbotId, ownerDiscordId);
+
+    const out: Array<{ record: CredentialPublicDTO; plaintext: string }> = [];
+    for (const row of rows) {
+      const plaintext = decryptSecret(row.encrypted_payload, row.iv, row.auth_tag);
+      const record = this.toPublicCredentialDTO(row);
+      // Also support legacy comma-joined token entries if any exist
+      const splitTokens = parseTokenList(plaintext);
+      for (const tok of splitTokens) {
+        out.push({ record, plaintext: tok });
+      }
+    }
+    return out;
   }
 
   markCredentialValidity(credId: string, isValid: boolean): void {

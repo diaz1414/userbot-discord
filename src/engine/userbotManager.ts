@@ -185,9 +185,13 @@ class UserbotWorkerManager {
     this.workers.set(botId, worker);
     this.emitBotStatus(botId, ownerId);
 
-    // If Discord Userbot with token credential, connect live Gateway for Always-Online & AFK
+    // If Discord Userbot with token credential(s), connect all valid tokens to Gateway
     if (bot.platform === 'discord_user' && cred.record.cred_type === 'token') {
-      discordGateway.connect(bot, cred.plaintext);
+      const tokenCreds = db.getAllDecryptedTokenCredentials(botId, ownerId);
+      discordGateway.connectMany(
+        bot,
+        tokenCreds.map((c) => ({ credId: c.record.id, token: c.plaintext }))
+      );
     }
 
     // Trigger immediate initial probe asynchronously

@@ -4,6 +4,7 @@ import {
   encryptSecret,
   maskProxyUrl,
   parseCredentialInput,
+  parseTokenList,
   signValue,
   verifySignedValue,
 } from '../src/services/crypto.ts';
@@ -60,6 +61,12 @@ describe('Crypto & Cookie Vault', () => {
     // Strips Authorization / Bearer / quotes cleanly for Discord tokens
     const cleanedToken = parseCredentialInput('Authorization: "MTIzNDU2Nzg5.abcdef.xyz"', 'token');
     expect(cleanedToken.normalizedHeader).toBe('MTIzNDU2Nzg5.abcdef.xyz');
+
+    // Supports DISCORD_USER_TOKEN=t1, t2, t3 multi-token list
+    const multiTokens = parseTokenList('DISCORD_USER_TOKEN=tok111111, tok222222, "tok333333"');
+    expect(multiTokens).toEqual(['tok111111', 'tok222222', 'tok333333']);
+    const parsedMultiTok = parseCredentialInput('DISCORD_USER_TOKEN=tok111111, tok222222', 'token');
+    expect(parsedMultiTok.cookieCount).toBe(2);
   });
 
   test('Masks proxy credentials safely', () => {

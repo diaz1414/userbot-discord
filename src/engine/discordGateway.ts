@@ -39,7 +39,9 @@ interface DiscordMessageCreate {
 }
 
 interface GatewayConnection {
+  connKey: string;
   botId: string;
+  credId: string;
   ownerId: string;
   token: string;
   ws: WebSocket;
@@ -132,16 +134,33 @@ class DiscordGatewayManager {
   }
 
   public isConnected(botId: string): boolean {
-    const conn = this.connections.get(botId);
-    return Boolean(conn && conn.ws.readyState === WebSocket.OPEN);
+    for (const conn of this.connections.values()) {
+      if (conn.botId === botId && conn.ws.readyState === WebSocket.OPEN) {
+        return true;
+      }
+    }
+    return false;
   }
 
-  public connect(bot: UserbotRecord, token: string): void {
+  public connectMany(bot: UserbotRecord, items: Array<{ credId: string; token: string }>): void {
     this.disconnect(bot.id);
+    items.forEach((item, idx) => {
+      this.connectSingle(bot, item.token, `${item.credId}_${idx}`);
+    });
+  }
 
+  public connect(bot: UserbotRecord, token: string, credId = 'primary'): void {
+    this.disconnect(bot.id);
+    this.connectSingle(bot, token, credId);
+  }
+
+  private connectSingle(bot: UserbotRecord, token: string, credId: string): void {
+    const connKey = `${bot.id}:${credId}`;
     const ws = new WebSocket('wss://gateway.discord.gg/?v=10&encoding=json');
     const conn: GatewayConnection = {
+      connKey,
       botId: bot.id,
+      credId,
       ownerId: bot.owner_discord_id,
       token,
       ws,
@@ -152,7 +171,7 @@ class DiscordGatewayManager {
       stoppedManually: false,
     };
 
-    this.connections.set(bot.id, conn);
+    this.connections.set(connKey, conn);
 
     ws.addEventListener('open', () => {
       this.logAndEmit(
@@ -160,7 +179,7 @@ class DiscordGatewayManager {
         bot.owner_discord_id,
         'info',
         'worker',
-        'Connected to Discord Gateway WebSocket. Waiting for HELLO...'
+        `Connected token (${credId}) to Discord Gateway WebSocket...`
       );
     });
 
@@ -178,25 +197,30 @@ class DiscordGatewayManager {
         clearInterval(conn.heartbeatTimer);
         conn.heartbeatTimer = null;
       }
-      this.connections.delete(bot.id);
+      this.connections.delete(connKey);
 
       if (conn.stoppedManually) return;
 
       const isAuthFailed = evt.code === 4004;
       const msg = isAuthFailed
-        ? 'Discord Gateway rejected token (4004 Authentication Failed). Please update your token in Vault.'
-        : `Discord Gateway closed (code ${evt.code}).`;
+        ? `Discord Gateway rejected token (${credId}) [4004 Authentication Failed]. Please update your token in Vault.`
+        : `Discord Gateway (${credId}) closed (code ${evt.code}).`;
 
       this.logAndEmit(bot.id, bot.owner_discord_id, isAuthFailed ? 'error' : 'warn', 'worker', msg);
 
       if (isAuthFailed) {
-        const cred = db.getDecryptedPrimaryCredential(bot.id, bot.owner_discord_id);
-        if (cred) db.markCredentialValidity(cred.record.id, false);
-        db.updateUserbotRuntimeState(bot.id, {
-          status: 'error',
-          lastError: 'Discord token rejected (4004)',
-          uptimeStartedAt: null,
-        });
+        const baseCredId = credId.replace(/_\d+$/, '');
+        if (baseCredId.startsWith('crd_')) {
+          db.markCredentialValidity(baseCredId, false);
+        }
+        const stillOpen = this.isConnected(bot.id);
+        if (!stillOpen) {
+          db.updateUserbotRuntimeState(bot.id, {
+            status: 'error',
+            lastError: 'Discord token rejected (4004)',
+            uptimeStartedAt: null,
+          });
+        }
       }
     });
 
@@ -206,42 +230,48 @@ class DiscordGatewayManager {
         bot.owner_discord_id,
         'error',
         'worker',
-        'Discord Gateway WebSocket encountered a connection error.'
+        `Discord Gateway WebSocket (${credId}) encountered a connection error.`
       );
     });
   }
 
   public updatePresence(bot: UserbotRecord): void {
-    const conn = this.connections.get(bot.id);
-    if (!conn || conn.ws.readyState !== WebSocket.OPEN) return;
-
-    conn.ws.send(
-      JSON.stringify({
-        op: 3,
-        d: buildPresencePayload(bot),
-      })
-    );
-    this.logAndEmit(
-      bot.id,
-      bot.owner_discord_id,
-      'info',
-      'worker',
-      `Updated Discord presence -> ${bot.presence_status.toUpperCase()} (${bot.presence_activity_text || 'no custom text'}).`
-    );
+    let updated = 0;
+    for (const conn of this.connections.values()) {
+      if (conn.botId === bot.id && conn.ws.readyState === WebSocket.OPEN) {
+        conn.ws.send(
+          JSON.stringify({
+            op: 3,
+            d: buildPresencePayload(bot),
+          })
+        );
+        updated++;
+      }
+    }
+    if (updated > 0) {
+      this.logAndEmit(
+        bot.id,
+        bot.owner_discord_id,
+        'info',
+        'worker',
+        `Updated Discord presence on ${updated} connection(s) -> ${bot.presence_status.toUpperCase()} (${bot.presence_activity_text || 'no custom text'}).`
+      );
+    }
   }
 
   public disconnect(botId: string): void {
-    const conn = this.connections.get(botId);
-    if (!conn) return;
-    conn.stoppedManually = true;
-    if (conn.heartbeatTimer) {
-      clearInterval(conn.heartbeatTimer);
-      conn.heartbeatTimer = null;
+    for (const [connKey, conn] of this.connections.entries()) {
+      if (conn.botId !== botId) continue;
+      conn.stoppedManually = true;
+      if (conn.heartbeatTimer) {
+        clearInterval(conn.heartbeatTimer);
+        conn.heartbeatTimer = null;
+      }
+      try {
+        conn.ws.close(1000, 'Stopped by user');
+      } catch {}
+      this.connections.delete(connKey);
     }
-    try {
-      conn.ws.close(1000, 'Stopped by user');
-    } catch {}
-    this.connections.delete(botId);
   }
 
   private async handleGatewayPayload(conn: GatewayConnection, payload: GatewayPayload): Promise<void> {

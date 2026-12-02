@@ -437,7 +437,7 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       const credType: CredentialType = isValidCredType(body.credential.credType)
         ? body.credential.credType
         : 'token';
-      db.saveCredential({
+      db.saveCredentialBatch({
         userbotId: created.id,
         ownerDiscordId: ownerId,
         label: body.credential.label || 'Primary Credential',
@@ -614,7 +614,7 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       }
 
       const credType: CredentialType = isValidCredType(body.credType) ? body.credType : 'cookie';
-      const cred = db.saveCredential({
+      const savedList = db.saveCredentialBatch({
         userbotId: botId,
         ownerDiscordId: ownerId,
         label: body.label || 'Primary Credential',
@@ -622,19 +622,24 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
         rawPayload: body.rawPayload,
         domainHint: body.domainHint,
       });
+      const firstCred = savedList[0];
 
       db.addLog({
         userbotId: botId,
         ownerDiscordId: ownerId,
         level: 'success',
         category: 'cookie',
-        message: `Stored encrypted ${cred.cred_type} "${cred.label}" (${cred.cookie_count} key(s)) in Vault.`,
+        message:
+          savedList.length > 1
+            ? `Stored ${savedList.length} encrypted tokens in Vault.`
+            : `Stored encrypted ${firstCred.cred_type} "${firstCred.label}" (${firstCred.cookie_count} key(s)) in Vault.`,
       });
 
       return jsonResponse(
         {
           ok: true,
-          credential: cred,
+          credential: firstCred,
+          addedCount: savedList.length,
           credentials: db.listCredentialsPublic(botId, ownerId),
         },
         201

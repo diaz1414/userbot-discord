@@ -17,15 +17,24 @@ class CompanionDiscordBot {
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private seq: number | null = null;
   private stopped = false;
+  private envUserSockets: Array<{
+    ws: WebSocket;
+    heartbeat: ReturnType<typeof setInterval> | null;
+    seq: number | null;
+  }> = [];
   public online = false;
   public botTag: string | null = null;
 
   public start(): void {
-    if (!config.discord.isBotConfigured) {
-      return;
-    }
     this.stopped = false;
-    this.connect();
+    if (config.discord.isBotConfigured) {
+      this.connect();
+    }
+    if (config.discord.userTokens.length > 0) {
+      config.discord.userTokens.forEach((tok, idx) => {
+        this.connectEnvUserToken(tok, idx + 1);
+      });
+    }
   }
 
   public stop(): void {
@@ -45,6 +54,76 @@ class CompanionDiscordBot {
       } catch {}
       this.ws = null;
     }
+    for (const item of this.envUserSockets) {
+      if (item.heartbeat) clearInterval(item.heartbeat);
+      try {
+        item.ws.close(1000, 'Shutdown');
+      } catch {}
+    }
+    this.envUserSockets = [];
+  }
+
+  private connectEnvUserToken(token: string, index: number): void {
+    const ws = new WebSocket('wss://gateway.discord.gg/?v=10&encoding=json');
+    const holder: {
+      ws: WebSocket;
+      heartbeat: ReturnType<typeof setInterval> | null;
+      seq: number | null;
+    } = { ws, heartbeat: null, seq: null };
+    this.envUserSockets.push(holder);
+
+    ws.addEventListener('message', (evt) => {
+      try {
+        const frame = JSON.parse(String(evt.data)) as GatewayFrame;
+        if (typeof frame.s === 'number') holder.seq = frame.s;
+
+        if (frame.op === 10) {
+          const hello = frame.d as { heartbeat_interval?: number };
+          const ms = Math.max(10_000, hello?.heartbeat_interval ?? 41_250);
+          if (holder.heartbeat) clearInterval(holder.heartbeat);
+          holder.heartbeat = setInterval(() => {
+            if (ws.readyState === WebSocket.OPEN) {
+              ws.send(JSON.stringify({ op: 1, d: holder.seq }));
+            }
+          }, ms);
+
+          ws.send(
+            JSON.stringify({
+              op: 2,
+              d: {
+                token,
+                capabilities: 16381,
+                properties: { os: 'Windows', browser: 'Chrome', device: '' },
+                presence: {
+                  since: null,
+                  activities: config.discord.userStatusText
+                    ? [{ name: 'Custom Status', type: 4, state: config.discord.userStatusText }]
+                    : [],
+                  status: 'online',
+                  afk: false,
+                },
+                compress: false,
+              },
+            })
+          );
+        } else if (frame.op === 0 && frame.t === 'READY') {
+          const ready = frame.d as { user?: { username?: string } };
+          console.log(
+            `[ENV User Token #${index}] Always-Online active as @${ready.user?.username || 'unknown'}`
+          );
+        }
+      } catch {}
+    });
+
+    ws.addEventListener('close', (evt) => {
+      if (holder.heartbeat) {
+        clearInterval(holder.heartbeat);
+        holder.heartbeat = null;
+      }
+      if (evt.code === 4004) {
+        console.warn(`[ENV User Token #${index}] Rejected by Discord (4004 Invalid Token).`);
+      }
+    });
   }
 
   private connect(): void {
