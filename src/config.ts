@@ -23,7 +23,7 @@ export const config = {
   port: parseIntSafe(process.env.PORT, 3000, 1),
   host: process.env.HOST || '0.0.0.0',
   nodeEnv: process.env.NODE_ENV || 'development',
-  dashboardUrl: (process.env.DASHBOARD_URL || 'http://localhost:3000').replace(/\/+$/, ''),
+  dashboardUrl: (process.env.DASHBOARD_URL || 'https://userbot.dorashin.my.id').replace(/\/+$/, ''),
   defaultLang: (process.env.DEFAULT_LANG === 'id' ? 'id' : 'en') as LanguageCode,
 
   sessionSecret:
@@ -38,13 +38,24 @@ export const config = {
     clientSecret: (process.env.DISCORD_CLIENT_SECRET || '').trim(),
     redirectUri:
       (process.env.DISCORD_REDIRECT_URI || '').trim() ||
-      `${(process.env.DASHBOARD_URL || 'http://localhost:3000').replace(/\/+$/, '')}/auth/discord/callback`,
+      `${(process.env.DASHBOARD_URL || 'https://userbot.dorashin.my.id').replace(/\/+$/, '')}/auth/discord/callback`,
+    botToken: (process.env.DISCORD_BOT_TOKEN || '').trim(),
+    botName: (process.env.DISCORD_BOT_NAME || 'Dorashin User Bot').trim(),
+    botStatusText: (process.env.DISCORD_BOT_STATUS_TEXT || 'userbot.dorashin.my.id').trim(),
+    inviteUrl: (process.env.DISCORD_INVITE_URL || '').trim(),
+    domainVerification: (process.env.DISCORD_DOMAIN_VERIFICATION || '').trim(),
     get isConfigured(): boolean {
       return (
         this.clientId.length > 5 &&
         this.clientSecret.length > 5 &&
         !this.clientId.includes('your_discord_') &&
         !this.clientSecret.includes('your_discord_')
+      );
+    },
+    get isBotConfigured(): boolean {
+      return (
+        this.botToken.length > 10 &&
+        !this.botToken.includes('your_discord_')
       );
     },
   },

@@ -107,6 +107,33 @@ describe('Mandatory Discord Auth Gate & Tenant Isolation', () => {
     expect(credsA.length).toBe(1);
     expect(credsA[0].masked_preview).not.toContain('very_secret_cookie_value_999');
 
+    // Update Presence, AFK, and Scheduled Discord Channel Message
+    const updatedBot = db.updateUserbot(botA.id, userA.discord_id, {
+      platform: 'discord_user',
+      presenceStatus: 'dnd',
+      presenceActivityType: 4,
+      presenceActivityText: 'Always Online 24/7',
+      afkEnabled: true,
+      afkMessage: 'Hey {user}, currently sleeping!',
+      afkCooldownSec: 180,
+    });
+    expect(updatedBot?.presence_status).toBe('dnd');
+    expect(updatedBot?.afk_enabled).toBe(1);
+    expect(updatedBot?.afk_cooldown_sec).toBe(180);
+
+    const sched = db.createSchedule({
+      userbotId: botA.id,
+      ownerDiscordId: userA.discord_id,
+      name: '2h Channel Reminder',
+      scheduleType: 'interval',
+      intervalMinutes: 120,
+      actionType: 'discord_channel_message',
+      targetUrl: '123456789012345678',
+      payloadJson: JSON.stringify({ channelId: '123456789012345678', content: 'Bump!' }),
+    });
+    expect(sched.action_type).toBe('discord_channel_message');
+    expect(sched.interval_minutes).toBe(120);
+
     // Clean up test userbots
     db.deleteUserbot(botA.id, userA.discord_id);
   });

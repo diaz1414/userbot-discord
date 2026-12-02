@@ -11,11 +11,13 @@ const DASH_I18N = {
     navSectionMain: 'Control Workspace',
     tabOverview: 'Overview & Live Console',
     tabVault: 'Cookie & Token Vault',
+    tabPresence: 'Always-Online & AFK',
     tabWorker: 'Worker, Proxy & Webhook',
     navSectionAuto: 'Automation Engine',
     tabRules: 'Auto-Responder & Rules',
     tabScheduler: 'Scheduled Tasks',
     tabLogs: 'Activity & Audit Logs',
+    tabGuide: 'How to Use (Tutorial)',
     tabOwnerPanel: 'Host Owner Panel',
     activeBotLabel: 'Active Userbot',
     btnStart: 'Start',
@@ -66,11 +68,36 @@ const DASH_I18N = {
     btnSimulate: 'Simulate',
     rulesListTitle: 'Configured Rules',
     schedAddTitle: 'Create Scheduled Job',
-    lblIntervalMin: 'Interval (min)',
+    lblIntervalMin: 'Interval (min, e.g. 120 = 2h)',
     lblDailyTime: 'Daily Time (HH:MM)',
+    lblChannelId: 'Target Discord Channel ID',
+    lblAutoMsg: 'Message to Send Automatically',
     btnAddSchedule: '+ Create Schedule',
     schedListTitle: 'Active Schedules',
     logsTitle: 'Userbot Audit & Execution Logs',
+    presTitle: '24/7 Discord Always-Online Presence',
+    presDesc: 'Keep your Discord status online 24/7 even when your PC/phone is turned off. Works in "Online Only" mode without needing any rules or schedules!',
+    lblPresStatus: 'Online Status',
+    lblActType: 'Activity Type',
+    lblActText: 'Status / Activity Text',
+    presTip: 'Tip: Just want Always-Online? Set platform to <strong>Discord Userbot</strong>, save your Token in Vault, pick your status here, and click <strong>Start</strong>!',
+    afkTitle: 'AFK Auto-Reply (DM & Mention)',
+    afkDesc: 'Automatically reply when someone messages you while you\'re AFK or sleeping.',
+    afkEnableLbl: 'Enable AFK',
+    lblAfkMsg: 'AFK Reply Message',
+    hintAfkVars: 'Variables: <code>{user}</code>, <code>{afk_reason}</code>, <code>{time}</code>',
+    lblAfkCooldown: 'Cooldown (sec)',
+    togAfkDm: 'Reply DMs',
+    togAfkMention: 'Reply @Mention',
+    btnSavePresence: 'Save Presence & AFK Settings',
+    guideTitle: 'Free Userbot Tutorial & Quick Recipes',
+    guideSub: 'Everything you need to run Always-Online, AFK Auto-Reply, Periodic Messages, or Cookie Keep-Alive 24/7.',
+    g1Title: '1. Always-Online Only',
+    g1Body: 'Create a bot with platform <strong>Discord Userbot</strong>, paste your token in <strong>Cookie &amp; Token Vault</strong> (type: Token), set Online/Idle/DND + Custom Status in <strong>Always-Online &amp; AFK</strong>, then click <strong>Start</strong>.',
+    g2Title: '2. AFK Auto-Reply',
+    g2Body: 'In <strong>Always-Online &amp; AFK</strong>, turn ON <strong>Enable AFK</strong>, write your reply (supports <code>{user}</code>), set a cooldown (120s recommended), and save. Anyone who DMs or @mentions you gets an automatic reply!',
+    g3Title: '3. Send Every X Hours',
+    g3Body: 'Open <strong>Scheduled Tasks</strong>, choose <strong>Discord Channel Message</strong>, set interval in minutes (e.g. <code>60</code> = 1 hour, <code>120</code> = 2 hours), paste the Discord Channel ID, type your message, and click Create!',
     modalCreateTitle: 'Create New Userbot',
     lblInitialCred: 'Initial Cookie / Token (Optional, can add later)',
     btnCancel: 'Cancel',
@@ -86,11 +113,13 @@ const DASH_I18N = {
     navSectionMain: 'Ruang Kontrol',
     tabOverview: 'Ringkasan & Konsol Live',
     tabVault: 'Vault Cookie & Token',
+    tabPresence: 'Online Terus & AFK',
     tabWorker: 'Worker, Proxy & Webhook',
     navSectionAuto: 'Mesin Otomasi',
     tabRules: 'Auto-Responder & Rule',
     tabScheduler: 'Tugas Terjadwal',
     tabLogs: 'Log Aktivitas & Audit',
+    tabGuide: 'Cara Pakai (Tutorial)',
     tabOwnerPanel: 'Panel Owner Host',
     activeBotLabel: 'Userbot Aktif',
     btnStart: 'Jalankan',
@@ -141,11 +170,36 @@ const DASH_I18N = {
     btnSimulate: 'Simulasikan',
     rulesListTitle: 'Daftar Rule Aktif',
     schedAddTitle: 'Buat Jadwal Otomatis',
-    lblIntervalMin: 'Interval (menit)',
+    lblIntervalMin: 'Interval (menit, misal 120 = 2 jam)',
     lblDailyTime: 'Jam Harian (HH:MM)',
+    lblChannelId: 'ID Channel Discord Tujuan',
+    lblAutoMsg: 'Pesan yang Dikirim Otomatis',
     btnAddSchedule: '+ Buat Jadwal',
     schedListTitle: 'Daftar Jadwal Aktif',
     logsTitle: 'Log Audit & Eksekusi Userbot',
+    presTitle: 'Status Discord Online Terus 24/7',
+    presDesc: 'Jaga status Discord kamu tetap online 24/7 meski HP atau PC mati. Bisa dipakai mode "Online Saja" tanpa perlu rule atau jadwal!',
+    lblPresStatus: 'Status Online',
+    lblActType: 'Tipe Aktivitas',
+    lblActText: 'Teks Status / Aktivitas',
+    presTip: 'Tips: Mau sekadar Online terus? Set platform ke <strong>Discord Userbot</strong>, simpan Token di Vault, pilih status di sini, lalu klik <strong>Jalankan</strong>!',
+    afkTitle: 'Auto-Reply Saat AFK (DM & Mention)',
+    afkDesc: 'Balas otomatis saat ada yang chat DM atau @mention kamu ketika sedang AFK atau tidur.',
+    afkEnableLbl: 'Aktifkan AFK',
+    lblAfkMsg: 'Pesan Balasan AFK',
+    hintAfkVars: 'Variabel: <code>{user}</code>, <code>{afk_reason}</code>, <code>{time}</code>',
+    lblAfkCooldown: 'Cooldown (detik)',
+    togAfkDm: 'Balas DM',
+    togAfkMention: 'Balas @Mention',
+    btnSavePresence: 'Simpan Pengaturan Online & AFK',
+    guideTitle: 'Tutorial Userbot Gratis & Resep Cepat',
+    guideSub: 'Semua panduan untuk menyalakan Online Terus 24/7, Auto-Reply AFK, Kirim Pesan Berkala, atau Cookie Keep-Alive.',
+    g1Title: '1. Sekadar Online Terus',
+    g1Body: 'Buat bot dengan platform <strong>Discord Userbot</strong>, tempel token di <strong>Vault Cookie &amp; Token</strong> (tipe: Token), atur Online/Idle/DND + Custom Status di <strong>Online Terus &amp; AFK</strong>, lalu klik <strong>Jalankan</strong>.',
+    g2Title: '2. Auto-Reply Saat AFK',
+    g2Body: 'Di menu <strong>Online Terus &amp; AFK</strong>, nyalakan <strong>Aktifkan AFK</strong>, tulis balasan (bisa pakai <code>{user}</code>), atur cooldown (disarankan 120d), lalu simpan. DM atau @mention masuk otomatis terbalas!',
+    g3Title: '3. Kirim Pesan Tiap X Jam',
+    g3Body: 'Buka <strong>Tugas Terjadwal</strong>, pilih <strong>Pesan Channel Discord</strong>, atur interval menit (mis. <code>60</code> = 1 jam, <code>120</code> = 2 jam), tempel ID Channel Discord, tulis pesan, lalu klik Buat Jadwal!',
     modalCreateTitle: 'Buat Userbot Baru',
     lblInitialCred: 'Cookie / Token Awal (Opsional, bisa diisi nanti)',
     btnCancel: 'Batal',
@@ -275,6 +329,13 @@ function switchTab(tabId) {
   if (nav) {
     nav.classList.add('bg-slate-800', 'text-white');
     nav.classList.remove('text-slate-400');
+  }
+  if (tabId === 'guide') {
+    document.getElementById('workspaceContent').classList.remove('hidden');
+    document.getElementById('emptyBotState').classList.add('hidden');
+  } else if (userbotsList.length === 0) {
+    document.getElementById('workspaceContent').classList.add('hidden');
+    document.getElementById('emptyBotState').classList.remove('hidden');
   }
   if (window.innerWidth < 768) closeMobileSidebar();
 }
@@ -410,6 +471,16 @@ function renderActiveBot() {
   document.getElementById('cfgAutoRestart').checked = bot.auto_restart === 1;
   document.getElementById('cfgNotifyExpire').checked = bot.notify_on_expire === 1;
   document.getElementById('cfgNotifyTrigger').checked = bot.notify_on_trigger === 1;
+
+  // Populate Presence & AFK Form
+  document.getElementById('presStatus').value = bot.presence_status || 'online';
+  document.getElementById('presActType').value = String(bot.presence_activity_type ?? 4);
+  document.getElementById('presActText').value = bot.presence_activity_text || '';
+  document.getElementById('afkEnabled').checked = bot.afk_enabled === 1;
+  document.getElementById('afkMessage').value = bot.afk_message || '';
+  document.getElementById('afkCooldown').value = bot.afk_cooldown_sec || 120;
+  document.getElementById('afkReplyDm').checked = bot.afk_reply_dm !== 0;
+  document.getElementById('afkReplyMention').checked = bot.afk_reply_mention !== 0;
 
   renderCredentialsList();
   renderRulesList();
@@ -753,24 +824,76 @@ function renderSchedulesList() {
   if (window.lucide) lucide.createIcons();
 }
 
+async function savePresenceAndAfk() {
+  if (!activeBotId) return;
+  try {
+    await apiFetch(`/api/userbots/${encodeURIComponent(activeBotId)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        presenceStatus: document.getElementById('presStatus').value,
+        presenceActivityType: Number(document.getElementById('presActType').value),
+        presenceActivityText: document.getElementById('presActText').value.trim(),
+        afkEnabled: document.getElementById('afkEnabled').checked,
+        afkMessage: document.getElementById('afkMessage').value.trim(),
+        afkCooldownSec: Number(document.getElementById('afkCooldown').value) || 120,
+        afkReplyDm: document.getElementById('afkReplyDm').checked,
+        afkReplyMention: document.getElementById('afkReplyMention').checked
+      })
+    });
+    showToast('Presence & AFK settings saved!');
+    await loadUserbots(activeBotId);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+}
+
+function onSchedActionChange() {
+  const action = document.getElementById('schedAction').value;
+  const dcBox = document.getElementById('schedDiscordFields');
+  const httpBox = document.getElementById('schedHttpFields');
+  if (action === 'discord_channel_message') {
+    dcBox.classList.remove('hidden');
+    httpBox.classList.add('hidden');
+  } else {
+    dcBox.classList.add('hidden');
+    httpBox.classList.remove('hidden');
+  }
+}
+
 async function createSchedule() {
   if (!activeBotId) return;
+  const actionType = document.getElementById('schedAction').value;
+  let targetUrl = document.getElementById('schedTargetUrl').value.trim();
+  let payloadJson = document.getElementById('schedPayload').value.trim();
+
+  if (actionType === 'discord_channel_message') {
+    const channelId = document.getElementById('schedChannelId').value.trim();
+    const content = document.getElementById('schedDiscordMsg').value.trim();
+    if (!channelId || !content) {
+      showToast('Channel ID and Message text are required.', true);
+      return;
+    }
+    targetUrl = channelId;
+    payloadJson = JSON.stringify({ channelId, content });
+  }
+
   try {
     const data = await apiFetch(`/api/userbots/${encodeURIComponent(activeBotId)}/schedules`, {
       method: 'POST',
       body: JSON.stringify({
         name: document.getElementById('schedName').value.trim(),
         scheduleType: document.getElementById('schedType').value,
-        actionType: document.getElementById('schedAction').value,
-        intervalMinutes: Number(document.getElementById('schedIntervalMin').value) || 30,
+        actionType,
+        intervalMinutes: Number(document.getElementById('schedIntervalMin').value) || 120,
         dailyTimeHhmm: document.getElementById('schedDailyTime').value || '09:00',
         httpMethod: document.getElementById('schedMethod').value,
-        targetUrl: document.getElementById('schedTargetUrl').value.trim(),
-        payloadJson: document.getElementById('schedPayload').value.trim()
+        targetUrl,
+        payloadJson
       })
     });
     activeBotDetail.schedules = data.schedules;
     document.getElementById('schedName').value = '';
+    if (document.getElementById('schedDiscordMsg')) document.getElementById('schedDiscordMsg').value = '';
     renderSchedulesList();
     showToast('Scheduled job created!');
   } catch (err) {

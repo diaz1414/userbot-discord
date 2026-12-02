@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Required • Dorashin Userbot Cloud</title>
+  <title>Login &amp; Tutorial • Dorashin Free Userbot Cloud</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#38BDF8">
 
@@ -17,7 +17,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mochiypop+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mochiypop+One&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -25,7 +25,8 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            anime: ['"Mochiypop One"', 'sans-serif']
+            anime: ['"Mochiypop One"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
           }
         }
       }
@@ -42,6 +43,11 @@
       border: 2px solid #1e293b;
       box-shadow: 5px 5px 0px 0px #0284c7;
     }
+    .anime-card-amber {
+      background: #111827;
+      border: 2px solid #334155;
+      box-shadow: 5px 5px 0px 0px #d97706;
+    }
     .anime-btn {
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.45);
@@ -55,7 +61,6 @@
 
 <body class="manga-dots text-slate-100 min-h-screen flex flex-col font-sans">
 
-  <!-- Top Bar -->
   <header class="p-4 sm:px-8 flex items-center justify-between max-w-6xl mx-auto w-full">
     <a href="/" class="flex items-center gap-2.5 text-sm font-bold text-slate-300 hover:text-white transition">
       <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
@@ -68,62 +73,122 @@
     </div>
   </header>
 
-  <main class="flex-1 flex items-center justify-center p-4">
-    <div class="anime-card max-w-md w-full rounded-3xl p-6 sm:p-8 relative overflow-hidden">
-      <div class="text-center mb-6">
-        <div class="relative inline-block mb-4">
-          <img src="/assets/avatar.jpg" alt="Dorashin" class="w-20 h-20 rounded-3xl object-cover border-2 border-sky-400 shadow-[3px_3px_0px_#0284c7] mx-auto">
-          <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-[#5865F2] border-2 border-slate-900 flex items-center justify-center text-white">
-            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-          </span>
+  <main class="flex-1 flex items-center justify-center p-4 pb-10">
+    <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Mandatory Discord Login Card -->
+      <div class="lg:col-span-5 anime-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="text-center mb-6">
+          <div class="relative inline-block mb-4">
+            <img src="/assets/avatar.jpg" alt="Dorashin" class="w-20 h-20 rounded-3xl object-cover border-2 border-sky-400 shadow-[3px_3px_0px_#0284c7] mx-auto">
+            <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-[#5865F2] border-2 border-slate-900 flex items-center justify-center text-white">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+
+          <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold mb-2" data-i18n="gateBadge">
+            100% FREE • MANDATORY DISCORD LOGIN
+          </div>
+          <h1 class="text-2xl font-extrabold text-white font-anime" data-i18n="gateTitle">Login with Discord</h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed" data-i18n="gateDesc">
+            Sign in with Discord to unlock your free Userbot Dashboard, Always-Online Presence, AFK Auto-Reply, Scheduled Messages, and Encrypted Cookie Vault.
+          </p>
         </div>
 
-        <div class="inline-block px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-bold mb-2" data-i18n="gateBadge">
-          MANDATORY DISCORD GATE
+        <div id="alertBox" class="hidden mb-5 p-3.5 rounded-2xl text-xs font-semibold border"></div>
+
+        <div class="space-y-4">
+          <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-900/90 border border-slate-800 cursor-pointer select-none">
+            <span class="text-xs font-semibold text-slate-300" data-i18n="rememberLabel">Keep me signed in (30 Days)</span>
+            <input type="checkbox" id="rememberMe" checked class="w-4 h-4 rounded bg-slate-950 border-slate-700 text-indigo-500 focus:ring-0">
+          </label>
+
+          <button onclick="startDiscordLogin()"
+            class="w-full anime-btn py-3.5 px-5 rounded-2xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-black text-sm border-2 border-indigo-300 flex items-center justify-center gap-2.5">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+            </svg>
+            <span data-i18n="btnDiscord">Continue with Discord OAuth2</span>
+          </button>
+
+          <button id="demoLoginBtn" onclick="startDemoLogin()"
+            class="hidden w-full py-2.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-bold text-xs border border-amber-500/40 flex items-center justify-center gap-2 transition">
+            <i data-lucide="flask-conical" class="w-4 h-4"></i>
+            <span data-i18n="btnDemo">Local Dev Demo Login (ALLOW_DEMO_LOGIN=true)</span>
+          </button>
         </div>
-        <h1 class="text-2xl font-extrabold text-white font-anime" data-i18n="gateTitle">Login with Discord</h1>
-        <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed" data-i18n="gateDesc">
-          To add Cookies, Sessions, or manage Userbots in the Web Dashboard, you must authenticate with your Discord account first.
-        </p>
+
+        <div class="mt-6 pt-5 border-t border-slate-800 space-y-2 text-[11px] text-slate-400">
+          <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span data-i18n="sec1">AES-256-GCM encrypted Cookie &amp; Token storage per Discord ID.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="user-check" class="w-4 h-4 text-sky-400 shrink-0"></i>
+            <span data-i18n="sec2">Only requests identify &amp; guilds OAuth2 read scopes.</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Alert Banner -->
-      <div id="alertBox" class="hidden mb-5 p-3.5 rounded-2xl text-xs font-semibold border"></div>
+      <!-- Right: Quick Tutorial Card -->
+      <div class="lg:col-span-7 anime-card-amber rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-white" data-i18n="tutTitle">Quick Start Tutorial (Free Userbot Guide)</h2>
+              <p class="text-xs text-slate-400" data-i18n="tutSub">Follow these 4 simple steps right after you log in with Discord</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-black shrink-0" data-i18n="tutFreeBadge">100% FREE</span>
+        </div>
 
-      <!-- Remember Me + Login Button -->
-      <div class="space-y-4">
-        <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-900/90 border border-slate-800 cursor-pointer select-none">
-          <span class="text-xs font-semibold text-slate-300" data-i18n="rememberLabel">Keep me signed in (30 Days)</span>
-          <input type="checkbox" id="rememberMe" checked class="w-4 h-4 rounded bg-slate-950 border-slate-700 text-indigo-500 focus:ring-0">
-        </label>
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex gap-3">
+            <span class="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-300 font-black flex items-center justify-center shrink-0 text-xs">1</span>
+            <div>
+              <div class="font-extrabold text-white" data-i18n="t1Head">Create a Free Userbot Slot</div>
+              <p class="text-xs text-slate-400 mt-0.5" data-i18n="t1Body">In the Dashboard, click <strong>+ New Bot</strong>, name your bot, and pick <em>Discord Userbot</em> (for Always-Online, AFK &amp; Channel Sender) or <em>Web Cookie Automation</em>.</p>
+            </div>
+          </div>
 
-        <button onclick="startDiscordLogin()"
-          class="w-full anime-btn py-3.5 px-5 rounded-2xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-black text-sm border-2 border-indigo-300 flex items-center justify-center gap-2.5">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
-          </svg>
-          <span data-i18n="btnDiscord">Continue with Discord OAuth2</span>
-        </button>
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex gap-3">
+            <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 font-black flex items-center justify-center shrink-0 text-xs">2</span>
+            <div>
+              <div class="font-extrabold text-white" data-i18n="t2Head">Add Your Token or Cookie in the Encrypted Vault</div>
+              <p class="text-xs text-slate-400 mt-0.5" data-i18n="t2Body">Open the <strong>Cookie &amp; Token Vault</strong> tab, paste your Discord Token (type: <code>Token</code>) or Cookie JSON / header (type: <code>Cookie</code>), and click <strong>Encrypt &amp; Save</strong>.</p>
+            </div>
+          </div>
 
-        <!-- Shown ONLY when ALLOW_DEMO_LOGIN=true in .env -->
-        <button id="demoLoginBtn" onclick="startDemoLogin()"
-          class="hidden w-full py-2.5 px-4 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-bold text-xs border border-amber-500/40 flex items-center justify-center gap-2 transition">
-          <i data-lucide="flask-conical" class="w-4 h-4"></i>
-          <span data-i18n="btnDemo">Local Dev Demo Login (ALLOW_DEMO_LOGIN=true)</span>
-        </button>
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex gap-3">
+            <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 font-black flex items-center justify-center shrink-0 text-xs">3</span>
+            <div>
+              <div class="font-extrabold text-white" data-i18n="t3Head">Choose Your Use Case</div>
+              <ul class="text-xs text-slate-400 mt-1 space-y-1 list-disc list-inside" data-i18n="t3List">
+                <li><strong>Always-Online Only:</strong> Set status (Online/Idle/DND) + Custom Status text in <em>Presence &amp; AFK</em> tab, then click Start.</li>
+                <li><strong>AFK Auto-Reply:</strong> Toggle <em>AFK Auto-Reply</em> ON and customize your reply message &amp; cooldown for DMs / @mentions.</li>
+                <li><strong>Send Every X Hours:</strong> Open <em>Scheduled Tasks</em>, pick <em>Discord Channel Message</em>, enter Channel ID + interval (e.g. 120 min), and write your message!</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex gap-3">
+            <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 font-black flex items-center justify-center shrink-0 text-xs">4</span>
+            <div>
+              <div class="font-extrabold text-white" data-i18n="t4Head">Press Start &amp; Close Your Browser</div>
+              <p class="text-xs text-slate-400 mt-0.5" data-i18n="t4Body">Enable <strong>Auto-Restart on Boot</strong> in Worker Setup, click <strong>Start</strong>, and check the Live SSE Console. Your userbot keeps running 24/7 even when your PC or phone is off!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+          <span data-i18n="tutTip"><strong>Safety Tip:</strong> Use sensible intervals (e.g. 60–180 minutes) and AFK cooldowns (120+ seconds) to avoid rate limits. Never share your token or cookie with anyone!</span>
+        </div>
       </div>
 
-      <!-- Security Guarantees -->
-      <div class="mt-6 pt-5 border-t border-slate-800 space-y-2 text-[11px] text-slate-400">
-        <div class="flex items-center gap-2">
-          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-          <span data-i18n="sec1">AES-256-GCM encrypted Cookie &amp; Token storage per Discord ID.</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <i data-lucide="user-check" class="w-4 h-4 text-sky-400 shrink-0"></i>
-          <span data-i18n="sec2">Only requests `identify` &amp; `guilds` OAuth2 read scopes.</span>
-        </div>
-      </div>
     </div>
   </main>
 
@@ -131,14 +196,26 @@
     const LOGIN_I18N = {
       en: {
         backHome: 'Back to Home',
-        gateBadge: 'MANDATORY DISCORD GATE',
+        gateBadge: '100% FREE • MANDATORY DISCORD LOGIN',
         gateTitle: 'Login with Discord',
-        gateDesc: 'To add Cookies, Sessions, or manage Userbots in the Web Dashboard, you must authenticate with your Discord account first.',
+        gateDesc: 'Sign in with Discord to unlock your free Userbot Dashboard, Always-Online Presence, AFK Auto-Reply, Scheduled Messages, and Encrypted Cookie Vault.',
         rememberLabel: 'Keep me signed in (30 Days)',
         btnDiscord: 'Continue with Discord OAuth2',
         btnDemo: 'Local Dev Demo Login (ALLOW_DEMO_LOGIN=true)',
         sec1: 'AES-256-GCM encrypted Cookie &amp; Token storage per Discord ID.',
         sec2: 'Only requests identify &amp; guilds OAuth2 read scopes.',
+        tutTitle: 'Quick Start Tutorial (Free Userbot Guide)',
+        tutSub: 'Follow these 4 simple steps right after you log in with Discord',
+        tutFreeBadge: '100% FREE',
+        t1Head: 'Create a Free Userbot Slot',
+        t1Body: 'In the Dashboard, click <strong>+ New Bot</strong>, name your bot, and pick <em>Discord Userbot</em> (for Always-Online, AFK &amp; Channel Sender) or <em>Web Cookie Automation</em>.',
+        t2Head: 'Add Your Token or Cookie in the Encrypted Vault',
+        t2Body: 'Open the <strong>Cookie &amp; Token Vault</strong> tab, paste your Discord Token (type: <code>Token</code>) or Cookie JSON / header (type: <code>Cookie</code>), and click <strong>Encrypt &amp; Save</strong>.',
+        t3Head: 'Choose Your Use Case',
+        t3List: '<li><strong>Always-Online Only:</strong> Set status (Online/Idle/DND) + Custom Status text in <em>Presence &amp; AFK</em> tab, then click Start.</li><li><strong>AFK Auto-Reply:</strong> Toggle <em>AFK Auto-Reply</em> ON and customize your reply message &amp; cooldown for DMs / @mentions.</li><li><strong>Send Every X Hours:</strong> Open <em>Scheduled Tasks</em>, pick <em>Discord Channel Message</em>, enter Channel ID + interval (e.g. 120 min), and write your message!</li>',
+        t4Head: 'Press Start &amp; Close Your Browser',
+        t4Body: 'Enable <strong>Auto-Restart on Boot</strong> in Worker Setup, click <strong>Start</strong>, and check the Live SSE Console. Your userbot keeps running 24/7 even when your PC or phone is off!',
+        tutTip: '<strong>Safety Tip:</strong> Use sensible intervals (e.g. 60–180 minutes) and AFK cooldowns (120+ seconds) to avoid rate limits. Never share your token or cookie with anyone!',
         errOAuth: 'Discord OAuth2 is not configured in .env yet (set DISCORD_CLIENT_ID and DISCORD_CLIENT_SECRET).',
         errFailed: 'Discord authentication failed or was cancelled. Please try again.',
         errBanned: 'Your account has been suspended by the platform owner.',
@@ -146,14 +223,26 @@
       },
       id: {
         backHome: 'Kembali ke Beranda',
-        gateBadge: 'WAJIB LOGIN DISCORD',
+        gateBadge: '100% GRATIS • WAJIB LOGIN DISCORD',
         gateTitle: 'Login dengan Discord',
-        gateDesc: 'Untuk memasukkan Cookie, Session, atau mengatur Userbot di Web Dashboard, Anda wajib login dengan akun Discord terlebih dahulu.',
+        gateDesc: 'Masuk dengan akun Discord untuk membuka Dashboard Userbot gratis, Status Online Terus 24/7, Auto-Reply AFK, Kirim Pesan Terjadwal, dan Vault Cookie Terenkripsi.',
         rememberLabel: 'Tetap masuk (30 Hari)',
         btnDiscord: 'Lanjutkan dengan Discord OAuth2',
         btnDemo: 'Login Demo Lokal (ALLOW_DEMO_LOGIN=true)',
         sec1: 'Penyimpanan Cookie &amp; Token terenkripsi AES-256-GCM per ID Discord.',
         sec2: 'Hanya meminta izin baca dasar identify &amp; guilds OAuth2.',
+        tutTitle: 'Tutorial Cara Pakai (Panduan Userbot Gratis)',
+        tutSub: 'Ikuti 4 langkah mudah ini setelah kamu login dengan Discord',
+        tutFreeBadge: '100% GRATIS',
+        t1Head: 'Buat Slot Userbot Gratis',
+        t1Body: 'Di Dashboard, klik <strong>+ Bot Baru</strong>, beri nama bot, lalu pilih <em>Discord Userbot</em> (untuk Online Terus, AFK &amp; Kirim Pesan) atau <em>Otomasi Cookie Web</em>.',
+        t2Head: 'Masukkan Token atau Cookie ke Vault Terenkripsi',
+        t2Body: 'Buka tab <strong>Vault Cookie &amp; Token</strong>, tempel Token Discord (tipe: <code>Token</code>) atau JSON / header Cookie (tipe: <code>Cookie</code>), lalu klik <strong>Enkripsi &amp; Simpan</strong>.',
+        t3Head: 'Pilih Fitur yang Kamu Mau',
+        t3List: '<li><strong>Sekadar Online Terus:</strong> Atur status (Online/Idle/DND) + Custom Status di tab <em>Presence &amp; AFK</em>, lalu klik Jalankan.</li><li><strong>Auto-Reply Saat AFK:</strong> Aktifkan toggle <em>Auto-Reply AFK</em> lalu isi pesan balasan &amp; cooldown untuk DM / @mention.</li><li><strong>Kirim Tiap X Jam:</strong> Buka <em>Tugas Terjadwal</em>, pilih <em>Pesan Channel Discord</em>, isi ID Channel + interval (misal 120 menit = 2 jam), lalu tulis pesannya!</li>',
+        t4Head: 'Klik Jalankan &amp; Tutup Browser',
+        t4Body: 'Aktifkan <strong>Auto-Restart saat Boot</strong> di Pengaturan Worker, klik <strong>Jalankan</strong>, dan pantau Konsol Live. Userbot tetap jalan 24/7 meski HP/PC kamu mati!',
+        tutTip: '<strong>Tips Aman:</strong> Gunakan jeda waktu yang wajar (misal 60–180 menit) dan cooldown AFK (120+ detik) agar terhindar dari rate limit. Jangan pernah bagikan token atau cookie ke orang lain!',
         errOAuth: 'Discord OAuth2 belum dikonfigurasi di file .env (isi DISCORD_CLIENT_ID dan DISCORD_CLIENT_SECRET).',
         errFailed: 'Autentikasi Discord gagal atau dibatalkan. Silakan coba lagi.',
         errBanned: 'Akun Anda telah diblokir oleh pemilik platform.',

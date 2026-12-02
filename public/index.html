@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dorashin Userbot Cloud (ドラシン) • Encrypted Cookie &amp; Automation Hub</title>
+  <title>Dorashin Userbot Cloud (ドラシン) • Free 24/7 Discord Presence, AFK &amp; Cookie Automation</title>
   <meta name="description"
-    content="Host and manage your Cookie, Session, and Token Userbots in a secure TypeScript + Bun Web Dashboard with mandatory Discord OAuth2 login, AES-256-GCM encryption, and 24/7 automation.">
+    content="100% Free Userbot hosting on Bun + TypeScript. Keep your Discord status Always Online 24/7, enable AFK Auto-Reply, schedule periodic channel messages every X hours, and manage Cookies in an AES-256-GCM Vault after mandatory Discord Login.">
   <meta name="theme-color" content="#38BDF8">
 
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -36,8 +36,7 @@
             doraBlue: '#38BDF8',
             doraDeep: '#0284C7',
             shinYellow: '#FBBF24',
-            shinRed: '#F43F5E',
-            shinOrange: '#FB923C'
+            shinRed: '#F43F5E'
           },
           animation: {
             'float': 'float 3.5s ease-in-out infinite',
@@ -136,7 +135,6 @@
   <!-- Top Navbar -->
   <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b-2 border-sky-500/30">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Brand -->
       <a href="/" class="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
         <div class="relative shrink-0">
           <img src="/assets/avatar.jpg" alt="Dorashin" class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl object-cover border-2 border-sky-400 shadow-[2px_2px_0px_#0284c7]">
@@ -145,24 +143,23 @@
         <div>
           <div class="flex items-center gap-1.5">
             <span class="text-lg sm:text-2xl font-black tracking-tight text-white font-anime">Dorashin</span>
-            <span class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 font-bold border border-amber-400/40">USERBOT</span>
+            <span class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-bold border border-emerald-400/40">FREE</span>
           </div>
-          <p class="hidden sm:block text-[11px] text-sky-300 font-medium" data-i18n="tagline">Bun + TS Encrypted Userbot Cloud</p>
+          <p class="hidden sm:block text-[11px] text-sky-300 font-medium" data-i18n="tagline">Free 24/7 Discord &amp; Cookie Userbot Cloud</p>
         </div>
       </a>
 
-      <!-- Desktop Nav -->
       <nav class="hidden lg:flex items-center space-x-6 text-xs xl:text-sm font-bold text-slate-300">
-        <a href="#workflow" class="hover:text-sky-400 transition-colors" data-i18n="navHow">How It Works</a>
-        <a href="#features" class="hover:text-indigo-400 transition-colors" data-i18n="navFeatures">Features</a>
+        <a href="#modes" class="hover:text-sky-400 transition-colors" data-i18n="navModes">Userbot Modes</a>
+        <a href="#workflow" class="hover:text-amber-300 transition-colors" data-i18n="navHow">Tutorial</a>
+        <a href="#features" class="hover:text-indigo-400 transition-colors" data-i18n="navFeatures">Security &amp; Features</a>
         <a href="#live-status" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span data-i18n="navStatus">Live Network</span>
+          <span data-i18n="navStatus">Live Status</span>
         </a>
         <a href="#faq" class="hover:text-amber-300 transition-colors" data-i18n="navFaq">FAQ</a>
       </nav>
 
-      <!-- Right Controls -->
       <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
         <div class="flex items-center bg-slate-900 border-2 border-slate-700 rounded-xl p-0.5 text-xs font-bold">
           <button id="langBtnEn" onclick="setLanguage('en')"
@@ -187,9 +184,10 @@
 
     <!-- Mobile Drawer -->
     <div id="mobileNavDrawer" class="hidden lg:hidden px-4 pt-3 pb-5 border-t-2 border-sky-500/20 bg-slate-900/98 backdrop-blur-xl space-y-2">
-      <a href="#workflow" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-sky-400 hover:bg-slate-800/60" data-i18n="navHow">How It Works</a>
-      <a href="#features" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-indigo-400 hover:bg-slate-800/60" data-i18n="navFeatures">Features</a>
-      <a href="#live-status" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-emerald-400 hover:bg-slate-800/60" data-i18n="navStatus">Live Network</a>
+      <a href="#modes" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-sky-400 hover:bg-slate-800/60" data-i18n="navModes">Userbot Modes</a>
+      <a href="#workflow" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-amber-300 hover:bg-slate-800/60" data-i18n="navHow">Tutorial</a>
+      <a href="#features" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-indigo-400 hover:bg-slate-800/60" data-i18n="navFeatures">Security &amp; Features</a>
+      <a href="#live-status" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-emerald-400 hover:bg-slate-800/60" data-i18n="navStatus">Live Status</a>
       <a href="#faq" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-amber-300 hover:bg-slate-800/60" data-i18n="navFaq">FAQ</a>
       <a id="mobileCtaBtn" href="/login"
         class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs border-2 border-indigo-300 shadow">
@@ -205,41 +203,41 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border-2 border-amber-400/40 text-xs font-bold text-amber-300 shadow-[2px_2px_0px_#d97706]">
-              <span>🔐</span>
-              <span data-i18n="heroBadge">Discord-Gated • AES-256-GCM Cookie Vault • Bun Powered</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border-2 border-emerald-400/40 text-xs font-bold text-emerald-300 shadow-[2px_2px_0px_#059669]">
+              <span>🎁</span>
+              <span data-i18n="heroBadge">100% Free Hosting • Mandatory Discord Login • Setup in Web Dashboard</span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-              <span data-i18n="heroTitle1">Your Personal Userbot Cloud,</span><br class="hidden sm:inline">
-              <span class="text-sky-400 font-anime" data-i18n="heroTitle2">Paste Cookie &amp; Automate Everything 24/7!</span>
+              <span data-i18n="heroTitle1">Free 24/7 Userbot Cloud,</span><br class="hidden sm:inline">
+              <span class="text-sky-400 font-anime" data-i18n="heroTitle2">Always Online, AFK Auto-Reply &amp; Scheduled Messages!</span>
             </h1>
 
             <div class="bg-slate-900/90 border-2 border-sky-500/40 rounded-2xl p-4 shadow-[4px_4px_0px_#0284c7] max-w-2xl mx-auto lg:mx-0">
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="heroDesc">
-                Deploy and manage Cookie, Session, and Token userbots inside one sleek anime-styled Web Dashboard. <strong>Mandatory Discord OAuth2 login</strong> protects every workspace, while your credentials stay encrypted at rest with <em>AES-256-GCM</em>.
+                Want your Discord account to stay <strong>Online 24/7</strong>, automatically reply when you're <strong>AFK</strong>, or send <strong>scheduled messages every few hours</strong> without leaving your PC on? Simply <strong>login with Discord</strong>, enter your Cookie or Token in the encrypted Web Dashboard, and we'll host it for free!
               </p>
             </div>
 
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-              <a id="heroPrimaryBtn" href="/auth/discord"
+              <a id="heroPrimaryBtn" href="/login"
                 class="w-full sm:w-auto anime-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#5865F2] via-indigo-600 to-indigo-700 hover:from-[#4752C4] hover:to-indigo-600 text-white font-black text-sm border-2 border-indigo-300 shadow-[0_0_24px_rgba(88,101,242,0.4)] flex items-center justify-center gap-2.5">
                 <i data-lucide="log-in" class="w-4 h-4"></i>
-                <span id="heroPrimaryText" data-i18n="heroCtaLogin">Login with Discord to Setup</span>
-                <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">REQUIRED</span>
+                <span id="heroPrimaryText" data-i18n="heroCtaLogin">Login with Discord (Free)</span>
+                <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full" data-i18n="badgeRequired">REQUIRED</span>
               </a>
 
-              <a href="/login"
+              <a href="#workflow"
                 class="w-full sm:w-auto anime-btn px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-sky-400 font-bold text-sm border-2 border-sky-500/40 flex items-center justify-center gap-2">
-                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                <span data-i18n="heroCtaGate">Open Login Gate</span>
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span data-i18n="heroCtaTutorial">Read How It Works</span>
               </a>
             </div>
 
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400 pt-1">
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i> <span data-i18n="trust1">Strict Discord Auth Gate</span></span>
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="trust2">JSON / Header Cookie Parser</span></span>
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="zap" class="w-3.5 h-3.5 text-sky-400"></i> <span data-i18n="trust3">Bun + SQLite Real-Time SSE</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="wifi" class="w-3.5 h-3.5 text-emerald-400"></i> <span data-i18n="trust1">Always Online Only Mode</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="message-square-reply" class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="trust2">AFK DM &amp; Mention Auto-Reply</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i> <span data-i18n="trust3">Send Message Every X Hours</span></span>
             </div>
           </div>
 
@@ -251,7 +249,7 @@
                   <img src="/assets/avatar.jpg" alt="Dorashin Mascot" class="w-full h-full object-cover">
                   <div class="absolute bottom-2 left-2 right-2 text-center">
                     <span class="inline-block bg-sky-500 text-slate-950 text-xs font-black px-3 py-0.5 rounded-full border border-sky-300 shadow font-anime" data-i18n="mascotTitle">
-                      Dorashin Vault Guard
+                      Dorashin 24/7 Cloud
                     </span>
                   </div>
                 </div>
@@ -259,26 +257,26 @@
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
                     <span class="text-slate-300 flex items-center gap-1.5 font-bold">
-                      <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-                      <span data-i18n="cardAccess">Dashboard Access</span>
+                      <i data-lucide="circle-dot" class="w-4 h-4 text-emerald-400"></i>
+                      <span data-i18n="cardOnline">Always Online</span>
                     </span>
-                    <span class="text-indigo-300 font-black bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-500/30" data-i18n="cardDiscordOnly">Discord Login Only</span>
+                    <span class="text-emerald-300 font-black bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-500/30" data-i18n="cardOnlineVal">24/7 Presence</span>
                   </div>
 
                   <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
                     <span class="text-slate-300 flex items-center gap-1.5 font-bold">
-                      <i data-lucide="cookie" class="w-4 h-4 text-amber-400"></i>
-                      <span data-i18n="cardVault">Cookie Encryption</span>
+                      <i data-lucide="moon" class="w-4 h-4 text-amber-400"></i>
+                      <span data-i18n="cardAfk">AFK Responder</span>
                     </span>
-                    <span class="text-amber-400 font-bold">AES-256-GCM</span>
+                    <span class="text-amber-400 font-bold" data-i18n="cardAfkVal">DM &amp; @Mention</span>
                   </div>
 
                   <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
                     <span class="text-slate-300 flex items-center gap-1.5 font-bold">
-                      <i data-lucide="cpu" class="w-4 h-4 text-sky-400"></i>
-                      <span data-i18n="cardRuntime">Runtime Host</span>
+                      <i data-lucide="send" class="w-4 h-4 text-sky-400"></i>
+                      <span data-i18n="cardSchedule">Auto Sender</span>
                     </span>
-                    <span class="text-emerald-400 font-bold">Bun + TypeScript</span>
+                    <span class="text-sky-300 font-bold" data-i18n="cardScheduleVal">Every X Hours</span>
                   </div>
                 </div>
               </div>
@@ -297,7 +295,7 @@
               <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
               <span data-i18n="statusTitle">Live Userbot Cloud Telemetry</span>
             </h2>
-            <p class="text-xs sm:text-sm text-slate-400" data-i18n="statusDesc">Real-time health &amp; runtime metrics streamed directly from our Bun worker engine.</p>
+            <p class="text-xs sm:text-sm text-slate-400" data-i18n="statusDesc">Real-time health &amp; worker metrics hosted on Bun + TypeScript.</p>
           </div>
           <span id="pubRuntimeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold self-start">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Operational
@@ -308,119 +306,146 @@
           <div class="anime-card rounded-2xl p-4 sm:p-5">
             <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statUsers">Discord Users</div>
             <div id="pubUsersVal" class="text-2xl sm:text-3xl font-black text-white font-mono">0</div>
-            <div class="text-[11px] text-sky-400 mt-1" data-i18n="statUsersSub">Verified via OAuth2</div>
+            <div class="text-[11px] text-sky-400 mt-1" data-i18n="statUsersSub">Free Verified Accounts</div>
           </div>
           <div class="anime-card-indigo rounded-2xl p-4 sm:p-5">
             <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statBots">Hosted Userbots</div>
             <div id="pubBotsVal" class="text-2xl sm:text-3xl font-black text-indigo-300 font-mono">0</div>
-            <div class="text-[11px] text-indigo-400 mt-1"><span id="pubRunningVal">0</span> <span data-i18n="statRunning">running now</span></div>
+            <div class="text-[11px] text-indigo-400 mt-1"><span id="pubRunningVal">0</span> <span data-i18n="statRunning">online 24/7</span></div>
           </div>
           <div class="anime-card-yellow rounded-2xl p-4 sm:p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statRuns">Keep-Alive Cycles</div>
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statRuns">Heartbeats &amp; Probes</div>
             <div id="pubRunsVal" class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">0</div>
-            <div class="text-[11px] text-amber-400 mt-1" data-i18n="statRunsSub">Cookie &amp; endpoint checks</div>
+            <div class="text-[11px] text-amber-400 mt-1" data-i18n="statRunsSub">Keep-alive &amp; health checks</div>
           </div>
           <div class="anime-card rounded-2xl p-4 sm:p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statTriggers">Rules Triggered</div>
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statTriggers">Auto-Replies &amp; Jobs</div>
             <div id="pubTriggersVal" class="text-2xl sm:text-3xl font-black text-emerald-300 font-mono">0</div>
-            <div class="text-[11px] text-emerald-400 mt-1" data-i18n="statTriggersSub">Automated actions fired</div>
+            <div class="text-[11px] text-emerald-400 mt-1" data-i18n="statTriggersSub">AFK &amp; scheduled triggers</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3-Step Workflow -->
-    <section id="workflow" class="py-16">
+    <!-- Userbot Use-Case Modes -->
+    <section id="modes" class="py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold mb-3" data-i18n="howBadge">SIMPLE 3-STEP SETUP</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="howTitle">From Discord Login to Live Userbot in 60 Seconds</h2>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-3" data-i18n="modesBadge">100% FREE CLOUD MODES</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="modesTitle">Pick What You Need — All Free Inside One Dashboard</h2>
+          <p class="text-sm text-slate-400" data-i18n="modesDesc">Whether you just want your Discord status online 24/7 or full AFK &amp; periodic messaging automation.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div class="anime-card rounded-3xl p-6 reveal-on-scroll">
-            <div class="w-11 h-11 rounded-2xl bg-[#5865F2]/20 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-black text-lg mb-4">1</div>
-            <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="step1Title">Mandatory Discord Login</h3>
-            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step1Desc">Authenticate securely with your Discord account. Your dashboard, userbots, and secrets are strictly isolated to your Discord ID.</p>
-          </div>
-
-          <div class="anime-card-yellow rounded-3xl p-6 reveal-on-scroll">
-            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center font-black text-lg mb-4">2</div>
-            <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="step2Title">Import Cookie or Session</h3>
-            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step2Desc">Paste raw Cookie headers, Cookie-Editor JSON arrays, tokens, or session strings. Dorashin parses &amp; encrypts them via AES-256-GCM.</p>
-          </div>
-
-          <div class="anime-card-indigo rounded-3xl p-6 reveal-on-scroll">
-            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-black text-lg mb-4">3</div>
-            <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="step3Title">Configure &amp; Launch 24/7</h3>
-            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step3Desc">Set keep-alive intervals, custom User-Agents, proxy URLs, auto-responder rules, cron schedules, and Discord webhook alerts.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feature Arsenal -->
-    <section id="features" class="py-16 bg-slate-900/30 border-t-2 border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="featTitle">Supercharged Userbot Control Arsenal</h2>
-          <p class="text-sm text-slate-400" data-i18n="featDesc">Everything configured cleanly from one mobile-responsive web dashboard.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="anime-card rounded-3xl p-6 reveal-on-scroll">
-            <div class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4">
-              <i data-lucide="key-round" class="w-5 h-5"></i>
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
+              <i data-lucide="radio" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f1Title">AES-256-GCM Cookie Vault</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f1Desc">Raw cookies and tokens are encrypted before touching SQLite and masked in every UI response so secrets never leak.</p>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="m1Title">Always-Online Only</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m1Desc">Keep your Discord account Online, Idle, or DND 24/7 with a Custom Status text (Playing / Watching / Listening) even when your PC is off.</p>
           </div>
 
           <div class="anime-card-yellow rounded-3xl p-6 reveal-on-scroll">
             <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4">
-              <i data-lucide="file-json" class="w-5 h-5"></i>
+              <i data-lucide="moon-star" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f2Title">Multi-Format Cookie Parser</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f2Desc">Supports Cookie-Editor JSON exports, standard HTTP Cookie headers, multiline KEY=VALUE, and raw Bearer/Session strings.</p>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="m2Title">AFK Auto-Reply</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m2Desc">When someone sends you a DM or @mentions you while you are away, Dorashin automatically replies with your AFK message &amp; smart cooldown.</p>
           </div>
 
           <div class="anime-card-indigo rounded-3xl p-6 reveal-on-scroll">
             <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4">
-              <i data-lucide="activity" class="w-5 h-5"></i>
+              <i data-lucide="send" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f3Title">Keep-Alive &amp; Expiry Alerts</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f3Desc">Automatic HTTP health checks measure latency, detect 401/403 cookie expiration, and ping your Discord Webhook immediately.</p>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="m3Title">Auto-Send Every X Hours</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m3Desc">Schedule automatic messages to any Discord Channel ID every X minutes/hours or daily at a fixed time — great for reminders or community updates.</p>
           </div>
 
           <div class="anime-card rounded-3xl p-6 reveal-on-scroll">
-            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
-              <i data-lucide="zap" class="w-5 h-5"></i>
+            <div class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4">
+              <i data-lucide="cookie" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f4Title">Auto-Responder &amp; Trigger Rules</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f4Desc">Match contains, exact, regex, or HTTP status triggers with per-rule cooldowns and live rule simulator testing.</p>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="m4Title">Cookie Keep-Alive Vault</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m4Desc">Paste Cookie-Editor JSON or HTTP Cookie headers to keep web sessions alive, monitor HTTP status, and get Discord Webhook alerts if cookies expire.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-step Tutorial -->
+    <section id="workflow" class="py-16 bg-slate-900/30 border-y-2 border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold mb-3" data-i18n="howBadge">STEP-BY-STEP TUTORIAL</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="howTitle">How to Use Dorashin Userbot (Free)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="anime-card rounded-3xl p-5 reveal-on-scroll">
+            <div class="w-10 h-10 rounded-2xl bg-[#5865F2]/25 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-black mb-3">1</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step1Title">Login with Discord</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step1Desc">Mandatory OAuth2 login binds your free userbot slots and encrypted vault strictly to your Discord ID.</p>
+          </div>
+
+          <div class="anime-card-yellow rounded-3xl p-5 reveal-on-scroll">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center font-black mb-3">2</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step2Title">Create Bot &amp; Paste Token/Cookie</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step2Desc">Click "+ New Bot", choose Discord Userbot (or Cookie Web), then paste your Token or Cookie into the AES-256-GCM Vault.</p>
+          </div>
+
+          <div class="anime-card-indigo rounded-3xl p-5 reveal-on-scroll">
+            <div class="w-10 h-10 rounded-2xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-black mb-3">3</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step3Title">Setup Presence, AFK or Schedule</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step3Desc">Pick Always-Online status, turn on AFK auto-reply, or add a Scheduled Message (Channel ID + interval every X hours).</p>
+          </div>
+
+          <div class="anime-card rounded-3xl p-5 reveal-on-scroll">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-black mb-3">4</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step4Title">Press Start &amp; Monitor Live</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step4Desc">Click Start! Your userbot runs 24/7 on our Bun server and streams real-time logs to your dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Features Grid -->
+    <section id="features" class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="featTitle">Security &amp; Automation Built-In</h2>
+          <p class="text-sm text-slate-400" data-i18n="featDesc">Engineered with Bun + TypeScript for speed, encryption, and safety guards.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="anime-card rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4">
+              <i data-lucide="lock" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f1Title">AES-256-GCM Encrypted Vault</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f1Desc">Tokens &amp; cookies are encrypted before hitting SQLite and masked in every API response so plaintext secrets never leak.</p>
           </div>
 
           <div class="anime-card-yellow rounded-3xl p-6 reveal-on-scroll">
             <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4">
-              <i data-lucide="clock" class="w-5 h-5"></i>
+              <i data-lucide="shield-alert" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f5Title">Interval &amp; Daily Scheduler</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f5Desc">Schedule automated keep-alive probes, custom HTTP requests, or Discord status digests with one-click manual test runs.</p>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f2Title">Cooldown &amp; Rate-Limit Guard</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f2Desc">AFK cooldowns per user, request-per-minute caps, random jitter, and automatic circuit breaker protect your account from spam loops.</p>
           </div>
 
           <div class="anime-card-indigo rounded-3xl p-6 reveal-on-scroll">
             <div class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-4">
               <i data-lucide="terminal" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f6Title">Real-Time SSE Console &amp; Guard</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f6Desc">Live terminal stream over Server-Sent Events, rate-limit budgets, random jitter, and automatic circuit breaker protection.</p>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f3Title">Live SSE Terminal &amp; Webhooks</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f3Desc">Watch Gateway connections, AFK replies, and scheduled messages live in the console, plus get Discord Webhook alerts on expiry.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="py-16">
+    <section id="faq" class="py-16 bg-slate-900/30 border-t-2 border-slate-800/80">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="faqTitle">Frequently Asked Questions 🍡</h2>
@@ -429,31 +454,31 @@
         <div class="space-y-3">
           <div class="anime-card rounded-2xl overflow-hidden">
             <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
-              <span data-i18n="faqQ1">Why do I have to log in with Discord before setting up a userbot?</span>
+              <span data-i18n="faqQ1">Is Dorashin Userbot Cloud really free? Why is Discord login required?</span>
               <i id="faq-icon-1" data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform"></i>
             </button>
             <div id="faq-ans-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3" data-i18n="faqA1">
-              Mandatory Discord OAuth2 binds your userbots, encrypted cookies, rules, and schedules exclusively to your verified Discord ID so no anonymous user or third party can view or control your session.
+              Yes, it is 100% free! Mandatory Discord OAuth2 login ensures each user gets isolated slots and encrypted storage bound to their Discord ID, preventing abuse and unauthorized access.
             </div>
           </div>
 
           <div class="anime-card rounded-2xl overflow-hidden">
             <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
-              <span data-i18n="faqQ2">What cookie or credential formats can I paste in the Web Dashboard?</span>
+              <span data-i18n="faqQ2">Can I use it just to keep my Discord status Always Online without sending messages?</span>
               <i id="faq-icon-2" data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform"></i>
             </button>
             <div id="faq-ans-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3" data-i18n="faqA2">
-              You can paste Cookie-Editor / EditThisCookie JSON arrays, standard HTTP Cookie headers (key=value; ...), multiline key=value pairs, Bearer/Bot tokens, or session strings.
+              Absolutely! Just leave AFK Auto-Reply OFF and don't add any schedules. Pick Online / Idle / DND + your custom status text and click Start — your account stays online 24/7 quietly.
             </div>
           </div>
 
           <div class="anime-card rounded-2xl overflow-hidden">
             <button onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
-              <span data-i18n="faqQ3">Are my cookies safe? Can they be viewed again after saving?</span>
+              <span data-i18n="faqQ3">How do I send an automatic message every few hours to a Discord channel?</span>
               <i id="faq-icon-3" data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform"></i>
             </button>
             <div id="faq-ans-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3" data-i18n="faqA3">
-              Every credential is encrypted server-side using AES-256-GCM before storage in SQLite. The dashboard only receives masked previews (e.g. sid=ab••••yz), never the raw plaintext again.
+              Inside the Dashboard, open the Scheduled Tasks tab, select "Discord Channel Message", paste the target Channel ID (enable Developer Mode in Discord settings to copy ID), choose your interval (e.g. 120 minutes = 2 hours), type your message, and enable it!
             </div>
           </div>
         </div>
@@ -465,7 +490,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="flex items-center gap-2.5">
         <img src="/assets/avatar.jpg" alt="Dorashin" class="w-7 h-7 rounded-lg object-cover border border-sky-400">
-        <span><strong class="text-white">Dorashin Userbot Cloud</strong> • TypeScript &amp; Bun</span>
+        <span><strong class="text-white">Dorashin Userbot Cloud</strong> • Free TypeScript &amp; Bun Platform</span>
       </div>
       <div class="flex items-center gap-4">
         <a href="/login" class="hover:text-sky-400 transition">Login</a>
@@ -480,131 +505,153 @@
     const LANDING_I18N = {
       en: {
         loaderText: 'Summoning Dorashin Userbot...',
-        tagline: 'Bun + TS Encrypted Userbot Cloud',
-        navHow: 'How It Works',
-        navFeatures: 'Features',
-        navStatus: 'Live Network',
+        tagline: 'Free 24/7 Discord &amp; Cookie Userbot Cloud',
+        navModes: 'Userbot Modes',
+        navHow: 'Tutorial',
+        navFeatures: 'Security &amp; Features',
+        navStatus: 'Live Status',
         navFaq: 'FAQ',
         btnLoginDiscord: 'Login with Discord',
         btnOpenDashboard: 'Open Dashboard',
-        heroBadge: 'Discord-Gated • AES-256-GCM Cookie Vault • Bun Powered',
-        heroTitle1: 'Your Personal Userbot Cloud,',
-        heroTitle2: 'Paste Cookie &amp; Automate Everything 24/7!',
-        heroDesc: 'Deploy and manage Cookie, Session, and Token userbots inside one sleek anime-styled Web Dashboard. <strong>Mandatory Discord OAuth2 login</strong> protects every workspace, while your credentials stay encrypted at rest with <em>AES-256-GCM</em>.',
-        heroCtaLogin: 'Login with Discord to Setup',
+        heroBadge: '100% Free Hosting • Mandatory Discord Login • Setup in Web Dashboard',
+        heroTitle1: 'Free 24/7 Userbot Cloud,',
+        heroTitle2: 'Always Online, AFK Auto-Reply &amp; Scheduled Messages!',
+        heroDesc: 'Want your Discord account to stay <strong>Online 24/7</strong>, automatically reply when you\'re <strong>AFK</strong>, or send <strong>scheduled messages every few hours</strong> without leaving your PC on? Simply <strong>login with Discord</strong>, enter your Cookie or Token in the encrypted Web Dashboard, and we\'ll host it for free!',
+        heroCtaLogin: 'Login with Discord (Free)',
         heroCtaDashboard: 'Go to Dashboard',
-        heroCtaGate: 'Open Login Gate',
-        trust1: 'Strict Discord Auth Gate',
-        trust2: 'JSON / Header Cookie Parser',
-        trust3: 'Bun + SQLite Real-Time SSE',
-        mascotTitle: 'Dorashin Vault Guard',
-        cardAccess: 'Dashboard Access',
-        cardDiscordOnly: 'Discord Login Only',
-        cardVault: 'Cookie Encryption',
-        cardRuntime: 'Runtime Host',
+        badgeRequired: 'REQUIRED',
+        heroCtaTutorial: 'Read How It Works',
+        trust1: 'Always Online Only Mode',
+        trust2: 'AFK DM &amp; Mention Auto-Reply',
+        trust3: 'Send Message Every X Hours',
+        mascotTitle: 'Dorashin 24/7 Cloud',
+        cardOnline: 'Always Online',
+        cardOnlineVal: '24/7 Presence',
+        cardAfk: 'AFK Responder',
+        cardAfkVal: 'DM &amp; @Mention',
+        cardSchedule: 'Auto Sender',
+        cardScheduleVal: 'Every X Hours',
         statusTitle: 'Live Userbot Cloud Telemetry',
-        statusDesc: 'Real-time health &amp; runtime metrics streamed directly from our Bun worker engine.',
+        statusDesc: 'Real-time health &amp; worker metrics hosted on Bun + TypeScript.',
         statUsers: 'Discord Users',
-        statUsersSub: 'Verified via OAuth2',
+        statUsersSub: 'Free Verified Accounts',
         statBots: 'Hosted Userbots',
-        statRunning: 'running now',
-        statRuns: 'Keep-Alive Cycles',
-        statRunsSub: 'Cookie &amp; endpoint checks',
-        statTriggers: 'Rules Triggered',
-        statTriggersSub: 'Automated actions fired',
-        howBadge: 'SIMPLE 3-STEP SETUP',
-        howTitle: 'From Discord Login to Live Userbot in 60 Seconds',
-        step1Title: 'Mandatory Discord Login',
-        step1Desc: 'Authenticate securely with your Discord account. Your dashboard, userbots, and secrets are strictly isolated to your Discord ID.',
-        step2Title: 'Import Cookie or Session',
-        step2Desc: 'Paste raw Cookie headers, Cookie-Editor JSON arrays, tokens, or session strings. Dorashin parses &amp; encrypts them via AES-256-GCM.',
-        step3Title: 'Configure &amp; Launch 24/7',
-        step3Desc: 'Set keep-alive intervals, custom User-Agents, proxy URLs, auto-responder rules, cron schedules, and Discord webhook alerts.',
-        featTitle: 'Supercharged Userbot Control Arsenal',
-        featDesc: 'Everything configured cleanly from one mobile-responsive web dashboard.',
-        f1Title: 'AES-256-GCM Cookie Vault',
-        f1Desc: 'Raw cookies and tokens are encrypted before touching SQLite and masked in every UI response so secrets never leak.',
-        f2Title: 'Multi-Format Cookie Parser',
-        f2Desc: 'Supports Cookie-Editor JSON exports, standard HTTP Cookie headers, multiline KEY=VALUE, and raw Bearer/Session strings.',
-        f3Title: 'Keep-Alive &amp; Expiry Alerts',
-        f3Desc: 'Automatic HTTP health checks measure latency, detect 401/403 cookie expiration, and ping your Discord Webhook immediately.',
-        f4Title: 'Auto-Responder &amp; Trigger Rules',
-        f4Desc: 'Match contains, exact, regex, or HTTP status triggers with per-rule cooldowns and live rule simulator testing.',
-        f5Title: 'Interval &amp; Daily Scheduler',
-        f5Desc: 'Schedule automated keep-alive probes, custom HTTP requests, or Discord status digests with one-click manual test runs.',
-        f6Title: 'Real-Time SSE Console &amp; Guard',
-        f6Desc: 'Live terminal stream over Server-Sent Events, rate-limit budgets, random jitter, and automatic circuit breaker protection.',
+        statRunning: 'online 24/7',
+        statRuns: 'Heartbeats &amp; Probes',
+        statRunsSub: 'Keep-alive &amp; health checks',
+        statTriggers: 'Auto-Replies &amp; Jobs',
+        statTriggersSub: 'AFK &amp; scheduled triggers',
+        modesBadge: '100% FREE CLOUD MODES',
+        modesTitle: 'Pick What You Need — All Free Inside One Dashboard',
+        modesDesc: 'Whether you just want your Discord status online 24/7 or full AFK &amp; periodic messaging automation.',
+        m1Title: 'Always-Online Only',
+        m1Desc: 'Keep your Discord account Online, Idle, or DND 24/7 with a Custom Status text (Playing / Watching / Listening) even when your PC is off.',
+        m2Title: 'AFK Auto-Reply',
+        m2Desc: 'When someone sends you a DM or @mentions you while you are away, Dorashin automatically replies with your AFK message &amp; smart cooldown.',
+        m3Title: 'Auto-Send Every X Hours',
+        m3Desc: 'Schedule automatic messages to any Discord Channel ID every X minutes/hours or daily at a fixed time — great for reminders or community updates.',
+        m4Title: 'Cookie Keep-Alive Vault',
+        m4Desc: 'Paste Cookie-Editor JSON or HTTP Cookie headers to keep web sessions alive, monitor HTTP status, and get Discord Webhook alerts if cookies expire.',
+        howBadge: 'STEP-BY-STEP TUTORIAL',
+        howTitle: 'How to Use Dorashin Userbot (Free)',
+        step1Title: 'Login with Discord',
+        step1Desc: 'Mandatory OAuth2 login binds your free userbot slots and encrypted vault strictly to your Discord ID.',
+        step2Title: 'Create Bot &amp; Paste Token/Cookie',
+        step2Desc: 'Click "+ New Bot", choose Discord Userbot (or Cookie Web), then paste your Token or Cookie into the AES-256-GCM Vault.',
+        step3Title: 'Setup Presence, AFK or Schedule',
+        step3Desc: 'Pick Always-Online status, turn on AFK auto-reply, or add a Scheduled Message (Channel ID + interval every X hours).',
+        step4Title: 'Press Start &amp; Monitor Live',
+        step4Desc: 'Click Start! Your userbot runs 24/7 on our Bun server and streams real-time logs to your dashboard.',
+        featTitle: 'Security &amp; Automation Built-In',
+        featDesc: 'Engineered with Bun + TypeScript for speed, encryption, and safety guards.',
+        f1Title: 'AES-256-GCM Encrypted Vault',
+        f1Desc: 'Tokens &amp; cookies are encrypted before hitting SQLite and masked in every API response so plaintext secrets never leak.',
+        f2Title: 'Cooldown &amp; Rate-Limit Guard',
+        f2Desc: 'AFK cooldowns per user, request-per-minute caps, random jitter, and automatic circuit breaker protect your account from spam loops.',
+        f3Title: 'Live SSE Terminal &amp; Webhooks',
+        f3Desc: 'Watch Gateway connections, AFK replies, and scheduled messages live in the console, plus get Discord Webhook alerts on expiry.',
         faqTitle: 'Frequently Asked Questions 🍡',
-        faqQ1: 'Why do I have to log in with Discord before setting up a userbot?',
-        faqA1: 'Mandatory Discord OAuth2 binds your userbots, encrypted cookies, rules, and schedules exclusively to your verified Discord ID so no anonymous user or third party can view or control your session.',
-        faqQ2: 'What cookie or credential formats can I paste in the Web Dashboard?',
-        faqA2: 'You can paste Cookie-Editor / EditThisCookie JSON arrays, standard HTTP Cookie headers (key=value; ...), multiline key=value pairs, Bearer/Bot tokens, or session strings.',
-        faqQ3: 'Are my cookies safe? Can they be viewed again after saving?',
-        faqA3: 'Every credential is encrypted server-side using AES-256-GCM before storage in SQLite. The dashboard only receives masked previews (e.g. sid=ab••••yz), never the raw plaintext again.'
+        faqQ1: 'Is Dorashin Userbot Cloud really free? Why is Discord login required?',
+        faqA1: 'Yes, it is 100% free! Mandatory Discord OAuth2 login ensures each user gets isolated slots and encrypted storage bound to their Discord ID, preventing abuse and unauthorized access.',
+        faqQ2: 'Can I use it just to keep my Discord status Always Online without sending messages?',
+        faqA2: 'Absolutely! Just leave AFK Auto-Reply OFF and don\'t add any schedules. Pick Online / Idle / DND + your custom status text and click Start — your account stays online 24/7 quietly.',
+        faqQ3: 'How do I send an automatic message every few hours to a Discord channel?',
+        faqA3: 'Inside the Dashboard, open the Scheduled Tasks tab, select "Discord Channel Message", paste the target Channel ID (enable Developer Mode in Discord settings to copy ID), choose your interval (e.g. 120 minutes = 2 hours), type your message, and enable it!'
       },
       id: {
         loaderText: 'Memanggil Dorashin Userbot...',
-        tagline: 'Cloud Userbot Terenkripsi Bun + TS',
-        navHow: 'Cara Kerja',
-        navFeatures: 'Fitur Lengkap',
+        tagline: 'Cloud Userbot Discord &amp; Cookie Gratis 24/7',
+        navModes: 'Mode Userbot',
+        navHow: 'Tutorial',
+        navFeatures: 'Keamanan &amp; Fitur',
         navStatus: 'Status Live',
         navFaq: 'FAQ',
         btnLoginDiscord: 'Login dengan Discord',
         btnOpenDashboard: 'Buka Dashboard',
-        heroBadge: 'Wajib Login Discord • Vault Cookie AES-256-GCM • Hosting Bun',
-        heroTitle1: 'Platform Hosting Userbot Pribadi,',
-        heroTitle2: 'Masukkan Cookie &amp; Otomasi 24/7 di Web!',
-        heroDesc: 'Jalankan dan kelola userbot Cookie, Session, dan Token lewat Web Dashboard bergaya anime yang responsif. <strong>Wajib login Discord OAuth2</strong> untuk mengakses semua pengaturan, dengan enkripsi <em>AES-256-GCM</em>.',
-        heroCtaLogin: 'Login Discord untuk Setup',
+        heroBadge: '100% Hosting Gratis • Wajib Login Discord • Atur di Web Dashboard',
+        heroTitle1: 'Cloud Userbot Gratis 24/7,',
+        heroTitle2: 'Selalu Online, Auto-Reply AFK &amp; Pesan Terjadwal!',
+        heroDesc: 'Ingin akun Discord kamu tetap <strong>Online 24/7 terus</strong>, otomatis balas chat saat sedang <strong>AFK</strong>, atau <strong>kirim pesan otomatis setiap beberapa jam sekali</strong> tanpa perlu menyalakan PC/HP? Cukup <strong>login dengan Discord</strong>, masukkan Cookie atau Token di Web Dashboard terenkripsi, dan langsung aktif gratis!',
+        heroCtaLogin: 'Login dengan Discord (Gratis)',
         heroCtaDashboard: 'Masuk ke Dashboard',
-        heroCtaGate: 'Buka Halaman Login',
-        trust1: 'Wajib Login Discord OAuth2',
-        trust2: 'Parser Cookie JSON / Header',
-        trust3: 'Real-Time SSE Bun + SQLite',
-        mascotTitle: 'Penjaga Vault Dorashin',
-        cardAccess: 'Akses Dashboard',
-        cardDiscordOnly: 'Wajib Login Discord',
-        cardVault: 'Enkripsi Cookie',
-        cardRuntime: 'Mesin Hosting',
+        badgeRequired: 'WAJIB',
+        heroCtaTutorial: 'Baca Cara Pakai',
+        trust1: 'Mode Online Terus 24/7',
+        trust2: 'Auto-Reply DM &amp; Mention saat AFK',
+        trust3: 'Kirim Pesan Tiap X Jam',
+        mascotTitle: 'Dorashin Cloud 24/7',
+        cardOnline: 'Selalu Online',
+        cardOnlineVal: 'Status 24/7',
+        cardAfk: 'Auto-Reply AFK',
+        cardAfkVal: 'DM &amp; @Mention',
+        cardSchedule: 'Kirim Otomatis',
+        cardScheduleVal: 'Tiap X Jam',
         statusTitle: 'Telemetri Cloud Userbot Live',
-        statusDesc: 'Statistik kesehatan &amp; worker real-time langsung dari server Bun.',
+        statusDesc: 'Statistik server &amp; worker real-time di atas mesin Bun + TypeScript.',
         statUsers: 'Pengguna Discord',
-        statUsersSub: 'Terverifikasi OAuth2',
-        statBots: 'Userbot Terdaftar',
-        statRunning: 'sedang berjalan',
-        statRuns: 'Siklus Keep-Alive',
-        statRunsSub: 'Cek cookie &amp; endpoint',
-        statTriggers: 'Rule Terpicu',
-        statTriggersSub: 'Aksi otomatis berjalan',
-        howBadge: '3 LANGKAH MUDAH',
-        howTitle: 'Dari Login Discord ke Userbot Aktif dalam 60 Detik',
+        statUsersSub: 'Akun Gratis Terverifikasi',
+        statBots: 'Userbot Terpasang',
+        statRunning: 'online 24/7',
+        statRuns: 'Heartbeat &amp; Probe',
+        statRunsSub: 'Cek koneksi &amp; keep-alive',
+        statTriggers: 'Auto-Reply &amp; Jadwal',
+        statTriggersSub: 'Balasan AFK &amp; pesan terjadwal',
+        modesBadge: 'MODE GRATIS 100%',
+        modesTitle: 'Pilih Sesuai Kebutuhan — Semua Gratis di Satu Dashboard',
+        modesDesc: 'Mau sekadar status Discord online terus 24/7, atau sekalian auto-reply AFK dan kirim pesan berkala.',
+        m1Title: 'Sekadar Online Terus (24/7)',
+        m1Desc: 'Buat status Discord kamu tetap Online, Idle, atau DND nonstop 24 jam lengkap dengan Custom Status (Playing / Watching / Listening) walau perangkat mati.',
+        m2Title: 'Auto-Reply Saat AFK',
+        m2Desc: 'Jika ada yang DM atau @mention kamu saat kamu sibuk/tidur, Dorashin otomatis membalas dengan pesan AFK kamu lengkap dengan cooldown anti-spam.',
+        m3Title: 'Kirim Pesan Tiap X Jam',
+        m3Desc: 'Jadwalkan pengiriman pesan otomatis ke Channel ID Discord pilihanmu setiap beberapa menit/jam sekali atau harian — cocok untuk reminder atau promo.',
+        m4Title: 'Vault Cookie Keep-Alive',
+        m4Desc: 'Tempel JSON Cookie-Editor atau header Cookie HTTP untuk menjaga sesi web tetap hidup &amp; kirim alert ke Discord Webhook jika cookie kedaluwarsa.',
+        howBadge: 'TUTORIAL LANGKAH DEMI LANGKAH',
+        howTitle: 'Cara Menggunakan Dorashin Userbot (Gratis)',
         step1Title: 'Wajib Login Pakai Discord',
-        step1Desc: 'Masuk menggunakan akun Discord Anda. Semua userbot, cookie terenkripsi, dan log hanya bisa diakses oleh ID Discord Anda.',
-        step2Title: 'Masukkan Cookie atau Session',
-        step2Desc: 'Tempel header Cookie mentah, JSON dari Cookie-Editor, token, atau session string. Dorashin otomatis mem-parsing &amp; mengenkripsi AES-256-GCM.',
-        step3Title: 'Atur &amp; Jalankan 24/7',
-        step3Desc: 'Atur interval keep-alive, User-Agent, proxy, auto-responder, jadwal otomatis, dan notifikasi Discord Webhook langsung dari web.',
-        featTitle: 'Arsenal Kontrol Userbot Super Lengkap',
-        featDesc: 'Semua pengaturan terpusat dalam satu Web Dashboard responsif HP &amp; Desktop.',
-        f1Title: 'Vault Cookie AES-256-GCM',
-        f1Desc: 'Cookie dan token dienkripsi sebelum masuk ke SQLite dan selalu disamarkan (masked) di UI agar rahasia tidak pernah bocor.',
-        f2Title: 'Parser Cookie Multi-Format',
-        f2Desc: 'Mendukung ekspor JSON Cookie-Editor, header Cookie HTTP standar, baris KEY=VALUE, serta token/session string.',
-        f3Title: 'Keep-Alive &amp; Alert Expired',
-        f3Desc: 'Pengecekan HTTP otomatis mengukur latensi, mendeteksi cookie kedaluwarsa (401/403), dan mengirim peringatan ke Discord Webhook.',
-        f4Title: 'Auto-Responder &amp; Rule Pemicu',
-        f4Desc: 'Cocokkan teks contains, exact, regex, atau status HTTP dengan cooldown per-rule dan simulator tes langsung.',
-        f5Title: 'Penjadwal Interval &amp; Harian',
-        f5Desc: 'Jadwalkan keep-alive berkala, request HTTP kustom, atau laporan status ke Discord dengan tombol jalankan manual.',
-        f6Title: 'Konsol SSE Live &amp; Anti-Ban',
-        f6Desc: 'Stream log langsung via Server-Sent Events, batas rate-limit per menit, jitter acak, dan circuit breaker otomatis.',
+        step1Desc: 'Login OAuth2 mengunci slot userbot gratismu dan vault terenkripsi khusus ke ID Discord milikmu.',
+        step2Title: 'Buat Bot &amp; Masukkan Token/Cookie',
+        step2Desc: 'Klik "+ Bot Baru", pilih Discord Userbot (atau Cookie Web), lalu tempel Token atau Cookie kamu ke Vault AES-256-GCM.',
+        step3Title: 'Atur Online, AFK atau Jadwal',
+        step3Desc: 'Pilih status Always-Online, aktifkan auto-reply AFK, atau tambah Jadwal Pesan (ID Channel + interval tiap X jam).',
+        step4Title: 'Klik Jalankan &amp; Pantau Live',
+        step4Desc: 'Klik Jalankan! Userbot langsung berjalan 24/7 di server Bun kami dan log tampil real-time di dashboard.',
+        featTitle: 'Keamanan &amp; Penjaga Otomatis',
+        featDesc: 'Dibangun dengan Bun + TypeScript agar cepat, terenkripsi, dan aman dari loop spam.',
+        f1Title: 'Vault Enkripsi AES-256-GCM',
+        f1Desc: 'Token &amp; cookie dienkripsi sebelum masuk ke SQLite dan selalu disamarkan di API agar rahasia tidak pernah bocor.',
+        f2Title: 'Cooldown &amp; Batas Rate-Limit',
+        f2Desc: 'Cooldown AFK per pengguna, batas request per menit, jitter acak, dan circuit breaker otomatis mencegah spam berulang.',
+        f3Title: 'Konsol SSE Live &amp; Webhook',
+        f3Desc: 'Pantau koneksi Gateway, balasan AFK, dan pesan terjadwal secara langsung di konsol plus notifikasi Discord Webhook.',
         faqTitle: 'Pertanyaan yang Sering Diajukan 🍡',
-        faqQ1: 'Kenapa wajib login dengan Discord sebelum mengatur userbot?',
-        faqA1: 'Login Discord OAuth2 wajib dilakukan agar setiap userbot, cookie terenkripsi, rule, dan jadwal terkunci khusus pada ID Discord Anda sehingga aman dari akses pihak lain.',
-        faqQ2: 'Format cookie atau kredensial apa saja yang bisa dimasukkan di Dashboard?',
-        faqA2: 'Anda dapat menempel JSON dari Cookie-Editor / EditThisCookie, string header Cookie (key=value; ...), pasangan key=value per baris, token, atau session string.',
-        faqQ3: 'Apakah cookie saya aman? Bisa dilihat lagi setelah disimpan?',
-        faqA3: 'Semua kredensial dienkripsi di server memakai AES-256-GCM sebelum disimpan ke SQLite. Dashboard hanya menampilkan preview tersamar (mis. sid=ab••••yz).'
+        faqQ1: 'Apakah hosting userbot di sini benar-benar gratis? Kenapa wajib login Discord?',
+        faqA1: 'Ya, 100% gratis! Wajib login Discord OAuth2 bertujuan agar setiap pengguna punya ruang terisolasi dan penyimpanan terenkripsi khusus atas ID Discord-nya masing-masing.',
+        faqQ2: 'Bisa dipakai hanya supaya akun Discord terlihat Online terus tanpa kirim pesan apa-apa?',
+        faqA2: 'Tentu bisa! Cukup matikan Auto-Reply AFK dan jangan buat jadwal pesan. Pilih status Online / Idle / DND + custom status lalu klik Jalankan — akun akan online 24/7 secara diam.',
+        faqQ3: 'Bagaimana cara kirim pesan otomatis setiap beberapa jam sekali ke channel Discord?',
+        faqA3: 'Di Dashboard, buka tab Tugas Terjadwal, pilih "Pesan Channel Discord", masukkan ID Channel tujuan (aktifkan Developer Mode di Discord untuk salin ID), atur interval (misal 120 menit = 2 jam), tulis pesan, lalu aktifkan!'
       }
     };
 

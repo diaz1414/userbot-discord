@@ -695,4 +695,52 @@ class UserbotWorkerManager {
       }
     } catch (err) {
       ok = false;
-      statusText = err instanceof Error ? err.message : 'Exec
+      statusText = err instanceof Error ? err.message : 'Execution error';
+    }
+
+    const nextRun =
+      sched.schedule_type === 'interval'
+        ? Date.now() + Math.max(1, sched.interval_minutes) * 60_000
+        : computeNextDailyRun(sched.daily_time_hhmm);
+
+    db.recordScheduleRun(sched.id, statusText, nextRun);
+    this.logAndEmit(
+      bot.id,
+      bot.owner_discord_id,
+      ok ? 'success' : 'warn',
+      'schedule',
+      `Schedule "${sched.name}" executed -> ${statusText}`
+    );
+    realtimeHub.emitToUser(bot.owner_discord_id, {
+      type: 'schedule_run',
+      userbotId: bot.id,
+      payload: { scheduleId: sched.id, statusText, ok },
+    });
+
+    return { ok, statusText };
+  }
+
+  private async tickAllSchedules(): Promise<void> {
+    const now = Date.now();
+    const due = db.db
+      .query<ScheduleRecord, [number]>(
+        'SELECT * FROM userbot_schedules WHERE enabled = 1 AND next_run_at IS NOT NULL AND next_run_at <= ?'
+      )
+      .all(now);
+
+    for (const sched of due) {
+      const bot = db.getUserbotRaw(sched.userbot_id, sched.owner_discord_id);
+      if (!bot || bot.status !== 'running') {
+        // Defer next check cleanly without executing while bot is stopped
+        const defer = now + Math.max(1, sched.interval_minutes) * 60_000;
+        db.db
+          .prepare('UPDATE userbot_schedules SET next_run_at = ? WHERE id = ?')
+          .run(defer, sched.id);
+        continue;
+      }
+      await this.executeScheduleNow(sched, bot);
+    }
+  }
+}
+
+export const userbotManager = new UserbotWorkerManager();

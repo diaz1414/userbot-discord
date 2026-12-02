@@ -164,6 +164,12 @@
           <span data-i18n="tabVault">Cookie &amp; Token Vault</span>
         </button>
 
+        <button onclick="switchTab('presence')" id="nav-presence"
+          class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
+          <i data-lucide="radio" class="w-4 h-4 text-emerald-400"></i>
+          <span data-i18n="tabPresence">Always-Online &amp; AFK</span>
+        </button>
+
         <button onclick="switchTab('worker')" id="nav-worker"
           class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
           <i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i>
@@ -188,6 +194,12 @@
           class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-slate-400 hover:text-white hover:bg-slate-800/60 transition-all">
           <i data-lucide="scroll-text" class="w-4 h-4 text-cyan-400"></i>
           <span data-i18n="tabLogs">Activity &amp; Audit Logs</span>
+        </button>
+
+        <button onclick="switchTab('guide')" id="nav-guide"
+          class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-amber-300 hover:text-white hover:bg-amber-500/15 transition-all">
+          <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+          <span data-i18n="tabGuide">How to Use (Tutorial)</span>
         </button>
 
         <a id="ownerPanelNavLink" href="/ownerpanel"
@@ -421,6 +433,101 @@
           </div>
         </section>
 
+        <!-- ==================== TAB: ALWAYS-ONLINE & AFK ==================== -->
+        <section id="tab-presence" class="tab-content hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Always Online Card -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+              <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                  <i data-lucide="radio" class="w-5 h-5 text-emerald-400"></i>
+                  <span data-i18n="presTitle">24/7 Discord Always-Online Presence</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-1" data-i18n="presDesc">Keep your Discord status online 24/7 even when your PC/phone is turned off. Works in "Online Only" mode without needing any rules or schedules!</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblPresStatus">Online Status</label>
+                  <select id="presStatus" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+                    <option value="online">🟢 Online</option>
+                    <option value="idle">🌙 Idle</option>
+                    <option value="dnd">⛔ Do Not Disturb (DND)</option>
+                    <option value="invisible">👻 Invisible</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblActType">Activity Type</label>
+                  <select id="presActType" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+                    <option value="4">Custom Status</option>
+                    <option value="0">Playing ...</option>
+                    <option value="2">Listening to ...</option>
+                    <option value="3">Watching ...</option>
+                    <option value="1">Streaming ...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblActText">Status / Activity Text</label>
+                <input id="presActText" type="text" placeholder="Always Online via Dorashin 🍡"
+                  class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+              </div>
+
+              <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-200" data-i18n="presTip">
+                Tip: Just want Always-Online? Set platform to <strong>Discord Userbot</strong>, save your Token in Vault, pick your status here, and click <strong>Start</strong>!
+              </div>
+            </div>
+
+            <!-- AFK Auto-Reply Card -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                    <i data-lucide="moon-star" class="w-5 h-5 text-amber-400"></i>
+                    <span data-i18n="afkTitle">AFK Auto-Reply (DM &amp; Mention)</span>
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-1" data-i18n="afkDesc">Automatically reply when someone messages you while you're AFK or sleeping.</p>
+                </div>
+                <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-700">
+                  <input id="afkEnabled" type="checkbox" class="w-4 h-4 rounded text-amber-400">
+                  <span class="text-xs font-bold text-amber-300" data-i18n="afkEnableLbl">Enable AFK</span>
+                </label>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblAfkMsg">AFK Reply Message</label>
+                <textarea id="afkMessage" rows="3"
+                  placeholder="Hey {user}, I am currently AFK ({afk_reason}). I will reply when I am back!"
+                  class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white"></textarea>
+                <p class="text-[11px] text-slate-500 mt-1" data-i18n="hintAfkVars">Variables: <code>{user}</code>, <code>{afk_reason}</code>, <code>{time}</code></p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblAfkCooldown">Cooldown (sec)</label>
+                  <input id="afkCooldown" type="number" min="10" max="86400" value="120"
+                    class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                </div>
+                <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+                  <span class="text-xs font-bold text-slate-300" data-i18n="togAfkDm">Reply DMs</span>
+                  <input id="afkReplyDm" type="checkbox" checked class="w-4 h-4 rounded">
+                </label>
+                <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+                  <span class="text-xs font-bold text-slate-300" data-i18n="togAfkMention">Reply @Mention</span>
+                  <input id="afkReplyMention" type="checkbox" checked class="w-4 h-4 rounded">
+                </label>
+              </div>
+
+              <button onclick="savePresenceAndAfk()"
+                class="w-full anime-btn py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span data-i18n="btnSavePresence">Save Presence &amp; AFK Settings</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
         <!-- ==================== TAB: WORKER, PROXY & WEBHOOK ==================== -->
         <section id="tab-worker" class="tab-content hidden space-y-6">
           <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
@@ -570,7 +677,8 @@
                   <option value="interval">Interval (Every X min)</option>
                   <option value="daily">Daily (HH:MM)</option>
                 </select>
-                <select id="schedAction" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                <select id="schedAction" onchange="onSchedActionChange()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                  <option value="discord_channel_message">Discord Channel Message (Auto-Send)</option>
                   <option value="cookie_keepalive">Cookie Keep-Alive Probe</option>
                   <option value="http_request">Authenticated HTTP Request</option>
                   <option value="webhook_digest">Discord Status Digest</option>
@@ -578,23 +686,39 @@
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblIntervalMin">Interval (min)</label>
-                  <input id="schedIntervalMin" type="number" value="30" min="1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                  <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblIntervalMin">Interval (min, e.g. 120 = 2h)</label>
+                  <input id="schedIntervalMin" type="number" value="120" min="1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
                 </div>
                 <div>
                   <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblDailyTime">Daily Time (HH:MM)</label>
                   <input id="schedDailyTime" type="time" value="09:00" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
                 </div>
               </div>
-              <div class="grid grid-cols-3 gap-2">
-                <select id="schedMethod" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
-                  <option value="GET">GET</option>
-                  <option value="POST">POST</option>
-                  <option value="PUT">PUT</option>
-                </select>
-                <input id="schedTargetUrl" type="url" placeholder="Target URL (optional)" class="col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+
+              <!-- Discord Channel Message Fields -->
+              <div id="schedDiscordFields" class="space-y-2">
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblChannelId">Target Discord Channel ID</label>
+                  <input id="schedChannelId" type="text" placeholder="e.g. 123456789012345678" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1" data-i18n="lblAutoMsg">Message to Send Automatically</label>
+                  <textarea id="schedDiscordMsg" rows="3" placeholder="Hello everyone! Automatic reminder every 2 hours." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white"></textarea>
+                </div>
               </div>
-              <textarea id="schedPayload" rows="2" placeholder='{"action":"ping"}' class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-amber-200">{}</textarea>
+
+              <!-- HTTP / Cookie Probe Fields -->
+              <div id="schedHttpFields" class="hidden space-y-2">
+                <div class="grid grid-cols-3 gap-2">
+                  <select id="schedMethod" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                  </select>
+                  <input id="schedTargetUrl" type="url" placeholder="Target URL (optional)" class="col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+                </div>
+                <textarea id="schedPayload" rows="2" placeholder='{"action":"ping"}' class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-amber-200">{}</textarea>
+              </div>
               <button onclick="createSchedule()" class="w-full anime-btn py-2.5 rounded-xl bg-pink-500 hover:bg-pink-400 text-slate-950 font-black text-xs" data-i18n="btnAddSchedule">+ Create Schedule</button>
             </div>
 
@@ -627,6 +751,37 @@
           </div>
         </section>
 
+        <!-- ==================== TAB: TUTORIAL GUIDE ==================== -->
+        <section id="tab-guide" class="tab-content hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                  <i data-lucide="book-open" class="w-5 h-5 text-amber-400"></i>
+                  <span data-i18n="guideTitle">Free Userbot Tutorial &amp; Quick Recipes</span>
+                </h3>
+                <p class="text-xs text-slate-400 mt-1" data-i18n="guideSub">Everything you need to run Always-Online, AFK Auto-Reply, Periodic Messages, or Cookie Keep-Alive 24/7.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-black">100% FREE</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                <div class="text-sm font-extrabold text-emerald-300" data-i18n="g1Title">1. Always-Online Only</div>
+                <p class="text-xs text-slate-400 leading-relaxed" data-i18n="g1Body">Create a bot with platform <strong>Discord Userbot</strong>, paste your token in <strong>Cookie &amp; Token Vault</strong> (type: Token), set Online/Idle/DND + Custom Status in <strong>Always-Online &amp; AFK</strong>, then click <strong>Start</strong>.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                <div class="text-sm font-extrabold text-amber-300" data-i18n="g2Title">2. AFK Auto-Reply</div>
+                <p class="text-xs text-slate-400 leading-relaxed" data-i18n="g2Body">In <strong>Always-Online &amp; AFK</strong>, turn ON <strong>Enable AFK</strong>, write your reply (supports <code>{user}</code>), set a cooldown (120s recommended), and save. Anyone who DMs or @mentions you gets an automatic reply!</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+                <div class="text-sm font-extrabold text-sky-300" data-i18n="g3Title">3. Send Every X Hours</div>
+                <p class="text-xs text-slate-400 leading-relaxed" data-i18n="g3Body">Open <strong>Scheduled Tasks</strong>, choose <strong>Discord Channel Message</strong>, set interval in minutes (e.g. <code>60</code> = 1 hour, <code>120</code> = 2 hours), paste the Discord Channel ID, type your message, and click Create!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
     </main>
   </div>
@@ -650,8 +805,8 @@
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblPlatform">Platform / Mode</label>
             <select id="newBotPlatform" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+              <option value="discord_user">Discord Userbot (Always-Online / AFK / Auto-Send)</option>
               <option value="cookie_web">Web Cookie Automation</option>
-              <option value="discord_user">Discord Userbot / Gateway</option>
               <option value="telegram_user">Telegram Session Userbot</option>
               <option value="custom_webhook">Custom Webhook / API Relay</option>
             </select>
@@ -659,8 +814,8 @@
           <div>
             <label class="block text-xs font-bold text-slate-300 mb-1" data-i18n="lblCredType">Initial Credential Type</label>
             <select id="newBotCredType" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white">
+              <option value="token">Discord / API Token</option>
               <option value="cookie">Cookie (Header / JSON)</option>
-              <option value="token">Token</option>
               <option value="session_string">Session String</option>
             </select>
           </div>

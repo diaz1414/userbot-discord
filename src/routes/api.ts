@@ -1,5 +1,6 @@
 import { config } from '../config.ts';
 import { db } from '../db/database.ts';
+import { discordGateway } from '../engine/discordGateway.ts';
 import { userbotManager } from '../engine/userbotManager.ts';
 import {
   buildClearSessionCookieHeader,
@@ -13,6 +14,8 @@ import { buildDiscordAuthorizeUrl, exchangeDiscordCode } from '../services/disco
 import { realtimeHub } from '../services/realtime.ts';
 import type {
   CredentialType,
+  DiscordActivityType,
+  DiscordPresenceStatus,
   LanguageCode,
   RuleActionType,
   RuleTriggerType,
@@ -49,6 +52,14 @@ function isValidPlatform(val: unknown): val is UserbotPlatform {
     val === 'telegram_user' ||
     val === 'custom_webhook'
   );
+}
+
+function isValidPresenceStatus(val: unknown): val is DiscordPresenceStatus {
+  return val === 'online' || val === 'idle' || val === 'dnd' || val === 'invisible';
+}
+
+function isValidActivityType(val: unknown): val is DiscordActivityType {
+  return val === 0 || val === 1 || val === 2 || val === 3 || val === 4;
 }
 
 function isValidCredType(val: unknown): val is CredentialType {
@@ -460,7 +471,27 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
         rateLimitPerMin:
           typeof body.rateLimitPerMin === 'number' ? body.rateLimitPerMin : undefined,
         jitterMs: typeof body.jitterMs === 'number' ? body.jitterMs : undefined,
+        presenceStatus: isValidPresenceStatus(body.presenceStatus)
+          ? body.presenceStatus
+          : undefined,
+        presenceActivityType: isValidActivityType(body.presenceActivityType)
+          ? body.presenceActivityType
+          : undefined,
+        presenceActivityText:
+          typeof body.presenceActivityText === 'string' ? body.presenceActivityText : undefined,
+        afkEnabled: typeof body.afkEnabled === 'boolean' ? body.afkEnabled : undefined,
+        afkMessage: typeof body.afkMessage === 'string' ? body.afkMessage : undefined,
+        afkCooldownSec:
+          typeof body.afkCooldownSec === 'number' ? body.afkCooldownSec : undefined,
+        afkReplyDm: typeof body.afkReplyDm === 'boolean' ? body.afkReplyDm : undefined,
+        afkReplyMention:
+          typeof body.afkReplyMention === 'boolean' ? body.afkReplyMention : undefined,
       });
+
+      const refreshedRaw = db.getUserbotRaw(botId, ownerId);
+      if (refreshedRaw && refreshedRaw.status === 'running' && refreshedRaw.platform === 'discord_user') {
+        discordGateway.updatePresence(refreshedRaw);
+      }
 
       db.addLog({
         userbotId: botId,
