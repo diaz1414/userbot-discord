@@ -337,7 +337,11 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
     const auth = requireDiscordAuth(req);
     if (!auth.ok) return auth.response;
 
-    const bots = db.listUserbotsByOwner(auth.ctx.user.discord_id);
+    const bots = db.listUserbotsByOwner(auth.ctx.user.discord_id).map((b) => ({
+      ...b,
+      standby_active: discordGateway.isBotYielding(b.id),
+      active_real_devices: discordGateway.getActiveRealDevices(b.id),
+    }));
     const maxBots = db.getUserMaxBots(auth.ctx.user.discord_id);
     return jsonResponse({
       ok: true,
@@ -387,6 +391,8 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
       presenceStatus?: string;
       presenceActivityType?: number;
       presenceActivityText?: string;
+      autoStandbyOnRealDevice?: boolean;
+      standbyPauseSchedules?: boolean;
       credential?: {
         label?: string;
         credType?: string;
@@ -418,7 +424,9 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
     if (
       body.presenceStatus !== undefined ||
       body.presenceActivityText !== undefined ||
-      body.presenceActivityType !== undefined
+      body.presenceActivityType !== undefined ||
+      body.autoStandbyOnRealDevice !== undefined ||
+      body.standbyPauseSchedules !== undefined
     ) {
       db.updateUserbot(created.id, ownerId, {
         presenceStatus: isValidPresenceStatus(body.presenceStatus)
@@ -429,6 +437,14 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
           : undefined,
         presenceActivityText:
           typeof body.presenceActivityText === 'string' ? body.presenceActivityText : undefined,
+        autoStandbyOnRealDevice:
+          typeof body.autoStandbyOnRealDevice === 'boolean'
+            ? body.autoStandbyOnRealDevice
+            : undefined,
+        standbyPauseSchedules:
+          typeof body.standbyPauseSchedules === 'boolean'
+            ? body.standbyPauseSchedules
+            : undefined,
       });
     }
 
@@ -480,9 +496,16 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
 
     // GET /api/userbots/:id
     if (method === 'GET' && subPath === '') {
+      const pub = db.getUserbotPublic(botId, ownerId);
       return jsonResponse({
         ok: true,
-        userbot: db.getUserbotPublic(botId, ownerId),
+        userbot: pub
+          ? {
+              ...pub,
+              standby_active: discordGateway.isBotYielding(botId),
+              active_real_devices: discordGateway.getActiveRealDevices(botId),
+            }
+          : null,
         credentials: db.listCredentialsPublic(botId, ownerId),
         rules: db.listRules(botId, ownerId),
         schedules: db.listSchedules(botId, ownerId),
@@ -536,10 +559,19 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
         afkReplyDm: typeof body.afkReplyDm === 'boolean' ? body.afkReplyDm : undefined,
         afkReplyMention:
           typeof body.afkReplyMention === 'boolean' ? body.afkReplyMention : undefined,
+        autoStandbyOnRealDevice:
+          typeof body.autoStandbyOnRealDevice === 'boolean'
+            ? body.autoStandbyOnRealDevice
+            : undefined,
+        standbyPauseSchedules:
+          typeof body.standbyPauseSchedules === 'boolean'
+            ? body.standbyPauseSchedules
+            : undefined,
       });
 
       const refreshedRaw = db.getUserbotRaw(botId, ownerId);
       if (refreshedRaw && refreshedRaw.status === 'running' && refreshedRaw.platform === 'discord_user') {
+        discordGateway.reconcileStandby(refreshedRaw);
         discordGateway.updatePresence(refreshedRaw);
       }
 
@@ -551,7 +583,16 @@ export async function handleApiAndAuth(req: Request, url: URL): Promise<Response
         message: 'Updated userbot worker configuration.',
       });
 
-      return jsonResponse({ ok: true, userbot: updated });
+      return jsonResponse({
+        ok: true,
+        userbot: updated
+          ? {
+              ...updated,
+              standby_active: discordGateway.isBotYielding(botId),
+              active_real_devices: discordGateway.getActiveRealDevices(botId),
+            }
+          : null,
+      });
     }
 
     // DELETE /api/userbots/:id

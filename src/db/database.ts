@@ -114,6 +114,8 @@ class UserbotDatabase {
         afk_cooldown_sec INTEGER NOT NULL DEFAULT 120,
         afk_reply_dm INTEGER NOT NULL DEFAULT 1,
         afk_reply_mention INTEGER NOT NULL DEFAULT 1,
+        auto_standby_on_real_device INTEGER NOT NULL DEFAULT 1,
+        standby_pause_schedules INTEGER NOT NULL DEFAULT 0,
         heartbeat_latency_ms INTEGER,
         last_http_status INTEGER,
         last_check_at INTEGER,
@@ -239,6 +241,8 @@ class UserbotDatabase {
       ['afk_cooldown_sec', 'INTEGER NOT NULL DEFAULT 120'],
       ['afk_reply_dm', 'INTEGER NOT NULL DEFAULT 1'],
       ['afk_reply_mention', 'INTEGER NOT NULL DEFAULT 1'],
+      ['auto_standby_on_real_device', 'INTEGER NOT NULL DEFAULT 1'],
+      ['standby_pause_schedules', 'INTEGER NOT NULL DEFAULT 0'],
     ];
     for (const [col, def] of migrations) {
       if (!existingCols.has(col)) {
@@ -652,6 +656,8 @@ class UserbotDatabase {
       afkCooldownSec?: number;
       afkReplyDm?: boolean;
       afkReplyMention?: boolean;
+      autoStandbyOnRealDevice?: boolean;
+      standbyPauseSchedules?: boolean;
     }
   ): UserbotPublicDTO | null {
     const existing = this.getUserbotRaw(id, ownerDiscordId);
@@ -712,6 +718,8 @@ class UserbotDatabase {
           afk_cooldown_sec = ?,
           afk_reply_dm = ?,
           afk_reply_mention = ?,
+          auto_standby_on_real_device = ?,
+          standby_pause_schedules = ?,
           updated_at = ?
         WHERE id = ? AND owner_discord_id = ?`
       )
@@ -769,6 +777,16 @@ class UserbotDatabase {
             ? 1
             : 0
           : (existing.afk_reply_mention ?? 1),
+        patch.autoStandbyOnRealDevice !== undefined
+          ? patch.autoStandbyOnRealDevice
+            ? 1
+            : 0
+          : (existing.auto_standby_on_real_device ?? 1),
+        patch.standbyPauseSchedules !== undefined
+          ? patch.standbyPauseSchedules
+            ? 1
+            : 0
+          : (existing.standby_pause_schedules ?? 0),
         Date.now(),
         id,
         ownerDiscordId

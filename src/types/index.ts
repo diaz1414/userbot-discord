@@ -128,6 +128,8 @@ export interface UserbotRecord {
   afk_cooldown_sec: number;
   afk_reply_dm: number;
   afk_reply_mention: number;
+  auto_standby_on_real_device: number;
+  standby_pause_schedules: number;
   heartbeat_latency_ms: number | null;
   last_http_status: number | null;
   last_check_at: number | null;
@@ -148,6 +150,8 @@ export interface UserbotPublicDTO extends Omit<UserbotRecord, 'proxy_url_enc'> {
   schedules_count: number;
   primary_credential_preview: string | null;
   primary_credential_type: CredentialType | null;
+  standby_active?: boolean;
+  active_real_devices?: string[];
 }
 
 export interface CredentialRecord {

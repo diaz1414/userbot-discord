@@ -762,6 +762,13 @@ class UserbotWorkerManager {
           .run(defer, sched.id);
         continue;
       }
+      if (bot.standby_pause_schedules === 1 && discordGateway.isBotYielding(bot.id)) {
+        const defer = now + 60_000;
+        db.db
+          .prepare('UPDATE userbot_schedules SET next_run_at = ? WHERE id = ?')
+          .run(defer, sched.id);
+        continue;
+      }
       await this.executeScheduleNow(sched, bot);
     }
   }

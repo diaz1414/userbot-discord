@@ -15,6 +15,15 @@ interface GatewayPayload {
   t?: string | null;
 }
 
+export interface DiscordSessionEntry {
+  session_id?: string;
+  status?: string;
+  client_info?: {
+    os?: string;
+    client?: string;
+  };
+}
+
 interface DiscordReadyPayload {
   user: {
     id: string;
@@ -22,6 +31,24 @@ interface DiscordReadyPayload {
     global_name?: string | null;
   };
   session_id: string;
+  sessions?: DiscordSessionEntry[];
+}
+
+export function detectActiveRealDevices(
+  sessions: DiscordSessionEntry[] | undefined | null,
+  mySessionId: string | null
+): string[] {
+  if (!Array.isArray(sessions)) return [];
+  const devices: string[] = [];
+  for (const s of sessions) {
+    if (!s || !s.session_id) continue;
+    if (mySessionId && s.session_id === mySessionId) continue;
+    if ((s.status || 'online').toLowerCase() === 'offline') continue;
+    const os = s.client_info?.os || 'device';
+    const client = s.client_info?.client || 'client';
+    devices.push(`${os}/${client}`);
+  }
+  return Array.from(new Set(devices));
 }
 
 interface DiscordMessageCreate {
@@ -48,6 +75,9 @@ interface GatewayConnection {
   heartbeatTimer: ReturnType<typeof setInterval> | null;
   seq: number | null;
   selfUserId: string | null;
+  mySessionId: string | null;
+  realDevices: string[];
+  isYielding: boolean;
   afkCooldowns: Map<string, number>;
   stoppedManually: boolean;
 }
@@ -142,6 +172,80 @@ class DiscordGatewayManager {
     return false;
   }
 
+  public isBotYielding(botId: string): boolean {
+    for (const conn of this.connections.values()) {
+      if (conn.botId === botId && conn.isYielding) return true;
+    }
+    return false;
+  }
+
+  public getActiveRealDevices(botId: string): string[] {
+    const out = new Set<string>();
+    for (const conn of this.connections.values()) {
+      if (conn.botId === botId) {
+        for (const d of conn.realDevices) out.add(d);
+      }
+    }
+    return Array.from(out);
+  }
+
+  public reconcileStandby(bot: UserbotRecord): void {
+    for (const conn of this.connections.values()) {
+      if (conn.botId === bot.id) {
+        this.applyStandbyState(conn, bot);
+      }
+    }
+  }
+
+  private applyStandbyState(conn: GatewayConnection, bot: UserbotRecord, forcePresenceSync = false): void {
+    const shouldYield = bot.auto_standby_on_real_device !== 0 && conn.realDevices.length > 0;
+    const changed = shouldYield !== conn.isYielding;
+    conn.isYielding = shouldYield;
+
+    if (conn.ws.readyState === WebSocket.OPEN && (changed || forcePresenceSync)) {
+      const presencePayload = shouldYield
+        ? { since: null, activities: [], status: 'invisible', afk: false }
+        : buildPresencePayload(bot);
+
+      conn.ws.send(JSON.stringify({ op: 3, d: presencePayload }));
+    }
+
+    if (changed) {
+      if (shouldYield) {
+        this.logAndEmit(
+          bot.id,
+          bot.owner_discord_id,
+          'warn',
+          'worker',
+          `Real device online (${conn.realDevices.join(', ')}) -> Auto-Standby ACTIVE (AFK paused & status yielded).`
+        );
+      } else {
+        this.logAndEmit(
+          bot.id,
+          bot.owner_discord_id,
+          'success',
+          'worker',
+          `All real devices offline -> Userbot RESUMED 24/7 Always-Online [${bot.presence_status.toUpperCase()}].`
+        );
+      }
+
+      const pub = db.getUserbotPublic(bot.id, bot.owner_discord_id);
+      if (pub) {
+        realtimeHub.emitToUser(bot.owner_discord_id, {
+          type: 'bot_status',
+          userbotId: bot.id,
+          payload: {
+            bot: {
+              ...pub,
+              standby_active: this.isBotYielding(bot.id),
+              active_real_devices: this.getActiveRealDevices(bot.id),
+            },
+          },
+        });
+      }
+    }
+  }
+
   public connectMany(bot: UserbotRecord, items: Array<{ credId: string; token: string }>): void {
     this.disconnect(bot.id);
     items.forEach((item, idx) => {
@@ -167,6 +271,9 @@ class DiscordGatewayManager {
       heartbeatTimer: null,
       seq: null,
       selfUserId: null,
+      mySessionId: null,
+      realDevices: [],
+      isYielding: false,
       afkCooldowns: new Map(),
       stoppedManually: false,
     };
@@ -239,12 +346,7 @@ class DiscordGatewayManager {
     let updated = 0;
     for (const conn of this.connections.values()) {
       if (conn.botId === bot.id && conn.ws.readyState === WebSocket.OPEN) {
-        conn.ws.send(
-          JSON.stringify({
-            op: 3,
-            d: buildPresencePayload(bot),
-          })
-        );
+        this.applyStandbyState(conn, bot, !conn.isYielding);
         updated++;
       }
     }
@@ -327,6 +429,9 @@ class DiscordGatewayManager {
     if (payload.t === 'READY') {
       const ready = payload.d as DiscordReadyPayload;
       conn.selfUserId = ready.user?.id || null;
+      conn.mySessionId = ready.session_id || null;
+      conn.realDevices = detectActiveRealDevices(ready.sessions, conn.mySessionId);
+
       const latestBot = db.getUserbotRaw(conn.botId, conn.ownerId);
       const statusLabel = latestBot?.presence_status?.toUpperCase() || 'ONLINE';
       this.logAndEmit(
@@ -334,8 +439,21 @@ class DiscordGatewayManager {
         conn.ownerId,
         'success',
         'worker',
-        `Discord Always-Online active as @${ready.user?.username || 'unknown'} [${statusLabel}]${latestBot?.afk_enabled ? ' • AFK Auto-Reply ON' : ''}.`
+        `Discord Always-Online connected as @${ready.user?.username || 'unknown'} [${statusLabel}]${latestBot?.afk_enabled ? ' • AFK Auto-Reply ON' : ''}${latestBot?.auto_standby_on_real_device !== 0 ? ' • Auto-Standby ON' : ''}.`
       );
+      if (latestBot) {
+        this.applyStandbyState(conn, latestBot);
+      }
+      return;
+    }
+
+    if (payload.t === 'SESSIONS_REPLACE') {
+      const sessions = payload.d as DiscordSessionEntry[];
+      conn.realDevices = detectActiveRealDevices(sessions, conn.mySessionId);
+      const latestBot = db.getUserbotRaw(conn.botId, conn.ownerId);
+      if (latestBot) {
+        this.applyStandbyState(conn, latestBot);
+      }
       return;
     }
 
@@ -346,6 +464,11 @@ class DiscordGatewayManager {
 
       const bot = db.getUserbotRaw(conn.botId, conn.ownerId);
       if (!bot || bot.status !== 'running') return;
+
+      // Smart Auto-Standby: pause AFK replies while user is actively online on Phone/PC
+      if (bot.auto_standby_on_real_device !== 0 && conn.isYielding) {
+        return;
+      }
 
       const isDm = !msg.guild_id;
       const isMention = Boolean(

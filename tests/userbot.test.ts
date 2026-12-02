@@ -9,6 +9,7 @@ import {
   verifySignedValue,
 } from '../src/services/crypto.ts';
 import { db } from '../src/db/database.ts';
+import { detectActiveRealDevices } from '../src/engine/discordGateway.ts';
 import { handleRequest } from '../src/server.ts';
 
 describe('Crypto & Cookie Vault', () => {
@@ -158,6 +159,26 @@ describe('Mandatory Discord Auth Gate & Tenant Isolation', () => {
     });
     expect(sched.action_type).toBe('discord_channel_message');
     expect(sched.interval_minutes).toBe(120);
+
+    // Smart Auto-Standby defaults ON (1) and can be toggled OFF
+    expect(botA.auto_standby_on_real_device).toBe(1);
+    const toggledOff = db.updateUserbot(botA.id, userA.discord_id, {
+      autoStandbyOnRealDevice: false,
+      standbyPauseSchedules: true,
+    });
+    expect(toggledOff?.auto_standby_on_real_device).toBe(0);
+    expect(toggledOff?.standby_pause_schedules).toBe(1);
+
+    // Detects active real sessions excluding bot's own session_id
+    const realDevices = detectActiveRealDevices(
+      [
+        { session_id: 'bot_sess_1', status: 'online', client_info: { os: 'linux', client: 'web' } },
+        { session_id: 'phone_sess', status: 'online', client_info: { os: 'android', client: 'mobile' } },
+        { session_id: 'old_sess', status: 'offline', client_info: { os: 'windows', client: 'desktop' } },
+      ],
+      'bot_sess_1'
+    );
+    expect(realDevices).toEqual(['android/mobile']);
 
     // Clean up test userbots
     db.deleteUserbot(botA.id, userA.discord_id);

@@ -89,6 +89,10 @@ const DASH_I18N = {
     lblAfkCooldown: 'Cooldown (sec)',
     togAfkDm: 'Reply DMs',
     togAfkMention: 'Reply @Mention',
+    standbyTitle: 'Smart Auto-Standby (Real Device Detection)',
+    standbyDesc: 'Automatically pauses AFK replies & yields status when you log in from your real Phone, PC, or Web browser. Resumes 24/7 when you go offline!',
+    togAutoStandby: 'Auto-Standby when online on Phone / PC',
+    togStandbySched: 'Also pause Scheduled Messages while online',
     btnSavePresence: 'Save Presence & AFK Settings',
     guideTitle: 'Free Userbot Tutorial & Quick Recipes',
     guideSub: 'Everything you need to run Always-Online, AFK Auto-Reply, Periodic Messages, or Cookie Keep-Alive 24/7.',
@@ -194,6 +198,10 @@ const DASH_I18N = {
     lblAfkCooldown: 'Cooldown (detik)',
     togAfkDm: 'Balas DM',
     togAfkMention: 'Balas @Mention',
+    standbyTitle: 'Smart Auto-Standby (Deteksi Perangkat Asli)',
+    standbyDesc: 'Otomatis menjeda balasan AFK & mengalah saat Anda login asli di HP, PC, atau Web. Kembali aktif 24/7 begitu HP/PC ditutup!',
+    togAutoStandby: 'Auto-Standby saat online asli di HP / PC',
+    togStandbySched: 'Ikut jeda Jadwal Pesan saat sedang online asli',
     btnSavePresence: 'Simpan Pengaturan Online & AFK',
     guideTitle: 'Tutorial Userbot Gratis & Resep Cepat',
     guideSub: 'Semua panduan untuk menyalakan Online Terus 24/7, Auto-Reply AFK, Kirim Pesan Berkala, atau Cookie Keep-Alive.',
@@ -363,6 +371,7 @@ async function submitCreateBot() {
   const presenceStatus = document.getElementById('newBotPresStatus')?.value || 'online';
   const presenceActivityText = document.getElementById('newBotPresText')?.value.trim() || '';
   const autoStart = Boolean(document.getElementById('newBotAutoStart')?.checked);
+  const autoStandbyOnRealDevice = document.getElementById('newBotAutoStandby')?.checked !== false;
 
   if (name.length < 2) {
     showToast('Userbot name must be at least 2 characters.', true);
@@ -377,6 +386,7 @@ async function submitCreateBot() {
       presenceStatus,
       presenceActivityType: 4,
       presenceActivityText,
+      autoStandbyOnRealDevice,
       autoStart: autoStart && Boolean(rawPayload)
     };
     if (rawPayload) {
@@ -449,14 +459,18 @@ function renderActiveBot() {
 
   // Badges
   const statusBadge = document.getElementById('activeBotStatusBadge');
-  statusBadge.textContent = bot.status.toUpperCase();
+  const isStandby = bot.status === 'running' && bot.standby_active;
+  statusBadge.textContent = isStandby
+    ? `STANDBY (${(bot.active_real_devices || ['REAL DEVICE']).join(', ')})`
+    : bot.status.toUpperCase();
   const statusColors = {
     running: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+    standby: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
     stopped: 'bg-slate-800 text-slate-300 border-slate-700',
     error: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
     validating: 'bg-amber-500/20 text-amber-300 border-amber-500/40'
   };
-  statusBadge.className = `text-[10px] px-2 py-0.5 rounded-full font-bold border ${statusColors[bot.status] || statusColors.stopped}`;
+  statusBadge.className = `text-[10px] px-2 py-0.5 rounded-full font-bold border ${isStandby ? statusColors.standby : (statusColors[bot.status] || statusColors.stopped)}`;
   document.getElementById('activeBotPlatformBadge').textContent = bot.platform;
 
   // Overview stats
@@ -502,6 +516,22 @@ function renderActiveBot() {
   document.getElementById('afkCooldown').value = bot.afk_cooldown_sec || 120;
   document.getElementById('afkReplyDm').checked = bot.afk_reply_dm !== 0;
   document.getElementById('afkReplyMention').checked = bot.afk_reply_mention !== 0;
+  document.getElementById('presAutoStandby').checked = bot.auto_standby_on_real_device !== 0;
+  document.getElementById('presStandbySchedules').checked = bot.standby_pause_schedules === 1;
+
+  const sbBadge = document.getElementById('standbyLiveBadge');
+  if (sbBadge) {
+    if (bot.status !== 'running') {
+      sbBadge.textContent = 'OFFLINE';
+      sbBadge.className = 'px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 text-[10px] font-bold shrink-0';
+    } else if (bot.standby_active) {
+      sbBadge.textContent = `STANDBY (${(bot.active_real_devices || ['REAL']).join(', ')})`;
+      sbBadge.className = 'px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] font-bold shrink-0';
+    } else {
+      sbBadge.textContent = 'ACTIVE 24/7';
+      sbBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold shrink-0';
+    }
+  }
 
   renderCredentialsList();
   renderRulesList();
@@ -871,7 +901,9 @@ async function savePresenceAndAfk() {
         afkMessage: document.getElementById('afkMessage').value.trim(),
         afkCooldownSec: Number(document.getElementById('afkCooldown').value) || 120,
         afkReplyDm: document.getElementById('afkReplyDm').checked,
-        afkReplyMention: document.getElementById('afkReplyMention').checked
+        afkReplyMention: document.getElementById('afkReplyMention').checked,
+        autoStandbyOnRealDevice: document.getElementById('presAutoStandby').checked,
+        standbyPauseSchedules: document.getElementById('presStandbySchedules').checked
       })
     });
     showToast('Presence & AFK settings saved!');
