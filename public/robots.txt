@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /dashboard
+Disallow: /ownerpanel
+Disallow: /api/
+Allow: /

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host Owner Panel • Dorashin Userbot Cloud</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Mochiypop+One&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    .manga-dots {
+      background-color: #0b0f19;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.1) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .glass-panel {
+      background: #111827;
+      border: 2px solid #1e293b;
+      box-shadow: 4px 4px 0px 0px #0284c7;
+    }
+  </style>
+</head>
+
+<body class="manga-dots text-slate-100 min-h-screen font-sans">
+
+  <!-- Owner PIN Gate -->
+  <div id="ownerPinGate" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-7 space-y-5">
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="crown" class="w-7 h-7"></i>
+        </div>
+        <h1 class="text-xl font-extrabold text-white" data-i18n="pinTitle">Host Owner Panel</h1>
+        <p class="text-xs text-slate-400 mt-1" data-i18n="pinDesc">Requires active Discord login + Owner PIN or whitelisted Discord ID.</p>
+      </div>
+
+      <form onsubmit="submitOwnerPin(event)" class="space-y-3">
+        <input id="ownerPinInput" type="password" required placeholder="Enter OWNER_PIN"
+          class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center font-mono text-sky-300 text-sm focus:outline-none focus:border-sky-400">
+        <p id="ownerPinErr" class="hidden text-xs text-rose-400 text-center font-semibold"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs">
+          <span data-i18n="btnUnlock">Unlock Owner Panel</span>
+        </button>
+      </form>
+      <div class="text-center">
+        <a href="/dashboard" class="text-xs text-slate-400 hover:text-white">← Back to Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Owner View -->
+  <div id="ownerView" class="hidden max-w-7xl mx-auto p-4 sm:p-8 space-y-6">
+    <header class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="/assets/avatar.jpg" alt="Dorashin" class="w-10 h-10 rounded-xl border border-amber-400">
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-white" data-i18n="panelTitle">Dorashin Host Owner Panel</h1>
+          <p class="text-xs text-slate-400" data-i18n="panelSub">Manage registered Discord users, quotas, maintenance &amp; active workers</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5 text-xs font-bold">
+          <button id="owLangEn" onclick="setOwnerLang('en')" class="px-2 py-0.5 rounded text-sky-400 bg-slate-800">EN</button>
+          <button id="owLangId" onclick="setOwnerLang('id')" class="px-2 py-0.5 rounded text-slate-400">ID</button>
+        </div>
+        <button onclick="emergencyStopAll()" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold" data-i18n="btnEmergency">Emergency Stop All</button>
+        <a href="/dashboard" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold border border-slate-700">Dashboard</a>
+      </div>
+    </header>
+
+    <!-- Metrics -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-xs text-slate-400 font-bold" data-i18n="mUsers">Total Users</div>
+        <div id="owUsersCount" class="text-2xl font-black text-white font-mono mt-1">0</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-xs text-slate-400 font-bold" data-i18n="mBots">Total Userbots</div>
+        <div id="owBotsCount" class="text-2xl font-black text-sky-400 font-mono mt-1">0</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-xs text-slate-400 font-bold" data-i18n="mActive">Running Workers</div>
+        <div id="owWorkersCount" class="text-2xl font-black text-emerald-400 font-mono mt-1">0</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-4">
+        <div class="text-xs text-slate-400 font-bold" data-i18n="mRuns">Total Runs</div>
+        <div id="owRunsCount" class="text-2xl font-black text-amber-300 font-mono mt-1">0</div>
+      </div>
+    </div>
+
+    <!-- Global Settings -->
+    <div class="glass-panel rounded-3xl p-5 space-y-4">
+      <h2 class="text-sm font-extrabold text-white" data-i18n="settingsTitle">Global Platform Settings</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+          <span class="text-xs font-bold text-slate-300" data-i18n="lblMaint">Maintenance Mode</span>
+          <input id="owMaintCheck" type="checkbox" class="w-4 h-4 rounded">
+        </label>
+        <div>
+          <label class="block text-xs font-bold text-slate-400 mb-1" data-i18n="lblMaxGlobal">Default Max Bots / User</label>
+          <input id="owMaxBots" type="number" min="1" max="50" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white">
+        </div>
+        <button onclick="saveOwnerSettings()" class="py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs" data-i18n="btnSaveSettings">Save Platform Settings</button>
+      </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="glass-panel rounded-3xl p-5 space-y-3">
+      <h2 class="text-sm font-extrabold text-white" data-i18n="usersTitle">Discord Users</h2>
+      <div id="owUsersList" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <script>
+    const OW_I18N = {
+      en: {
+        pinTitle: 'Host Owner Panel',
+        pinDesc: 'Requires active Discord login + Owner PIN or whitelisted Discord ID.',
+        btnUnlock: 'Unlock Owner Panel',
+        panelTitle: 'Dorashin Host Owner Panel',
+        panelSub: 'Manage registered Discord users, quotas, maintenance & active workers',
+        btnEmergency: 'Emergency Stop All',
+        mUsers: 'Total Users',
+        mBots: 'Total Userbots',
+        mActive: 'Running Workers',
+        mRuns: 'Total Runs',
+        settingsTitle: 'Global Platform Settings',
+        lblMaint: 'Maintenance Mode',
+        lblMaxGlobal: 'Default Max Bots / User',
+        btnSaveSettings: 'Save Platform Settings',
+        usersTitle: 'Discord Users'
+      },
+      id: {
+        pinTitle: 'Panel Owner Host',
+        pinDesc: 'Wajib login Discord + PIN Owner atau ID Discord terdaftar.',
+        btnUnlock: 'Buka Panel Owner',
+        panelTitle: 'Panel Owner Host Dorashin',
+        panelSub: 'Kelola user Discord terdaftar, kuota slot, maintenance & worker aktif',
+        btnEmergency: 'Hentikan Semua Worker',
+        mUsers: 'Total User',
+        mBots: 'Total Userbot',
+        mActive: 'Worker Berjalan',
+        mRuns: 'Total Siklus',
+        settingsTitle: 'Pengaturan Platform Global',
+        lblMaint: 'Mode Maintenance',
+        lblMaxGlobal: 'Maks Bot Default / User',
+        btnSaveSettings: 'Simpan Pengaturan',
+        usersTitle: 'Daftar Pengguna Discord'
+      }
+    };
+    let lang = 'en';
+
+    function setOwnerLang(next) {
+      lang = next === 'id' ? 'id' : 'en';
+      localStorage.setItem('dorashin_lang', lang);
+      document.getElementById('owLangEn').className = lang === 'en' ? 'px-2 py-0.5 rounded text-sky-400 bg-slate-800' : 'px-2 py-0.5 rounded text-slate-400';
+      document.getElementById('owLangId').className = lang === 'id' ? 'px-2 py-0.5 rounded text-sky-400 bg-slate-800' : 'px-2 py-0.5 rounded text-slate-400';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (OW_I18N[lang][k]) el.textContent = OW_I18N[lang][k];
+      });
+    }
+
+    async function loadOwnerOverview() {
+      const res = await fetch('/api/owner/overview');
+      if (res.status === 401) {
+        window.location.replace('/login?next=/ownerpanel');
+        return false;
+      }
+      if (res.status === 403) return false;
+
+      const data = await res.json();
+      document.getElementById('ownerPinGate').classList.add('hidden');
+      document.getElementById('ownerView').classList.remove('hidden');
+
+      document.getElementById('owUsersCount').textContent = data.telemetry.totalUsers;
+      document.getElementById('owBotsCount').textContent = data.telemetry.totalUserbots;
+      document.getElementById('owWorkersCount').textContent = data.activeWorkers;
+      document.getElementById('owRunsCount').textContent = data.telemetry.totalRuns;
+      document.getElementById('owMaintCheck').checked = data.settings.maintenance_mode === 'true';
+      document.getElementById('owMaxBots').value = data.settings.max_userbots_global || '5';
+
+      document.getElementById('owUsersList').innerHTML = (data.users || [])
+        .map((u) => `
+          <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2.5">
+              <img src="${u.avatar_url}" class="w-8 h-8 rounded-lg object-cover">
+              <div>
+                <div class="font-bold text-white">${u.global_name || u.username} <span class="text-slate-400 font-mono">(${u.discord_id})</span></div>
+                <div class="text-[11px] text-slate-400">Bots: ${u.bot_count || 0} • Running: ${u.running_count || 0} • Role: ${u.role}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleBan('${u.discord_id}', ${u.is_banned ? 'false' : 'true'})"
+                class="px-3 py-1 rounded-lg font-bold ${u.is_banned ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                ${u.is_banned ? 'Unban' : 'Ban'}
+              </button>
+            </div>
+          </div>
+        `).join('');
+      return true;
+    }
+
+    async function submitOwnerPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('ownerPinInput').value;
+      const errEl = document.getElementById('ownerPinErr');
+      const res = await fetch('/api/owner/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin })
+      });
+      if (res.status === 401) {
+        const d = await res.json();
+        if (d.error === 'DISCORD_AUTH_REQUIRED') {
+          window.location.replace('/login?next=/ownerpanel');
+          return;
+        }
+        errEl.textContent = d.error || 'Invalid PIN';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      await loadOwnerOverview();
+    }
+
+    async function saveOwnerSettings() {
+      await fetch('/api/owner/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          maintenanceMode: document.getElementById('owMaintCheck').checked,
+          maxUserbotsGlobal: Number(document.getElementById('owMaxBots').value) || 5
+        })
+      });
+      await loadOwnerOverview();
+    }
+
+    async function emergencyStopAll() {
+      if (!confirm('Stop all running userbots across all users?')) return;
+      await fetch('/api/owner/emergency-stop', { method: 'POST', body: '{}' });
+      await loadOwnerOverview();
+    }
+
+    async function toggleBan(discordId, banned) {
+      await fetch(`/api/owner/users/${discordId}/ban`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ banned })
+      });
+      await loadOwnerOverview();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      setOwnerLang(localStorage.getItem('dorashin_lang') || 'en');
+      if (window.lucide) lucide.createIcons();
+      await loadOwnerOverview();
+    });
+  </script>
+</body>
+
+</html>

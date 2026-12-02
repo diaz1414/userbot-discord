@@ -1,0 +1,113 @@
+import { describe, expect, test } from 'bun:test';
+import {
+  decryptSecret,
+  encryptSecret,
+  maskProxyUrl,
+  parseCredentialInput,
+  signValue,
+  verifySignedValue,
+} from '../src/services/crypto.ts';
+import { db } from '../src/db/database.ts';
+import { handleRequest } from '../src/server.ts';
+
+describe('Crypto & Cookie Vault', () => {
+  test('AES-256-GCM encrypts and decrypts secrets accurately', () => {
+    const raw = 'session_id=super_secret_cookie_value_12345; csrf=abcdef';
+    const enc = encryptSecret(raw);
+    expect(enc.ciphertext).not.toContain('super_secret_cookie_value_12345');
+    const dec = decryptSecret(enc.ciphertext, enc.iv, enc.authTag);
+    expect(dec).toBe(raw);
+  });
+
+  test('HMAC signed session cookies reject tampering', () => {
+    const signed = signValue('sid_abc123');
+    expect(verifySignedValue(signed)).toBe('sid_abc123');
+    expect(verifySignedValue(signed + 'x')).toBeNull();
+    expect(verifySignedValue('sid_abc123.invalidsig')).toBeNull();
+  });
+
+  test('Parses Cookie-Editor JSON array, HTTP header, and multiline formats', () => {
+    const jsonCookies = JSON.stringify([
+      { name: 'sessionid', value: 'xyz123456789', domain: '.example.com' },
+      { name: 'csrftoken', value: 'token987654' },
+    ]);
+    const parsedJson = parseCredentialInput(jsonCookies, 'cookie');
+    expect(parsedJson.formatDetected).toBe('json_array');
+    expect(parsedJson.cookieCount).toBe(2);
+    expect(parsedJson.domainHint).toBe('.example.com');
+    expect(parsedJson.normalizedHeader).toBe('sessionid=xyz123456789; csrftoken=token987654');
+
+    const parsedHeader = parseCredentialInput('Cookie: a=11111111111; b=22222222222', 'cookie');
+    expect(parsedHeader.formatDetected).toBe('cookie_header');
+    expect(parsedHeader.cookieCount).toBe(2);
+    expect(parsedHeader.keys).toEqual(['a', 'b']);
+
+    const parsedMulti = parseCredentialInput('TOKEN_A=alpha12345\nTOKEN_B=beta67890', 'cookie');
+    expect(parsedMulti.formatDetected).toBe('multiline_kv');
+    expect(parsedMulti.cookieCount).toBe(2);
+  });
+
+  test('Masks proxy credentials safely', () => {
+    const masked = maskProxyUrl('http://myuser:mypassword@10.20.30.40:8080');
+    expect(masked).not.toContain('mypassword');
+    expect(masked).toContain('10.20.30.40:8080');
+  });
+});
+
+describe('Mandatory Discord Auth Gate & Tenant Isolation', () => {
+  test('Unauthenticated /dashboard redirects to /login', async () => {
+    const res = await handleRequest(new Request('http://localhost:3000/dashboard'));
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('/login?next=/dashboard');
+  });
+
+  test('Unauthenticated /api/userbots returns 401 DISCORD_AUTH_REQUIRED', async () => {
+    const res = await handleRequest(new Request('http://localhost:3000/api/userbots'));
+    expect(res.status).toBe(401);
+    const body = (await res.json()) as { ok: boolean; error: string };
+    expect(body.ok).toBe(false);
+    expect(body.error).toBe('DISCORD_AUTH_REQUIRED');
+  });
+
+  test('Strict per-Discord-user tenant isolation in SQLite', () => {
+    const userA = db.upsertDiscordUser({
+      discordId: '100000000000000001',
+      username: 'user_a',
+      globalName: 'User A',
+      avatarUrl: '/assets/avatar.jpg',
+    });
+    const userB = db.upsertDiscordUser({
+      discordId: '100000000000000002',
+      username: 'user_b',
+      globalName: 'User B',
+      avatarUrl: '/assets/avatar.jpg',
+    });
+
+    const botA = db.createUserbot({
+      ownerDiscordId: userA.discord_id,
+      name: 'User A Private Bot',
+      platform: 'cookie_web',
+    });
+
+    db.saveCredential({
+      userbotId: botA.id,
+      ownerDiscordId: userA.discord_id,
+      label: 'Secret Cookie',
+      credType: 'cookie',
+      rawPayload: 'auth_token=very_secret_cookie_value_999',
+    });
+
+    // User B cannot see or delete User A's bot or credentials
+    expect(db.getUserbotPublic(botA.id, userB.discord_id)).toBeNull();
+    expect(db.listCredentialsPublic(botA.id, userB.discord_id)).toEqual([]);
+    expect(db.deleteUserbot(botA.id, userB.discord_id)).toBe(false);
+
+    // Public DTO never exposes plaintext secret
+    const credsA = db.listCredentialsPublic(botA.id, userA.discord_id);
+    expect(credsA.length).toBe(1);
+    expect(credsA[0].masked_preview).not.toContain('very_secret_cookie_value_999');
+
+    // Clean up test userbots
+    db.deleteUserbot(botA.id, userA.discord_id);
+  });
+});

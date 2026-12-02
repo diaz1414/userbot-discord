@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dorashin Userbot Cloud (ドラシン) • Encrypted Cookie &amp; Automation Hub</title>
+  <meta name="description"
+    content="Host and manage your Cookie, Session, and Token Userbots in a secure TypeScript + Bun Web Dashboard with mandatory Discord OAuth2 login, AES-256-GCM encryption, and 24/7 automation.">
+  <meta name="theme-color" content="#38BDF8">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mochiypop+One&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            anime: ['"Mochiypop One"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            doraBlue: '#38BDF8',
+            doraDeep: '#0284C7',
+            shinYellow: '#FBBF24',
+            shinRed: '#F43F5E',
+            shinOrange: '#FB923C'
+          },
+          animation: {
+            'float': 'float 3.5s ease-in-out infinite',
+            'bounce-slow': 'bounce 2.5s infinite'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .manga-dots {
+      background-color: #0b0f19;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .anime-card {
+      background: #111827;
+      border: 2px solid #1e293b;
+      box-shadow: 4px 4px 0px 0px #0284c7;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .anime-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0px 0px #38bdf8;
+    }
+    .anime-card-yellow {
+      background: #111827;
+      border: 2px solid #334155;
+      box-shadow: 4px 4px 0px 0px #d97706;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .anime-card-yellow:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0px 0px #f59e0b;
+    }
+    .anime-card-indigo {
+      background: #111827;
+      border: 2px solid #334155;
+      box-shadow: 4px 4px 0px 0px #4f46e5;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .anime-card-indigo:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 6px 6px 0px 0px #6366f1;
+    }
+    .anime-btn {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.45);
+    }
+    .anime-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px 0px rgba(0, 0, 0, 0.6);
+    }
+    .anime-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px 0px rgba(0, 0, 0, 0.3);
+    }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="manga-dots text-slate-100 min-h-screen flex flex-col font-sans selection:bg-shinYellow selection:text-slate-950 overflow-x-hidden">
+
+  <!-- Cute Anime Preloader -->
+  <div id="animePreloader"
+    class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center transition-all duration-500 ease-out select-none">
+    <div class="relative flex flex-col items-center">
+      <div class="relative mb-4">
+        <div class="w-20 h-20 rounded-3xl border-2 border-sky-400 p-1 bg-slate-900 shadow-[4px_4px_0px_#0284c7] animate-bounce-slow">
+          <img src="/assets/avatar.jpg" alt="Dorashin Chibi Avatar" class="w-full h-full object-cover rounded-2xl">
+        </div>
+        <span class="absolute -top-2 -right-2 text-2xl">🍡</span>
+      </div>
+      <span class="font-anime text-base sm:text-lg text-white font-black" data-i18n="loaderText">Summoning Dorashin Userbot...</span>
+      <div class="w-40 h-2 bg-slate-800 rounded-full mt-3 overflow-hidden border border-slate-700">
+        <div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-indigo-400 rounded-full animate-pulse w-full"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b-2 border-sky-500/30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="/" class="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
+        <div class="relative shrink-0">
+          <img src="/assets/avatar.jpg" alt="Dorashin" class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl object-cover border-2 border-sky-400 shadow-[2px_2px_0px_#0284c7]">
+          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-slate-900 rounded-full"></span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg sm:text-2xl font-black tracking-tight text-white font-anime">Dorashin</span>
+            <span class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 font-bold border border-amber-400/40">USERBOT</span>
+          </div>
+          <p class="hidden sm:block text-[11px] text-sky-300 font-medium" data-i18n="tagline">Bun + TS Encrypted Userbot Cloud</p>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center space-x-6 text-xs xl:text-sm font-bold text-slate-300">
+        <a href="#workflow" class="hover:text-sky-400 transition-colors" data-i18n="navHow">How It Works</a>
+        <a href="#features" class="hover:text-indigo-400 transition-colors" data-i18n="navFeatures">Features</a>
+        <a href="#live-status" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="navStatus">Live Network</span>
+        </a>
+        <a href="#faq" class="hover:text-amber-300 transition-colors" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
+        <div class="flex items-center bg-slate-900 border-2 border-slate-700 rounded-xl p-0.5 text-xs font-bold">
+          <button id="langBtnEn" onclick="setLanguage('en')"
+            class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg transition-all text-sky-400 bg-slate-800 shadow font-bold">EN</button>
+          <button id="langBtnId" onclick="setLanguage('id')"
+            class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg transition-all text-slate-400 hover:text-white font-bold">ID</button>
+        </div>
+
+        <a id="headerCtaBtn" href="/login"
+          class="hidden sm:inline-flex anime-btn px-4 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs border-2 border-indigo-300 items-center gap-2">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span id="headerCtaText" data-i18n="btnLoginDiscord">Login with Discord</span>
+        </a>
+
+        <button onclick="toggleMobileNav()"
+          class="lg:hidden p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition"
+          aria-label="Toggle Menu">
+          <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden px-4 pt-3 pb-5 border-t-2 border-sky-500/20 bg-slate-900/98 backdrop-blur-xl space-y-2">
+      <a href="#workflow" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-sky-400 hover:bg-slate-800/60" data-i18n="navHow">How It Works</a>
+      <a href="#features" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-indigo-400 hover:bg-slate-800/60" data-i18n="navFeatures">Features</a>
+      <a href="#live-status" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-emerald-400 hover:bg-slate-800/60" data-i18n="navStatus">Live Network</a>
+      <a href="#faq" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-amber-300 hover:bg-slate-800/60" data-i18n="navFaq">FAQ</a>
+      <a id="mobileCtaBtn" href="/login"
+        class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs border-2 border-indigo-300 shadow">
+        <i data-lucide="shield" class="w-4 h-4"></i>
+        <span id="mobileCtaText" data-i18n="btnLoginDiscord">Login with Discord</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="relative pt-10 pb-16 md:pt-16 md:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border-2 border-amber-400/40 text-xs font-bold text-amber-300 shadow-[2px_2px_0px_#d97706]">
+              <span>🔐</span>
+              <span data-i18n="heroBadge">Discord-Gated • AES-256-GCM Cookie Vault • Bun Powered</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              <span data-i18n="heroTitle1">Your Personal Userbot Cloud,</span><br class="hidden sm:inline">
+              <span class="text-sky-400 font-anime" data-i18n="heroTitle2">Paste Cookie &amp; Automate Everything 24/7!</span>
+            </h1>
+
+            <div class="bg-slate-900/90 border-2 border-sky-500/40 rounded-2xl p-4 shadow-[4px_4px_0px_#0284c7] max-w-2xl mx-auto lg:mx-0">
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="heroDesc">
+                Deploy and manage Cookie, Session, and Token userbots inside one sleek anime-styled Web Dashboard. <strong>Mandatory Discord OAuth2 login</strong> protects every workspace, while your credentials stay encrypted at rest with <em>AES-256-GCM</em>.
+              </p>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <a id="heroPrimaryBtn" href="/auth/discord"
+                class="w-full sm:w-auto anime-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#5865F2] via-indigo-600 to-indigo-700 hover:from-[#4752C4] hover:to-indigo-600 text-white font-black text-sm border-2 border-indigo-300 shadow-[0_0_24px_rgba(88,101,242,0.4)] flex items-center justify-center gap-2.5">
+                <i data-lucide="log-in" class="w-4 h-4"></i>
+                <span id="heroPrimaryText" data-i18n="heroCtaLogin">Login with Discord to Setup</span>
+                <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full">REQUIRED</span>
+              </a>
+
+              <a href="/login"
+                class="w-full sm:w-auto anime-btn px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-sky-400 font-bold text-sm border-2 border-sky-500/40 flex items-center justify-center gap-2">
+                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                <span data-i18n="heroCtaGate">Open Login Gate</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400 pt-1">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i> <span data-i18n="trust1">Strict Discord Auth Gate</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="trust2">JSON / Header Cookie Parser</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="zap" class="w-3.5 h-3.5 text-sky-400"></i> <span data-i18n="trust3">Bun + SQLite Real-Time SSE</span></span>
+            </div>
+          </div>
+
+          <!-- Mascot Status Panel -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-sm">
+              <div class="anime-card rounded-3xl p-6 relative z-10 animate-float border-2 border-sky-400">
+                <div class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto mb-4 rounded-2xl overflow-hidden border-2 border-slate-700 shadow-[3px_3px_0px_#0284c7]">
+                  <img src="/assets/avatar.jpg" alt="Dorashin Mascot" class="w-full h-full object-cover">
+                  <div class="absolute bottom-2 left-2 right-2 text-center">
+                    <span class="inline-block bg-sky-500 text-slate-950 text-xs font-black px-3 py-0.5 rounded-full border border-sky-300 shadow font-anime" data-i18n="mascotTitle">
+                      Dorashin Vault Guard
+                    </span>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                    <span class="text-slate-300 flex items-center gap-1.5 font-bold">
+                      <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                      <span data-i18n="cardAccess">Dashboard Access</span>
+                    </span>
+                    <span class="text-indigo-300 font-black bg-indigo-500/15 px-2 py-0.5 rounded border border-indigo-500/30" data-i18n="cardDiscordOnly">Discord Login Only</span>
+                  </div>
+
+                  <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                    <span class="text-slate-300 flex items-center gap-1.5 font-bold">
+                      <i data-lucide="cookie" class="w-4 h-4 text-amber-400"></i>
+                      <span data-i18n="cardVault">Cookie Encryption</span>
+                    </span>
+                    <span class="text-amber-400 font-bold">AES-256-GCM</span>
+                  </div>
+
+                  <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                    <span class="text-slate-300 flex items-center gap-1.5 font-bold">
+                      <i data-lucide="cpu" class="w-4 h-4 text-sky-400"></i>
+                      <span data-i18n="cardRuntime">Runtime Host</span>
+                    </span>
+                    <span class="text-emerald-400 font-bold">Bun + TypeScript</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Network Telemetry -->
+    <section id="live-status" class="py-10 border-y-2 border-slate-800/80 bg-slate-900/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="statusTitle">Live Userbot Cloud Telemetry</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400" data-i18n="statusDesc">Real-time health &amp; runtime metrics streamed directly from our Bun worker engine.</p>
+          </div>
+          <span id="pubRuntimeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold self-start">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Operational
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="anime-card rounded-2xl p-4 sm:p-5">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statUsers">Discord Users</div>
+            <div id="pubUsersVal" class="text-2xl sm:text-3xl font-black text-white font-mono">0</div>
+            <div class="text-[11px] text-sky-400 mt-1" data-i18n="statUsersSub">Verified via OAuth2</div>
+          </div>
+          <div class="anime-card-indigo rounded-2xl p-4 sm:p-5">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statBots">Hosted Userbots</div>
+            <div id="pubBotsVal" class="text-2xl sm:text-3xl font-black text-indigo-300 font-mono">0</div>
+            <div class="text-[11px] text-indigo-400 mt-1"><span id="pubRunningVal">0</span> <span data-i18n="statRunning">running now</span></div>
+          </div>
+          <div class="anime-card-yellow rounded-2xl p-4 sm:p-5">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statRuns">Keep-Alive Cycles</div>
+            <div id="pubRunsVal" class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">0</div>
+            <div class="text-[11px] text-amber-400 mt-1" data-i18n="statRunsSub">Cookie &amp; endpoint checks</div>
+          </div>
+          <div class="anime-card rounded-2xl p-4 sm:p-5">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statTriggers">Rules Triggered</div>
+            <div id="pubTriggersVal" class="text-2xl sm:text-3xl font-black text-emerald-300 font-mono">0</div>
+            <div class="text-[11px] text-emerald-400 mt-1" data-i18n="statTriggersSub">Automated actions fired</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Workflow -->
+    <section id="workflow" class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold mb-3" data-i18n="howBadge">SIMPLE 3-STEP SETUP</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="howTitle">From Discord Login to Live Userbot in 60 Seconds</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="anime-card rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-[#5865F2]/20 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-black text-lg mb-4">1</div>
+            <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="step1Title">Mandatory Discord Login</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step1Desc">Authenticate securely with your Discord account. Your dashboard, userbots, and secrets are strictly isolated to your Discord ID.</p>
+          </div>
+
+          <div class="anime-card-yellow rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center font-black text-lg mb-4">2</div>
+            <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="step2Title">Import Cookie or Session</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step2Desc">Paste raw Cookie headers, Cookie-Editor JSON arrays, tokens, or session strings. Dorashin parses &amp; encrypts them via AES-256-GCM.</p>
+          </div>
+
+          <div class="anime-card-indigo rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-black text-lg mb-4">3</div>
+            <h3 class="text-lg font-extrabold text-white mb-2" data-i18n="step3Title">Configure &amp; Launch 24/7</h3>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step3Desc">Set keep-alive intervals, custom User-Agents, proxy URLs, auto-responder rules, cron schedules, and Discord webhook alerts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Arsenal -->
+    <section id="features" class="py-16 bg-slate-900/30 border-t-2 border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="featTitle">Supercharged Userbot Control Arsenal</h2>
+          <p class="text-sm text-slate-400" data-i18n="featDesc">Everything configured cleanly from one mobile-responsive web dashboard.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="anime-card rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4">
+              <i data-lucide="key-round" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f1Title">AES-256-GCM Cookie Vault</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f1Desc">Raw cookies and tokens are encrypted before touching SQLite and masked in every UI response so secrets never leak.</p>
+          </div>
+
+          <div class="anime-card-yellow rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4">
+              <i data-lucide="file-json" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f2Title">Multi-Format Cookie Parser</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f2Desc">Supports Cookie-Editor JSON exports, standard HTTP Cookie headers, multiline KEY=VALUE, and raw Bearer/Session strings.</p>
+          </div>
+
+          <div class="anime-card-indigo rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4">
+              <i data-lucide="activity" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f3Title">Keep-Alive &amp; Expiry Alerts</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f3Desc">Automatic HTTP health checks measure latency, detect 401/403 cookie expiration, and ping your Discord Webhook immediately.</p>
+          </div>
+
+          <div class="anime-card rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f4Title">Auto-Responder &amp; Trigger Rules</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f4Desc">Match contains, exact, regex, or HTTP status triggers with per-rule cooldowns and live rule simulator testing.</p>
+          </div>
+
+          <div class="anime-card-yellow rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f5Title">Interval &amp; Daily Scheduler</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f5Desc">Schedule automated keep-alive probes, custom HTTP requests, or Discord status digests with one-click manual test runs.</p>
+          </div>
+
+          <div class="anime-card-indigo rounded-3xl p-6 reveal-on-scroll">
+            <div class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-4">
+              <i data-lucide="terminal" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f6Title">Real-Time SSE Console &amp; Guard</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f6Desc">Live terminal stream over Server-Sent Events, rate-limit budgets, random jitter, and automatic circuit breaker protection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="faqTitle">Frequently Asked Questions 🍡</h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="anime-card rounded-2xl overflow-hidden">
+            <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
+              <span data-i18n="faqQ1">Why do I have to log in with Discord before setting up a userbot?</span>
+              <i id="faq-icon-1" data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform"></i>
+            </button>
+            <div id="faq-ans-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3" data-i18n="faqA1">
+              Mandatory Discord OAuth2 binds your userbots, encrypted cookies, rules, and schedules exclusively to your verified Discord ID so no anonymous user or third party can view or control your session.
+            </div>
+          </div>
+
+          <div class="anime-card rounded-2xl overflow-hidden">
+            <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
+              <span data-i18n="faqQ2">What cookie or credential formats can I paste in the Web Dashboard?</span>
+              <i id="faq-icon-2" data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform"></i>
+            </button>
+            <div id="faq-ans-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3" data-i18n="faqA2">
+              You can paste Cookie-Editor / EditThisCookie JSON arrays, standard HTTP Cookie headers (key=value; ...), multiline key=value pairs, Bearer/Bot tokens, or session strings.
+            </div>
+          </div>
+
+          <div class="anime-card rounded-2xl overflow-hidden">
+            <button onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
+              <span data-i18n="faqQ3">Are my cookies safe? Can they be viewed again after saving?</span>
+              <i id="faq-icon-3" data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform"></i>
+            </button>
+            <div id="faq-ans-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3" data-i18n="faqA3">
+              Every credential is encrypted server-side using AES-256-GCM before storage in SQLite. The dashboard only receives masked previews (e.g. sid=ab••••yz), never the raw plaintext again.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-2 border-slate-800 bg-slate-950/90 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <img src="/assets/avatar.jpg" alt="Dorashin" class="w-7 h-7 rounded-lg object-cover border border-sky-400">
+        <span><strong class="text-white">Dorashin Userbot Cloud</strong> • TypeScript &amp; Bun</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/login" class="hover:text-sky-400 transition">Login</a>
+        <a href="/privacy" class="hover:text-sky-400 transition">Privacy</a>
+        <a href="/terms" class="hover:text-sky-400 transition">Terms</a>
+        <a href="/ownerpanel" class="hover:text-amber-400 transition">Owner Panel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const LANDING_I18N = {
+      en: {
+        loaderText: 'Summoning Dorashin Userbot...',
+        tagline: 'Bun + TS Encrypted Userbot Cloud',
+        navHow: 'How It Works',
+        navFeatures: 'Features',
+        navStatus: 'Live Network',
+        navFaq: 'FAQ',
+        btnLoginDiscord: 'Login with Discord',
+        btnOpenDashboard: 'Open Dashboard',
+        heroBadge: 'Discord-Gated • AES-256-GCM Cookie Vault • Bun Powered',
+        heroTitle1: 'Your Personal Userbot Cloud,',
+        heroTitle2: 'Paste Cookie &amp; Automate Everything 24/7!',
+        heroDesc: 'Deploy and manage Cookie, Session, and Token userbots inside one sleek anime-styled Web Dashboard. <strong>Mandatory Discord OAuth2 login</strong> protects every workspace, while your credentials stay encrypted at rest with <em>AES-256-GCM</em>.',
+        heroCtaLogin: 'Login with Discord to Setup',
+        heroCtaDashboard: 'Go to Dashboard',
+        heroCtaGate: 'Open Login Gate',
+        trust1: 'Strict Discord Auth Gate',
+        trust2: 'JSON / Header Cookie Parser',
+        trust3: 'Bun + SQLite Real-Time SSE',
+        mascotTitle: 'Dorashin Vault Guard',
+        cardAccess: 'Dashboard Access',
+        cardDiscordOnly: 'Discord Login Only',
+        cardVault: 'Cookie Encryption',
+        cardRuntime: 'Runtime Host',
+        statusTitle: 'Live Userbot Cloud Telemetry',
+        statusDesc: 'Real-time health &amp; runtime metrics streamed directly from our Bun worker engine.',
+        statUsers: 'Discord Users',
+        statUsersSub: 'Verified via OAuth2',
+        statBots: 'Hosted Userbots',
+        statRunning: 'running now',
+        statRuns: 'Keep-Alive Cycles',
+        statRunsSub: 'Cookie &amp; endpoint checks',
+        statTriggers: 'Rules Triggered',
+        statTriggersSub: 'Automated actions fired',
+        howBadge: 'SIMPLE 3-STEP SETUP',
+        howTitle: 'From Discord Login to Live Userbot in 60 Seconds',
+        step1Title: 'Mandatory Discord Login',
+        step1Desc: 'Authenticate securely with your Discord account. Your dashboard, userbots, and secrets are strictly isolated to your Discord ID.',
+        step2Title: 'Import Cookie or Session',
+        step2Desc: 'Paste raw Cookie headers, Cookie-Editor JSON arrays, tokens, or session strings. Dorashin parses &amp; encrypts them via AES-256-GCM.',
+        step3Title: 'Configure &amp; Launch 24/7',
+        step3Desc: 'Set keep-alive intervals, custom User-Agents, proxy URLs, auto-responder rules, cron schedules, and Discord webhook alerts.',
+        featTitle: 'Supercharged Userbot Control Arsenal',
+        featDesc: 'Everything configured cleanly from one mobile-responsive web dashboard.',
+        f1Title: 'AES-256-GCM Cookie Vault',
+        f1Desc: 'Raw cookies and tokens are encrypted before touching SQLite and masked in every UI response so secrets never leak.',
+        f2Title: 'Multi-Format Cookie Parser',
+        f2Desc: 'Supports Cookie-Editor JSON exports, standard HTTP Cookie headers, multiline KEY=VALUE, and raw Bearer/Session strings.',
+        f3Title: 'Keep-Alive &amp; Expiry Alerts',
+        f3Desc: 'Automatic HTTP health checks measure latency, detect 401/403 cookie expiration, and ping your Discord Webhook immediately.',
+        f4Title: 'Auto-Responder &amp; Trigger Rules',
+        f4Desc: 'Match contains, exact, regex, or HTTP status triggers with per-rule cooldowns and live rule simulator testing.',
+        f5Title: 'Interval &amp; Daily Scheduler',
+        f5Desc: 'Schedule automated keep-alive probes, custom HTTP requests, or Discord status digests with one-click manual test runs.',
+        f6Title: 'Real-Time SSE Console &amp; Guard',
+        f6Desc: 'Live terminal stream over Server-Sent Events, rate-limit budgets, random jitter, and automatic circuit breaker protection.',
+        faqTitle: 'Frequently Asked Questions 🍡',
+        faqQ1: 'Why do I have to log in with Discord before setting up a userbot?',
+        faqA1: 'Mandatory Discord OAuth2 binds your userbots, encrypted cookies, rules, and schedules exclusively to your verified Discord ID so no anonymous user or third party can view or control your session.',
+        faqQ2: 'What cookie or credential formats can I paste in the Web Dashboard?',
+        faqA2: 'You can paste Cookie-Editor / EditThisCookie JSON arrays, standard HTTP Cookie headers (key=value; ...), multiline key=value pairs, Bearer/Bot tokens, or session strings.',
+        faqQ3: 'Are my cookies safe? Can they be viewed again after saving?',
+        faqA3: 'Every credential is encrypted server-side using AES-256-GCM before storage in SQLite. The dashboard only receives masked previews (e.g. sid=ab••••yz), never the raw plaintext again.'
+      },
+      id: {
+        loaderText: 'Memanggil Dorashin Userbot...',
+        tagline: 'Cloud Userbot Terenkripsi Bun + TS',
+        navHow: 'Cara Kerja',
+        navFeatures: 'Fitur Lengkap',
+        navStatus: 'Status Live',
+        navFaq: 'FAQ',
+        btnLoginDiscord: 'Login dengan Discord',
+        btnOpenDashboard: 'Buka Dashboard',
+        heroBadge: 'Wajib Login Discord • Vault Cookie AES-256-GCM • Hosting Bun',
+        heroTitle1: 'Platform Hosting Userbot Pribadi,',
+        heroTitle2: 'Masukkan Cookie &amp; Otomasi 24/7 di Web!',
+        heroDesc: 'Jalankan dan kelola userbot Cookie, Session, dan Token lewat Web Dashboard bergaya anime yang responsif. <strong>Wajib login Discord OAuth2</strong> untuk mengakses semua pengaturan, dengan enkripsi <em>AES-256-GCM</em>.',
+        heroCtaLogin: 'Login Discord untuk Setup',
+        heroCtaDashboard: 'Masuk ke Dashboard',
+        heroCtaGate: 'Buka Halaman Login',
+        trust1: 'Wajib Login Discord OAuth2',
+        trust2: 'Parser Cookie JSON / Header',
+        trust3: 'Real-Time SSE Bun + SQLite',
+        mascotTitle: 'Penjaga Vault Dorashin',
+        cardAccess: 'Akses Dashboard',
+        cardDiscordOnly: 'Wajib Login Discord',
+        cardVault: 'Enkripsi Cookie',
+        cardRuntime: 'Mesin Hosting',
+        statusTitle: 'Telemetri Cloud Userbot Live',
+        statusDesc: 'Statistik kesehatan &amp; worker real-time langsung dari server Bun.',
+        statUsers: 'Pengguna Discord',
+        statUsersSub: 'Terverifikasi OAuth2',
+        statBots: 'Userbot Terdaftar',
+        statRunning: 'sedang berjalan',
+        statRuns: 'Siklus Keep-Alive',
+        statRunsSub: 'Cek cookie &amp; endpoint',
+        statTriggers: 'Rule Terpicu',
+        statTriggersSub: 'Aksi otomatis berjalan',
+        howBadge: '3 LANGKAH MUDAH',
+        howTitle: 'Dari Login Discord ke Userbot Aktif dalam 60 Detik',
+        step1Title: 'Wajib Login Pakai Discord',
+        step1Desc: 'Masuk menggunakan akun Discord Anda. Semua userbot, cookie terenkripsi, dan log hanya bisa diakses oleh ID Discord Anda.',
+        step2Title: 'Masukkan Cookie atau Session',
+        step2Desc: 'Tempel header Cookie mentah, JSON dari Cookie-Editor, token, atau session string. Dorashin otomatis mem-parsing &amp; mengenkripsi AES-256-GCM.',
+        step3Title: 'Atur &amp; Jalankan 24/7',
+        step3Desc: 'Atur interval keep-alive, User-Agent, proxy, auto-responder, jadwal otomatis, dan notifikasi Discord Webhook langsung dari web.',
+        featTitle: 'Arsenal Kontrol Userbot Super Lengkap',
+        featDesc: 'Semua pengaturan terpusat dalam satu Web Dashboard responsif HP &amp; Desktop.',
+        f1Title: 'Vault Cookie AES-256-GCM',
+        f1Desc: 'Cookie dan token dienkripsi sebelum masuk ke SQLite dan selalu disamarkan (masked) di UI agar rahasia tidak pernah bocor.',
+        f2Title: 'Parser Cookie Multi-Format',
+        f2Desc: 'Mendukung ekspor JSON Cookie-Editor, header Cookie HTTP standar, baris KEY=VALUE, serta token/session string.',
+        f3Title: 'Keep-Alive &amp; Alert Expired',
+        f3Desc: 'Pengecekan HTTP otomatis mengukur latensi, mendeteksi cookie kedaluwarsa (401/403), dan mengirim peringatan ke Discord Webhook.',
+        f4Title: 'Auto-Responder &amp; Rule Pemicu',
+        f4Desc: 'Cocokkan teks contains, exact, regex, atau status HTTP dengan cooldown per-rule dan simulator tes langsung.',
+        f5Title: 'Penjadwal Interval &amp; Harian',
+        f5Desc: 'Jadwalkan keep-alive berkala, request HTTP kustom, atau laporan status ke Discord dengan tombol jalankan manual.',
+        f6Title: 'Konsol SSE Live &amp; Anti-Ban',
+        f6Desc: 'Stream log langsung via Server-Sent Events, batas rate-limit per menit, jitter acak, dan circuit breaker otomatis.',
+        faqTitle: 'Pertanyaan yang Sering Diajukan 🍡',
+        faqQ1: 'Kenapa wajib login dengan Discord sebelum mengatur userbot?',
+        faqA1: 'Login Discord OAuth2 wajib dilakukan agar setiap userbot, cookie terenkripsi, rule, dan jadwal terkunci khusus pada ID Discord Anda sehingga aman dari akses pihak lain.',
+        faqQ2: 'Format cookie atau kredensial apa saja yang bisa dimasukkan di Dashboard?',
+        faqA2: 'Anda dapat menempel JSON dari Cookie-Editor / EditThisCookie, string header Cookie (key=value; ...), pasangan key=value per baris, token, atau session string.',
+        faqQ3: 'Apakah cookie saya aman? Bisa dilihat lagi setelah disimpan?',
+        faqA3: 'Semua kredensial dienkripsi di server memakai AES-256-GCM sebelum disimpan ke SQLite. Dashboard hanya menampilkan preview tersamar (mis. sid=ab••••yz).'
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang === 'id' ? 'id' : 'en';
+      localStorage.setItem('dorashin_lang', currentLang);
+      document.documentElement.lang = currentLang;
+
+      const enBtn = document.getElementById('langBtnEn');
+      const idBtn = document.getElementById('langBtnId');
+      if (enBtn && idBtn) {
+        if (currentLang === 'en') {
+          enBtn.className = 'px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg transition-all text-sky-400 bg-slate-800 shadow font-bold';
+          idBtn.className = 'px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg transition-all text-slate-400 hover:text-white font-bold';
+        } else {
+          idBtn.className = 'px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg transition-all text-sky-400 bg-slate-800 shadow font-bold';
+          enBtn.className = 'px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg transition-all text-slate-400 hover:text-white font-bold';
+        }
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (LANDING_I18N[currentLang][key]) {
+          el.innerHTML = LANDING_I18N[currentLang][key];
+        }
+      });
+    }
+
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      const icon = document.getElementById('mobileMenuIcon');
+      drawer.classList.toggle('hidden');
+      if (icon) {
+        icon.setAttribute('data-lucide', drawer.classList.contains('hidden') ? 'menu' : 'x');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function toggleFaq(idx) {
+      const ans = document.getElementById(`faq-ans-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const open = !ans.classList.contains('hidden');
+      document.querySelectorAll('[id^="faq-ans-"]').forEach((el) => el.classList.add('hidden'));
+      document.querySelectorAll('[id^="faq-icon-"]').forEach((el) => el.classList.remove('rotate-180'));
+      if (!open) {
+        ans.classList.remove('hidden');
+        if (icon) icon.classList.add('rotate-180');
+      }
+    }
+
+    async function loadStatusAndAuth() {
+      try {
+        const [statusRes, authRes] = await Promise.all([
+          fetch('/api/public/status'),
+          fetch('/api/auth/me')
+        ]);
+        const status = await statusRes.json();
+        const auth = await authRes.json();
+
+        document.getElementById('pubUsersVal').textContent = (status.totalUsers || 0).toLocaleString();
+        document.getElementById('pubBotsVal').textContent = (status.totalUserbots || 0).toLocaleString();
+        document.getElementById('pubRunningVal').textContent = (status.runningUserbots || 0).toLocaleString();
+        document.getElementById('pubRunsVal').textContent = (status.totalRuns || 0).toLocaleString();
+        document.getElementById('pubTriggersVal').textContent = (status.totalTriggers || 0).toLocaleString();
+
+        const badge = document.getElementById('pubRuntimeBadge');
+        if (status.maintenanceMode) {
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold self-start';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Maintenance';
+        }
+
+        if (auth.authenticated) {
+          document.getElementById('headerCtaBtn').href = '/dashboard';
+          document.getElementById('headerCtaText').setAttribute('data-i18n', 'btnOpenDashboard');
+          document.getElementById('mobileCtaBtn').href = '/dashboard';
+          document.getElementById('mobileCtaText').setAttribute('data-i18n', 'btnOpenDashboard');
+          document.getElementById('heroPrimaryBtn').href = '/dashboard';
+          document.getElementById('heroPrimaryText').setAttribute('data-i18n', 'heroCtaDashboard');
+          setLanguage(currentLang);
+        }
+      } catch (e) {}
+    }
+
+    function dismissPreloader() {
+      const pre = document.getElementById('animePreloader');
+      if (!pre || pre.dataset.done) return;
+      pre.dataset.done = '1';
+      pre.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => pre.remove(), 450);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('dorashin_lang') || 'en';
+      setLanguage(saved);
+      loadStatusAndAuth();
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => obs.observe(el));
+      } else {
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => el.classList.add('is-revealed'));
+      }
+
+      if (window.lucide) lucide.createIcons();
+    });
+
+    window.addEventListener('load', () => setTimeout(dismissPreloader, 250));
+    setTimeout(dismissPreloader, 1800);
+  </script>
+</body>
+
+</html>
