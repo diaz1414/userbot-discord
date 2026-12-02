@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Beginner Tutorial • Dorashin User Bot (userbot.dorashin.my.id)</title>
+  <meta name="description"
+    content="Step-by-step beginner guide for Dorashin User Bot: How to get website Cookies (PC & Android), how to get your Discord Token, how to copy Channel IDs, and how to setup Always-Online, AFK Auto-Reply, and Scheduled Messages.">
+  <meta name="theme-color" content="#38BDF8">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mochiypop+One&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            anime: ['"Mochiypop One"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .manga-dots {
+      background-color: #0b0f19;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .anime-card {
+      background: #111827;
+      border: 2px solid #1e293b;
+      box-shadow: 4px 4px 0px 0px #0284c7;
+    }
+    .anime-card-amber {
+      background: #111827;
+      border: 2px solid #334155;
+      box-shadow: 4px 4px 0px 0px #d97706;
+    }
+    .anime-card-emerald {
+      background: #111827;
+      border: 2px solid #334155;
+      box-shadow: 4px 4px 0px 0px #059669;
+    }
+    .anime-card-rose {
+      background: #111827;
+      border: 2px solid #334155;
+      box-shadow: 4px 4px 0px 0px #be123c;
+    }
+    .anime-btn {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.45);
+    }
+    .anime-btn:hover { transform: translate(-2px, -2px); }
+    kbd {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 0.375rem;
+      padding: 0.1rem 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+
+<body class="manga-dots text-slate-100 min-h-screen flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b-2 border-sky-500/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/assets/avatar.jpg" alt="Dorashin User Bot" class="w-9 h-9 rounded-xl object-cover border-2 border-sky-400">
+        <div>
+          <span class="font-anime font-extrabold text-white text-base sm:text-lg">Dorashin User Bot</span>
+          <span class="hidden sm:block text-[10px] text-sky-400 font-mono">userbot.dorashin.my.id/tutorial</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl p-0.5 text-xs font-bold">
+          <button id="langBtnEn" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800">EN</button>
+          <button id="langBtnId" onclick="setLang('id')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">ID</button>
+        </div>
+        <a href="/login" class="anime-btn px-3.5 py-1.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-bold border border-indigo-300" data-i18n="navLogin">Login / Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 flex-1 w-full">
+
+    <!-- Header Hero -->
+    <div class="anime-card rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+        <span data-i18n="heroBadge">BEGINNER-FRIENDLY STEP-BY-STEP GUIDE</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-black text-white font-anime" data-i18n="heroTitle">
+        Complete Guide: How to Get Cookies, Discord Token, Channel ID &amp; Run Your Userbot!
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="heroDesc">
+        New to userbots? No worries! Every single step below is explained slowly from zero—on Laptop/PC and Android phones—so anyone can set up <strong>Dorashin User Bot</strong> for free in minutes.
+      </p>
+
+      <!-- Quick Jump Navigation -->
+      <div class="flex flex-wrap gap-2 pt-2">
+        <a href="#sec-login" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-bold hover:bg-indigo-500/30" data-i18n="jump1">1. Discord Login</a>
+        <a href="#sec-cookie" class="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-bold hover:bg-amber-500/30" data-i18n="jump2">2. How to Get Cookies</a>
+        <a href="#sec-token" class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-bold hover:bg-sky-500/30" data-i18n="jump3">3. How to Get Discord Token</a>
+        <a href="#sec-channel" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-bold hover:bg-emerald-500/30" data-i18n="jump4">4. Channel ID &amp; Webhook</a>
+        <a href="#sec-modes" class="px-3 py-1.5 rounded-xl bg-pink-500/20 border border-pink-500/30 text-pink-300 text-xs font-bold hover:bg-pink-500/30" data-i18n="jump5">5. Setup Each Bot Mode</a>
+      </div>
+    </div>
+
+    <!-- SECTION 1: MANDATORY LOGIN -->
+    <section id="sec-login" class="anime-card rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-2xl bg-[#5865F2]/25 border border-indigo-400/40 text-indigo-300 font-black flex items-center justify-center">1</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="s1Title">Step 1: Mandatory Login with Discord (100% Free)</h2>
+      </div>
+      <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="s1List">
+        <li>Open <a href="/login" class="text-sky-400 font-bold underline">https://userbot.dorashin.my.id/login</a>.</li>
+        <li>Click the blue <strong>Continue with Discord OAuth2</strong> button and press <strong>Authorize</strong> on Discord's official page.</li>
+        <li>You will automatically enter your private <strong>Web Dashboard</strong>. All settings, encrypted cookies, and bots are locked to your Discord ID so nobody else can see them.</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 2: HOW TO GET COOKIES -->
+    <section id="sec-cookie" class="anime-card-amber rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black flex items-center justify-center">2</span>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="s2Title">Step 2: How to Get Website Cookies (3 Easy Methods)</h2>
+          <p class="text-xs text-slate-400" data-i18n="s2Sub">Use this if you want Web Cookie Automation / Keep-Alive for any website.</p>
+        </div>
+      </div>
+
+      <!-- Method A: PC Extension -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+        <h3 class="text-sm sm:text-base font-extrabold text-amber-300 flex items-center gap-2">
+          <i data-lucide="laptop" class="w-4 h-4"></i>
+          <span data-i18n="mATitle">Method A (Easiest on PC / Laptop): Using "Cookie-Editor" Extension</span>
+        </h3>
+        <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="mAList">
+          <li>Open Chrome, Edge, or Brave on your PC and install the free extension <strong>Cookie-Editor</strong> from the Chrome Web Store.</li>
+          <li>Open the website whose session you want to keep alive, and <strong>log in to your account normally</strong>.</li>
+          <li>Click the <strong>Cookie-Editor (cookie icon)</strong> at the top-right corner of your browser (click the puzzle icon if it's hidden).</li>
+          <li>Click the <strong>Export</strong> button at the bottom, then choose <strong>Export as JSON</strong> (or <strong>Header String</strong>) — it automatically copies all cookies to your clipboard!</li>
+          <li>Go to Dorashin Dashboard -> <strong>Cookie &amp; Token Vault</strong> tab -> select type <code>Cookie (Header / JSON)</code> -> <strong>Paste</strong> -> click <strong>Encrypt &amp; Save to Vault</strong>.</li>
+        </ol>
+      </div>
+
+      <!-- Method B: PC DevTools (No Extension) -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+        <h3 class="text-sm sm:text-base font-extrabold text-sky-300 flex items-center gap-2">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+          <span data-i18n="mBTitle">Method B (PC Without Extension): Using Browser DevTools (F12)</span>
+        </h3>
+        <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="mBList">
+          <li>Log in to your target website on Chrome/Edge.</li>
+          <li>Press <kbd>F12</kbd> on your keyboard (or <strong>Right-Click anywhere -> Inspect</strong>).</li>
+          <li>Click the <strong>Network</strong> tab at the top of the DevTools panel, then press <kbd>F5</kbd> to refresh the page.</li>
+          <li>Click the very first item in the list (or an API request like <code>me</code> / <code>profile</code>), then look under <strong>Headers -> Request Headers</strong>.</li>
+          <li>Find the line starting with <code>cookie:</code>, copy everything after <code>cookie:</code> (e.g. <code>session=abc123; csrf=xyz789</code>), and paste it into the Dashboard Vault!</li>
+        </ol>
+      </div>
+
+      <!-- Method C: Android Phone -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+        <h3 class="text-sm sm:text-base font-extrabold text-emerald-300 flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span data-i18n="mCTitle">Method C (Android Phone): Using Kiwi Browser or Lemur Browser</span>
+        </h3>
+        <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="mCList">
+          <li>Regular Chrome on Android does not support extensions. Install <strong>Kiwi Browser</strong> or <strong>Lemur Browser</strong> from the Play Store.</li>
+          <li>Inside Kiwi/Lemur, search &amp; install the <strong>Cookie-Editor</strong> Chrome extension.</li>
+          <li>Open your target website, log in, tap the <strong>3-dots menu -> Cookie-Editor</strong>.</li>
+          <li>Tap <strong>Export -> Export as JSON</strong>, open <code>userbot.dorashin.my.id</code>, and paste into the Vault!</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW TO GET DISCORD TOKEN -->
+    <section id="sec-token" class="anime-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-black flex items-center justify-center">3</span>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="s3Title">Step 3: How to Get Your Discord Token (For Always-Online, AFK &amp; Auto-Send)</h2>
+          <p class="text-xs text-slate-400" data-i18n="s3Sub">Needed when using "Discord Userbot" mode so Dorashin can keep your account Online 24/7.</p>
+        </div>
+      </div>
+
+      <ol class="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="s3List">
+        <li>Open <a href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">https://discord.com/app</a> in Chrome/Edge on PC (or Desktop Mode on Kiwi Browser) and log in to your Discord account.</li>
+        <li>Press <kbd>F12</kbd> (or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> on Windows, <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd> on Mac) to open DevTools.</li>
+        <li>Click the <strong>Network</strong> tab at the top. In the Filter box, type <code>/api</code>.</li>
+        <li>Now click any server or send a quick message in a private test channel so Discord sends an API request.</li>
+        <li>Click one of the requests in the list (such as <code>messages</code>, <code>science</code>, or <code>@me</code>), scroll down to <strong>Request Headers</strong>, and look for <strong><code>authorization:</code></strong>.</li>
+        <li>Copy that long text string next to <code>authorization:</code> — that is your Discord Token!</li>
+        <li>In Dorashin Dashboard, select credential type <code>Discord / API Token</code>, paste it, and save. Dorashin encrypts it immediately with <strong>AES-256-GCM</strong>.</li>
+      </ol>
+
+      <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/40 text-xs text-rose-200 flex items-start gap-2.5">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-400 shrink-0 mt-0.5"></i>
+        <div data-i18n="s3Warn">
+          <strong>CRITICAL SECURITY WARNING:</strong> Your Discord Token gives full access to your Discord account! <strong>NEVER</strong> send your token to anyone on Discord, <strong>NEVER</strong> paste unknown JavaScript code into the DevTools Console, and remember that changing your Discord password automatically invalidates your old token.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CHANNEL ID & WEBHOOK -->
+    <section id="sec-channel" class="anime-card-emerald rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-black flex items-center justify-center">4</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="s4Title">Step 4: How to Get Discord Channel ID &amp; Webhook URL</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-emerald-300" data-i18n="chTitle">A. Copy Discord Channel ID (For Scheduled Auto-Send)</h3>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-300 leading-relaxed" data-i18n="chList">
+            <li>Open Discord <strong>User Settings</strong> (gear icon ⚙️ near your username).</li>
+            <li>Scroll down to <strong>Advanced</strong> (under App Settings) and turn ON <strong>Developer Mode</strong>.</li>
+            <li>Close Settings, right-click the target Discord channel (or press &amp; hold on mobile), and click <strong>Copy Channel ID</strong> (a 18–19 digit number like <code>123456789012345678</code>).</li>
+          </ol>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-indigo-300" data-i18n="whTitle">B. Create Discord Webhook URL (Optional Alerts)</h3>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-300 leading-relaxed" data-i18n="whList">
+            <li>Open your Discord Server -> <strong>Server Settings -> Integrations</strong>.</li>
+            <li>Click <strong>Webhooks -> New Webhook</strong>, choose a channel for notifications, and click <strong>Copy Webhook URL</strong>.</li>
+            <li>Paste it in the Dashboard under <strong>Worker, Proxy &amp; Webhook</strong> to get instant alerts if a cookie/token expires!</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HOW TO USE EACH MODE -->
+    <section id="sec-modes" class="anime-card rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-2xl bg-pink-500/20 border border-pink-400/40 text-pink-300 font-black flex items-center justify-center">5</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="s5Title">Step 5: Setup Recipes Inside Dashboard</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+          <div class="font-extrabold text-emerald-300 text-sm" data-i18n="r1Title">Mode 1: Always-Online Only (24/7)</div>
+          <p class="text-slate-300 leading-relaxed" data-i18n="r1Body">Click <strong>+ New Bot</strong> -> Name: <em>Dorashin User Bot</em> -> Platform: <strong>Discord Userbot</strong> -> Paste your Token -> Pick 🟢 Online / 🌙 Idle / ⛔ DND -> Check <strong>Go Always-Online immediately</strong> -> Done! Even if you close your PC/phone, your account stays online 24/7.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+          <div class="font-extrabold text-amber-300 text-sm" data-i18n="r2Title">Mode 2: AFK Auto-Reply (DM &amp; @Mention)</div>
+          <p class="text-slate-300 leading-relaxed" data-i18n="r2Body">Open tab <strong>Always-Online &amp; AFK</strong> -> Toggle <strong>Enable AFK</strong> ON -> Write your reply (e.g. <code>Hey {user}, I'm sleeping right now!</code>) -> Set Cooldown <code>120</code> sec -> Save. Whenever someone DMs or @mentions you, the bot replies automatically.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+          <div class="font-extrabold text-sky-300 text-sm" data-i18n="r3Title">Mode 3: Auto-Send Message Every X Hours</div>
+          <p class="text-slate-300 leading-relaxed" data-i18n="r3Body">Open tab <strong>Scheduled Tasks</strong> -> Action: <strong>Discord Channel Message</strong> -> Interval: <code>120</code> minutes (= 2 hours) -> Paste Channel ID -> Write your message -> Click <strong>Create Schedule</strong>. Make sure your bot is Started!</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+          <div class="font-extrabold text-pink-300 text-sm" data-i18n="r4Title">Mode 4: Web Cookie Keep-Alive &amp; Monitor</div>
+          <p class="text-slate-300 leading-relaxed" data-i18n="r4Body">Create bot with Platform <strong>Web Cookie Automation</strong> -> Paste your exported Cookie in Vault -> In <strong>Worker Setup</strong> enter the target URL (e.g. <code>https://site.com/api/me</code>) and check interval -> Start! Watch live HTTP status &amp; latency in the SSE Console.</p>
+        </div>
+      </div>
+
+      <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+        <a href="/login" class="anime-btn px-6 py-3 rounded-2xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-black text-xs sm:text-sm border border-indigo-300 flex items-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span data-i18n="ctaReady">Ready! Login with Discord &amp; Start Free</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-8 border-t-2 border-slate-800 bg-slate-950/90 text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>&copy; 2026 Dorashin User Bot (<span class="text-sky-400">userbot.dorashin.my.id</span>)</span>
+      <div class="flex items-center gap-4">
+        <a href="/terms" class="hover:text-white">Terms</a>
+        <span>•</span>
+        <a href="/privacy" class="hover:text-white">Privacy</a>
+        <span>•</span>
+        <a href="/" class="hover:text-white">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TUT_I18N = {
+      en: {
+        navLogin: 'Login / Dashboard',
+        heroBadge: 'BEGINNER-FRIENDLY STEP-BY-STEP GUIDE',
+        heroTitle: 'Complete Guide: How to Get Cookies, Discord Token, Channel ID &amp; Run Your Userbot!',
+        heroDesc: 'New to userbots? No worries! Every single step below is explained slowly from zero—on Laptop/PC and Android phones—so anyone can set up <strong>Dorashin User Bot</strong> for free in minutes.',
+        jump1: '1. Discord Login',
+        jump2: '2. How to Get Cookies',
+        jump3: '3. How to Get Discord Token',
+        jump4: '4. Channel ID &amp; Webhook',
+        jump5: '5. Setup Each Bot Mode',
+        s1Title: 'Step 1: Mandatory Login with Discord (100% Free)',
+        s1List: '<li>Open <a href="/login" class="text-sky-400 font-bold underline">https://userbot.dorashin.my.id/login</a>.</li><li>Click the blue <strong>Continue with Discord OAuth2</strong> button and press <strong>Authorize</strong> on Discord\'s official page.</li><li>You will automatically enter your private <strong>Web Dashboard</strong>. All settings, encrypted cookies, and bots are locked to your Discord ID so nobody else can see them.</li>',
+        s2Title: 'Step 2: How to Get Website Cookies (3 Easy Methods)',
+        s2Sub: 'Use this if you want Web Cookie Automation / Keep-Alive for any website.',
+        mATitle: 'Method A (Easiest on PC / Laptop): Using "Cookie-Editor" Extension',
+        mAList: '<li>Open Chrome, Edge, or Brave on your PC and install the free extension <strong>Cookie-Editor</strong> from the Chrome Web Store.</li><li>Open the website whose session you want to keep alive, and <strong>log in to your account normally</strong>.</li><li>Click the <strong>Cookie-Editor (cookie icon)</strong> at the top-right corner of your browser (click the puzzle icon if it\'s hidden).</li><li>Click the <strong>Export</strong> button at the bottom, then choose <strong>Export as JSON</strong> (or <strong>Header String</strong>) — it automatically copies all cookies to your clipboard!</li><li>Go to Dorashin Dashboard -> <strong>Cookie &amp; Token Vault</strong> tab -> select type <code>Cookie (Header / JSON)</code> -> <strong>Paste</strong> -> click <strong>Encrypt &amp; Save to Vault</strong>.</li>',
+        mBTitle: 'Method B (PC Without Extension): Using Browser DevTools (F12)',
+        mBList: '<li>Log in to your target website on Chrome/Edge.</li><li>Press <kbd>F12</kbd> on your keyboard (or <strong>Right-Click anywhere -> Inspect</strong>).</li><li>Click the <strong>Network</strong> tab at the top of the DevTools panel, then press <kbd>F5</kbd> to refresh the page.</li><li>Click the very first item in the list (or an API request like <code>me</code> / <code>profile</code>), then look under <strong>Headers -> Request Headers</strong>.</li><li>Find the line starting with <code>cookie:</code>, copy everything after <code>cookie:</code> (e.g. <code>session=abc123; csrf=xyz789</code>), and paste it into the Dashboard Vault!</li>',
+        mCTitle: 'Method C (Android Phone): Using Kiwi Browser or Lemur Browser',
+        mCList: '<li>Regular Chrome on Android does not support extensions. Install <strong>Kiwi Browser</strong> or <strong>Lemur Browser</strong> from the Play Store.</li><li>Inside Kiwi/Lemur, search &amp; install the <strong>Cookie-Editor</strong> Chrome extension.</li><li>Open your target website, log in, tap the <strong>3-dots menu -> Cookie-Editor</strong>.</li><li>Tap <strong>Export -> Export as JSON</strong>, open <code>userbot.dorashin.my.id</code>, and paste into the Vault!</li>',
+        s3Title: 'Step 3: How to Get Your Discord Token (For Always-Online, AFK &amp; Auto-Send)',
+        s3Sub: 'Needed when using "Discord Userbot" mode so Dorashin can keep your account Online 24/7.',
+        s3List: '<li>Open <a href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">https://discord.com/app</a> in Chrome/Edge on PC (or Desktop Mode on Kiwi Browser) and log in to your Discord account.</li><li>Press <kbd>F12</kbd> (or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> on Windows, <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd> on Mac) to open DevTools.</li><li>Click the <strong>Network</strong> tab at the top. In the Filter box, type <code>/api</code>.</li><li>Now click any server or send a quick message in a private test channel so Discord sends an API request.</li><li>Click one of the requests in the list (such as <code>messages</code>, <code>science</code>, or <code>@me</code>), scroll down to <strong>Request Headers</strong>, and look for <strong><code>authorization:</code></strong>.</li><li>Copy that long text string next to <code>authorization:</code> — that is your Discord Token!</li><li>In Dorashin Dashboard, select credential type <code>Discord / API Token</code>, paste it, and save. Dorashin encrypts it immediately with <strong>AES-256-GCM</strong>.</li>',
+        s3Warn: '<strong>CRITICAL SECURITY WARNING:</strong> Your Discord Token gives full access to your Discord account! <strong>NEVER</strong> send your token to anyone on Discord, <strong>NEVER</strong> paste unknown JavaScript code into the DevTools Console, and remember that changing your Discord password automatically invalidates your old token.',
+        s4Title: 'Step 4: How to Get Discord Channel ID &amp; Webhook URL',
+        chTitle: 'A. Copy Discord Channel ID (For Scheduled Auto-Send)',
+        chList: '<li>Open Discord <strong>User Settings</strong> (gear icon ⚙️ near your username).</li><li>Scroll down to <strong>Advanced</strong> (under App Settings) and turn ON <strong>Developer Mode</strong>.</li><li>Close Settings, right-click the target Discord channel (or press &amp; hold on mobile), and click <strong>Copy Channel ID</strong> (a 18–19 digit number like <code>123456789012345678</code>).</li>',
+        whTitle: 'B. Create Discord Webhook URL (Optional Alerts)',
+        whList: '<li>Open your Discord Server -> <strong>Server Settings -> Integrations</strong>.</li><li>Click <strong>Webhooks -> New Webhook</strong>, choose a channel for notifications, and click <strong>Copy Webhook URL</strong>.</li><li>Paste it in the Dashboard under <strong>Worker, Proxy &amp; Webhook</strong> to get instant alerts if a cookie/token expires!</li>',
+        s5Title: 'Step 5: Setup Recipes Inside Dashboard',
+        r1Title: 'Mode 1: Always-Online Only (24/7)',
+        r1Body: 'Click <strong>+ New Bot</strong> -> Name: <em>Dorashin User Bot</em> -> Platform: <strong>Discord Userbot</strong> -> Paste your Token -> Pick 🟢 Online / 🌙 Idle / ⛔ DND -> Check <strong>Go Always-Online immediately</strong> -> Done! Even if you close your PC/phone, your account stays online 24/7.',
+        r2Title: 'Mode 2: AFK Auto-Reply (DM &amp; @Mention)',
+        r2Body: 'Open tab <strong>Always-Online &amp; AFK</strong> -> Toggle <strong>Enable AFK</strong> ON -> Write your reply (e.g. <code>Hey {user}, I\'m sleeping right now!</code>) -> Set Cooldown <code>120</code> sec -> Save. Whenever someone DMs or @mentions you, the bot replies automatically.',
+        r3Title: 'Mode 3: Auto-Send Message Every X Hours',
+        r3Body: 'Open tab <strong>Scheduled Tasks</strong> -> Action: <strong>Discord Channel Message</strong> -> Interval: <code>120</code> minutes (= 2 hours) -> Paste Channel ID -> Write your message -> Click <strong>Create Schedule</strong>. Make sure your bot is Started!',
+        r4Title: 'Mode 4: Web Cookie Keep-Alive &amp; Monitor',
+        r4Body: 'Create bot with Platform <strong>Web Cookie Automation</strong> -> Paste your exported Cookie in Vault -> In <strong>Worker Setup</strong> enter the target URL (e.g. <code>https://site.com/api/me</code>) and check interval -> Start! Watch live HTTP status &amp; latency in the SSE Console.',
+        ctaReady: 'Ready! Login with Discord &amp; Start Free'
+      },
+      id: {
+        navLogin: 'Login / Dashboard',
+        heroBadge: 'PANDUAN LENGKAP UNTUK PEMULA / AWAM',
+        heroTitle: 'Tutorial Lengkap: Cara Ambil Cookie, Discord Token, Channel ID &amp; Jalankan Userbot!',
+        heroDesc: 'Baru pertama kali pakai userbot? Tenang! Semua langkah di bawah dijelaskan pelan-pelan satu per satu—baik lewat Laptop/PC maupun HP Android—agar siapa saja bisa pasang <strong>Dorashin User Bot</strong> gratis dalam hitungan menit.',
+        jump1: '1. Login Discord',
+        jump2: '2. Cara Ambil Cookie',
+        jump3: '3. Cara Ambil Token Discord',
+        jump4: '4. Channel ID &amp; Webhook',
+        jump5: '5. Cara Setting Tiap Mode',
+        s1Title: 'Langkah 1: Wajib Login Pakai Discord (100% Gratis)',
+        s1List: '<li>Buka halaman login <a href="/login" class="text-sky-400 font-bold underline">https://userbot.dorashin.my.id/login</a>.</li><li>Klik tombol biru <strong>Lanjutkan dengan Discord OAuth2</strong> lalu klik <strong>Authorize</strong> di halaman resmi Discord.</li><li>Anda otomatis masuk ke <strong>Web Dashboard pribadi</strong>. Semua pengaturan, cookie terenkripsi, dan bot Anda dikunci khusus ke ID Discord Anda agar tidak bisa dilihat orang lain.</li>',
+        s2Title: 'Langkah 2: Cara Ambil Cookie Website (3 Cara Paling Mudah)',
+        s2Sub: 'Gunakan cara ini jika Anda ingin memakai fitur Otomasi Cookie Web / Keep-Alive untuk website tertentu.',
+        mATitle: 'Cara A (Paling Gampang di PC / Laptop): Pakai Ekstensi "Cookie-Editor"',
+        mAList: '<li>Buka browser Chrome, Edge, atau Brave di laptop/PC lalu pasang ekstensi gratis bernama <strong>Cookie-Editor</strong> dari Chrome Web Store.</li><li>Buka website yang ingin Anda ambil cookienya, lalu <strong>login ke akun Anda seperti biasa</strong>.</li><li>Klik ikon <strong>Cookie-Editor (gambar kue/cookie)</strong> di pojok kanan atas browser (klik ikon puzzle jika tersembunyi).</li><li>Klik tombol <strong>Export</strong> di bagian bawah, lalu pilih <strong>Export as JSON</strong> (atau <strong>Header String</strong>) — semua cookie otomatis tersalin ke clipboard!</li><li>Buka Dashboard Dorashin -> tab <strong>Vault Cookie &amp; Token</strong> -> pilih tipe <code>Cookie (Header / JSON)</code> -> <strong>Paste (Tempel)</strong> -> klik <strong>Enkripsi &amp; Simpan ke Vault</strong>.</li>',
+        mBTitle: 'Cara B (Laptop/PC Tanpa Pasang Ekstensi): Pakai DevTools (F12)',
+        mBList: '<li>Buka website target di Chrome/Edge dan pastikan sudah login.</li><li>Tekan tombol <kbd>F12</kbd> di keyboard (atau <strong>Klik Kanan di mana saja -> Inspect / Inspeksi</strong>).</li><li>Klik tab <strong>Network</strong> (Jaringan) di bagian atas panel DevTools, lalu tekan <kbd>F5</kbd> untuk me-refresh halaman.</li><li>Klik salah satu baris paling atas di daftar (atau request API seperti <code>me</code> / <code>profile</code>), lalu cari bagian <strong>Headers -> Request Headers</strong>.</li><li>Cari tulisan <code>cookie:</code>, salin semua teks di sebelah kanan <code>cookie:</code> (contoh: <code>session=abc123; csrf=xyz789</code>), lalu tempel ke Vault di Dashboard!</li>',
+        mCTitle: 'Cara C (Lewat HP Android): Pakai Kiwi Browser atau Lemur Browser',
+        mCList: '<li>Chrome biasa di HP Android tidak bisa memasang ekstensi. Unduh <strong>Kiwi Browser</strong> atau <strong>Lemur Browser</strong> gratis di Play Store.</li><li>Di dalam Kiwi/Lemur, cari dan pasang ekstensi <strong>Cookie-Editor</strong> dari Chrome Web Store.</li><li>Buka website target dan login seperti biasa, lalu tekan tombol <strong>titik tiga (⋮) -> Cookie-Editor</strong>.</li><li>Tekan <strong>Export -> Export as JSON</strong>, buka <code>userbot.dorashin.my.id</code>, lalu tempel ke Vault!</li>',
+        s3Title: 'Langkah 3: Cara Ambil Discord Token (Untuk Online Terus 24/7, AFK &amp; Kirim Pesan Otomatis)',
+        s3Sub: 'Dibutuhkan saat memakai mode "Discord Userbot" agar akun Discord Anda bisa online nonstop.',
+        s3List: '<li>Buka <a href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">https://discord.com/app</a> di browser PC (atau Mode Desktop di Kiwi Browser HP) lalu login ke akun Discord Anda.</li><li>Tekan tombol <kbd>F12</kbd> (atau <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd> di Windows, <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd> di Mac) untuk membuka DevTools.</li><li>Klik tab <strong>Network</strong> di bagian atas. Di kotak pencarian/Filter, ketik <code>/api</code>.</li><li>Klik salah satu server/channel atau kirim 1 pesan tes di channel pribadi agar Discord mengirim request API.</li><li>Klik salah satu request yang muncul (misalnya <code>messages</code>, <code>science</code>, atau <code>@me</code>), gulir ke bagian <strong>Request Headers</strong>, lalu cari baris <strong><code>authorization:</code></strong>.</li><li>Salin teks panjang di sebelah kanan <code>authorization:</code> — itulah <strong>Discord Token</strong> Anda!</li><li>Di Dashboard Dorashin, pilih tipe kredensial <code>Discord / API Token</code>, tempel tokennya, lalu simpan. Token langsung dienkripsi memakai <strong>AES-256-GCM</strong>.</li>',
+        s3Warn: '<strong>PERINGATAN KEAMANAN PENTING:</strong> Token Discord adalah kunci penuh akun Anda! <strong>JANGAN PERNAH</strong> mengirim token Anda ke orang lain di Discord, <strong>JANGAN PERNAH</strong> menempel script aneh dari orang asing ke Console browser, dan ingat bahwa mengganti password Discord otomatis membuat token lama tidak berlaku.',
+        s4Title: 'Langkah 4: Cara Ambil Discord Channel ID &amp; Buat Webhook URL',
+        chTitle: 'A. Salin ID Channel Discord (Untuk Kirim Pesan Tiap X Jam)',
+        chList: '<li>Buka <strong>User Settings</strong> di Discord (ikon roda gigi ⚙️ di sebelah nama Anda).</li><li>Gulir ke menu <strong>Advanced</strong> (Lanjutan) lalu nyalakan saklar <strong>Developer Mode</strong> (Mode Pengembang).</li><li>Tutup Settings, klik kanan channel tujuan (atau tekan &amp; tahan di HP), lalu pilih <strong>Copy Channel ID</strong> (berupa angka 18–19 digit seperti <code>123456789012345678</code>).</li>',
+        whTitle: 'B. Buat Discord Webhook URL (Opsional untuk Alert)',
+        whList: '<li>Buka Server Discord Anda -> <strong>Server Settings -> Integrations</strong>.</li><li>Klik <strong>Webhooks -> New Webhook</strong>, pilih channel tempat notifikasi dikirim, lalu klik <strong>Copy Webhook URL</strong>.</li><li>Tempel URL tersebut di tab <strong>Worker, Proxy &amp; Webhook</strong> untuk mendapat alert instan jika cookie/token kedaluwarsa!</li>',
+        s5Title: 'Langkah 5: Cara Setting Tiap Mode di Dashboard',
+        r1Title: 'Mode 1: Sekadar Online Terus (24/7)',
+        r1Body: 'Klik <strong>+ Bot Baru</strong> -> Nama: <em>Dorashin User Bot</em> -> Platform: <strong>Discord Userbot</strong> -> Tempel Token -> Pilih 🟢 Online / 🌙 Idle / ⛔ DND -> Centang <strong>Langsung Online 24/7 setelah dibuat</strong> -> Selesai! Walau HP/PC dimatikan, akun tetap online.',
+        r2Title: 'Mode 2: Auto-Reply Saat AFK (DM &amp; @Mention)',
+        r2Body: 'Buka tab <strong>Online Terus &amp; AFK</strong> -> Nyalakan <strong>Aktifkan AFK</strong> -> Tulis balasan (misal <code>Halo {user}, saya lagi tidur/AFK ya!</code>) -> Atur Cooldown <code>120</code> detik -> Simpan. Jika ada yang DM atau @mention, bot otomatis membalas.',
+        r3Title: 'Mode 3: Kirim Pesan Otomatis Tiap X Jam',
+        r3Body: 'Buka tab <strong>Tugas Terjadwal</strong> -> Aksi: <strong>Pesan Channel Discord</strong> -> Interval: <code>120</code> menit (= 2 jam) -> Tempel Channel ID -> Tulis isi pesan -> Klik <strong>+ Buat Jadwal</strong>. Pastikan userbot dalam status Running!',
+        r4Title: 'Mode 4: Cookie Keep-Alive &amp; Monitor Web',
+        r4Body: 'Buat bot dengan Platform <strong>Web Cookie Automation</strong> -> Tempel Cookie di Vault -> Di <strong>Pengaturan Worker</strong> masukkan URL target (mis. <code>https://situs.com/api/me</code>) &amp; interval cek -> Klik Jalankan! Pantau status HTTP &amp; latensi langsung di Konsol Live.',
+        ctaReady: 'Sudah Paham! Login Discord &amp; Mulai Gratis'
+      }
+    };
+
+    function setLang(lang) {
+      const next = lang === 'id' ? 'id' : 'en';
+      localStorage.setItem('dorashin_lang', next);
+      document.documentElement.lang = next;
+      document.getElementById('langBtnEn').className = next === 'en' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
+      document.getElementById('langBtnId').className = next === 'id' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (TUT_I18N[next][k]) el.innerHTML = TUT_I18N[next][k];
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(localStorage.getItem('dorashin_lang') || 'en');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+
+</html>

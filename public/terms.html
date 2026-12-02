@@ -1,18 +1,252 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terms of Service • Dorashin Userbot Cloud</title>
+  <title>Terms of Service • Dorashin User Bot (userbot.dorashin.my.id)</title>
+  <meta name="description"
+    content="Official Terms of Service for Dorashin User Bot (userbot.dorashin.my.id). Read about mandatory Discord login, acceptable use, anti-spam rules, third-party platform compliance, and service liability.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="DIAWW.DEV">
+  <meta name="theme-color" content="#38BDF8">
+  <link rel="canonical" href="https://userbot.dorashin.my.id/terms">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://userbot.dorashin.my.id/terms">
+  <meta property="og:title" content="Terms of Service • Dorashin User Bot">
+  <meta property="og:description"
+    content="Official Terms of Service for Dorashin User Bot covering free hosting, acceptable use, security, and platform compliance.">
+  <meta property="og:image" content="https://userbot.dorashin.my.id/assets/avatar.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mochiypop+One&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            anime: ['"Mochiypop One"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .manga-dots {
+      background-color: #0b0f19;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .anime-card {
+      background: #111827;
+      border: 2px solid #1e293b;
+      box-shadow: 4px 4px 0px 0px #0284c7;
+    }
+  </style>
 </head>
-<body class="bg-[#0b0f19] text-slate-200 min-h-screen p-6 sm:p-12">
-  <div class="max-w-3xl mx-auto bg-slate-900 border-2 border-slate-800 rounded-3xl p-6 sm:p-10 space-y-5">
-    <a href="/" class="text-xs font-bold text-sky-400 hover:underline">← Back to Dorashin Userbot Cloud</a>
-    <h1 class="text-2xl font-extrabold text-white">Terms of Service</h1>
-    <p class="text-sm text-slate-400 leading-relaxed">
-      Users are solely responsible for the cookies, tokens, target endpoints, and automation rules configured in their workspace. Abusive scraping, spam, or unauthorized access to third-party services is strictly prohibited and may result in account suspension.
-    </p>
-  </div>
+
+<body class="manga-dots text-slate-100 min-h-screen flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b-2 border-sky-500/30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/assets/avatar.jpg" alt="Dorashin User Bot"
+          class="w-9 h-9 rounded-xl object-cover border-2 border-sky-400">
+        <div>
+          <span class="font-anime font-extrabold text-white text-base sm:text-lg">Dorashin User Bot</span>
+          <span class="hidden sm:block text-[10px] text-sky-400 font-mono">userbot.dorashin.my.id</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl p-0.5 text-xs font-bold">
+          <button id="langBtnEn" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800">EN</button>
+          <button id="langBtnId" onclick="setLang('id')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">ID</button>
+        </div>
+        <a href="/" class="text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
+          <span data-i18n="backHome">Back to Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-12 flex-1 w-full">
+    <article class="anime-card rounded-3xl p-6 sm:p-10 space-y-8">
+      <div class="border-b border-slate-800 pb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-sky-500/10 border border-sky-500/30 text-sky-300 rounded-full text-xs font-bold mb-3">
+          <i data-lucide="scale" class="w-4 h-4"></i>
+          <span data-i18n="badge">Official Legal Terms &amp; User Agreement</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight" data-i18n="title">Terms of Service</h1>
+        <p class="text-slate-400 text-xs sm:text-sm mt-2" data-i18n="meta">
+          Effective Date: December 2, 2026 • Applies to <strong>Dorashin User Bot</strong> (<span class="font-mono text-sky-400">https://userbot.dorashin.my.id</span>) operated by <strong>DIAWW.DEV</strong>.
+        </p>
+      </div>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s1Title">1. Acceptance of Terms</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s1Body">
+          By accessing <code>https://userbot.dorashin.my.id</code>, authenticating with Discord OAuth2, or configuring and running any userbot through <strong>Dorashin User Bot</strong> ("the Platform"), you confirm that you have read, understood, and agreed to be bound by these Terms of Service. If you do not agree to any part of these terms, you must immediately stop using the Platform and delete your configured userbots.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s2Title">2. Description of Service &amp; Free Access</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s2Body">
+          Dorashin User Bot provides free cloud automation tools configurable via our Web Dashboard, including 24/7 presence keep-alive, AFK auto-reply rules, scheduled message/HTTP jobs, and an AES-256-GCM encrypted Credential Vault. Mandatory Discord OAuth2 authentication is enforced for all users to ensure workspace isolation and abuse accountability.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s3Title">3. Account Security &amp; Credential Responsibility</h2>
+        <ul class="list-disc list-inside text-slate-300 text-sm space-y-1.5 pl-2" data-i18n="s3List">
+          <li><strong>Ownership of Credentials:</strong> You represent and warrant that you are the lawful owner or authorized administrator of every Cookie, Token, Session String, Webhook URL, and Target URL you submit to the Platform.</li>
+          <li><strong>Strict Prohibition of Stolen Credentials:</strong> Uploading stolen, phished, leaked, or unauthorized third-party tokens or cookies is strictly illegal and prohibited.</li>
+          <li><strong>Account Confidentiality:</strong> You are responsible for maintaining the security of your Discord account used to access the Dashboard and for all activity performed within your authenticated workspace.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s4Title">4. Acceptable Use &amp; Anti-Abuse Policy</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s4Intro">
+          You agree NOT to use Dorashin User Bot for any harmful, abusive, or unlawful purpose, including but not limited to:
+        </p>
+        <ul class="list-disc list-inside text-slate-300 text-sm space-y-1.5 pl-2" data-i18n="s4List">
+          <li>Sending unsolicited bulk spam, mass DM advertisements, server raids, or harassment.</li>
+          <li>Denial-of-service attacks, aggressive scraping, brute-forcing, or intentionally bypassing rate limits.</li>
+          <li>Distributing malware, phishing links, scams, or illegal content via automated replies or scheduled messages.</li>
+          <li>Attempting to probe, reverse-engineer, bypass authentication, or access another user's isolated workspace or Vault.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s5Title">5. Third-Party Platform Compliance &amp; Risk Disclosure</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s5Body">
+          You are solely responsible for ensuring that your use of automated features complies with the Terms of Service and Community Guidelines of any connected third-party platform (including <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">Discord</a>, Telegram, or target websites). Automated user/self-account activity may violate third-party platform rules and carry risks such as rate-limiting, session invalidation, or account suspension. By using this Platform, you acknowledge and assume all such platform-level risks voluntarily.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s6Title">6. Fair-Use Quotas, Availability &amp; Suspension</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s6Body">
+          To keep the service free and stable for all users, the Platform enforces userbot slot quotas, minimum check intervals, per-minute rate limits, and automated circuit breakers. We reserve the right to perform maintenance, adjust free quotas, stop misbehaving workers, or permanently ban accounts that violate these Terms or threaten server stability without prior notice.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s7Title">7. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s7Body">
+          Dorashin User Bot is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express or implied, including uninterrupted 100% uptime or fitness for a particular purpose. To the fullest extent permitted by applicable law, <strong>DIAWW.DEV</strong> and its maintainers shall not be liable for any direct, indirect, incidental, or consequential damages—including lost data, expired cookies, missed schedules, or third-party account actions—arising from your use of the Platform.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 pt-4 border-t border-slate-800">
+        <h2 class="text-base sm:text-lg font-extrabold text-white" data-i18n="s8Title">8. Modifications &amp; Developer Contact</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s8Body">
+          We reserve the right to update these Terms of Service at any time; continued use after updates constitutes acceptance of the revised Terms. For abuse reports, legal notices, or support inquiries, contact <a href="https://diaww.my.id" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold hover:underline">DIAWW.DEV (https://diaww.my.id)</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="py-8 border-t-2 border-slate-800 bg-slate-950/90 text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span>&copy; 2026 Dorashin User Bot (<span class="text-sky-400">userbot.dorashin.my.id</span>) • Managed by </span>
+        <a href="https://diaww.my.id" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold hover:underline">DIAWW.DEV</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/terms" class="text-sky-400 font-bold">Terms of Service</a>
+        <span>•</span>
+        <a href="/privacy" class="hover:text-white transition">Privacy Policy</a>
+        <span>•</span>
+        <a href="/" class="hover:text-white transition">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TERMS_I18N = {
+      en: {
+        backHome: 'Back to Home',
+        badge: 'Official Legal Terms &amp; User Agreement',
+        title: 'Terms of Service',
+        meta: 'Effective Date: December 2, 2026 • Applies to <strong>Dorashin User Bot</strong> (<span class="font-mono text-sky-400">https://userbot.dorashin.my.id</span>) operated by <strong>DIAWW.DEV</strong>.',
+        s1Title: '1. Acceptance of Terms',
+        s1Body: 'By accessing <code>https://userbot.dorashin.my.id</code>, authenticating with Discord OAuth2, or configuring and running any userbot through <strong>Dorashin User Bot</strong> ("the Platform"), you confirm that you have read, understood, and agreed to be bound by these Terms of Service. If you do not agree to any part of these terms, you must immediately stop using the Platform and delete your configured userbots.',
+        s2Title: '2. Description of Service &amp; Free Access',
+        s2Body: 'Dorashin User Bot provides free cloud automation tools configurable via our Web Dashboard, including 24/7 presence keep-alive, AFK auto-reply rules, scheduled message/HTTP jobs, and an AES-256-GCM encrypted Credential Vault. Mandatory Discord OAuth2 authentication is enforced for all users to ensure workspace isolation and abuse accountability.',
+        s3Title: '3. Account Security &amp; Credential Responsibility',
+        s3List: '<li><strong>Ownership of Credentials:</strong> You represent and warrant that you are the lawful owner or authorized administrator of every Cookie, Token, Session String, Webhook URL, and Target URL you submit to the Platform.</li><li><strong>Strict Prohibition of Stolen Credentials:</strong> Uploading stolen, phished, leaked, or unauthorized third-party tokens or cookies is strictly illegal and prohibited.</li><li><strong>Account Confidentiality:</strong> You are responsible for maintaining the security of your Discord account used to access the Dashboard and for all activity performed within your authenticated workspace.</li>',
+        s4Title: '4. Acceptable Use &amp; Anti-Abuse Policy',
+        s4Intro: 'You agree NOT to use Dorashin User Bot for any harmful, abusive, or unlawful purpose, including but not limited to:',
+        s4List: '<li>Sending unsolicited bulk spam, mass DM advertisements, server raids, or harassment.</li><li>Denial-of-service attacks, aggressive scraping, brute-forcing, or intentionally bypassing rate limits.</li><li>Distributing malware, phishing links, scams, or illegal content via automated replies or scheduled messages.</li><li>Attempting to probe, reverse-engineer, bypass authentication, or access another user\'s isolated workspace or Vault.</li>',
+        s5Title: '5. Third-Party Platform Compliance &amp; Risk Disclosure',
+        s5Body: 'You are solely responsible for ensuring that your use of automated features complies with the Terms of Service and Community Guidelines of any connected third-party platform (including <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">Discord</a>, Telegram, or target websites). Automated user/self-account activity may violate third-party platform rules and carry risks such as rate-limiting, session invalidation, or account suspension. By using this Platform, you acknowledge and assume all such platform-level risks voluntarily.',
+        s6Title: '6. Fair-Use Quotas, Availability &amp; Suspension',
+        s6Body: 'To keep the service free and stable for all users, the Platform enforces userbot slot quotas, minimum check intervals, per-minute rate limits, and automated circuit breakers. We reserve the right to perform maintenance, adjust free quotas, stop misbehaving workers, or permanently ban accounts that violate these Terms or threaten server stability without prior notice.',
+        s7Title: '7. Disclaimer of Warranties &amp; Limitation of Liability',
+        s7Body: 'Dorashin User Bot is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, whether express or implied, including uninterrupted 100% uptime or fitness for a particular purpose. To the fullest extent permitted by applicable law, <strong>DIAWW.DEV</strong> and its maintainers shall not be liable for any direct, indirect, incidental, or consequential damages—including lost data, expired cookies, missed schedules, or third-party account actions—arising from your use of the Platform.',
+        s8Title: '8. Modifications &amp; Developer Contact',
+        s8Body: 'We reserve the right to update these Terms of Service at any time; continued use after updates constitutes acceptance of the revised Terms. For abuse reports, legal notices, or support inquiries, contact <a href="https://diaww.my.id" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold hover:underline">DIAWW.DEV (https://diaww.my.id)</a>.'
+      },
+      id: {
+        backHome: 'Kembali ke Beranda',
+        badge: 'Syarat &amp; Ketentuan Layanan Resmi',
+        title: 'Syarat &amp; Ketentuan Layanan',
+        meta: 'Tanggal Berlaku: 2 Desember 2026 • Berlaku untuk <strong>Dorashin User Bot</strong> (<span class="font-mono text-sky-400">https://userbot.dorashin.my.id</span>) yang dikelola oleh <strong>DIAWW.DEV</strong>.',
+        s1Title: '1. Penerimaan Ketentuan',
+        s1Body: 'Dengan mengakses <code>https://userbot.dorashin.my.id</code>, masuk menggunakan Discord OAuth2, atau mengatur dan menjalankan userbot melalui <strong>Dorashin User Bot</strong> ("Platform"), Anda menyatakan telah membaca, memahami, dan menyetujui untuk terikat oleh Syarat &amp; Ketentuan ini. Jika Anda tidak menyetujui bagian mana pun dari ketentuan ini, Anda wajib menghentikan penggunaan Platform dan menghapus userbot yang telah Anda buat.',
+        s2Title: '2. Deskripsi Layanan &amp; Akses Gratis',
+        s2Body: 'Dorashin User Bot menyediakan layanan otomasi cloud gratis yang diatur melalui Web Dashboard, meliputi penjaga status online 24/7, aturan auto-reply AFK, penjadwal pesan/HTTP otomatis, serta Vault Kredensial terenkripsi AES-256-GCM. Autentikasi Discord OAuth2 wajib dilakukan oleh seluruh pengguna untuk memastikan isolasi ruang kerja dan akuntabilitas penggunaan.',
+        s3Title: '3. Keamanan Akun &amp; Tanggung Jawab Kredensial',
+        s3List: '<li><strong>Kepemilikan Kredensial:</strong> Anda menyatakan dan menjamin bahwa Anda adalah pemilik sah atau administrator berwenang atas setiap Cookie, Token, Session String, URL Webhook, dan URL Target yang Anda masukkan ke Platform.</li><li><strong>Larangan Kredensial Curian:</strong> Mengunggah token atau cookie curian, hasil phishing, bocor, atau milik pihak lain tanpa izin dilarang keras dan melanggar hukum.</li><li><strong>Kerahasiaan Akun:</strong> Anda bertanggung jawab penuh menjaga keamanan akun Discord yang dipakai untuk login Dashboard serta seluruh aktivitas yang terjadi di ruang kerja Anda.</li>',
+        s4Title: '4. Kebijakan Penggunaan Wajar &amp; Anti-Penyalahgunaan',
+        s4Intro: 'Anda setuju untuk TIDAK menggunakan Dorashin User Bot untuk tujuan berbahaya, penyalahgunaan, atau melanggar hukum, termasuk namun tidak terbatas pada:',
+        s4List: '<li>Mengirim spam massal, promosi DM tanpa izin, raid server, atau pelecehan.</li><li>Serangan denial-of-service, scraping agresif, brute-force, atau sengaja mengakali batas rate-limit.</li><li>Menyebarkan malware, tautan phishing, penipuan, atau konten ilegal lewat balasan otomatis maupun pesan terjadwal.</li><li>Mencoba menembus, merekayasa balik, melewati autentikasi, atau mengakses ruang kerja dan Vault milik pengguna lain.</li>',
+        s5Title: '5. Kepatuhan Platform Pihak Ketiga &amp; Pengungkapan Risiko',
+        s5Body: 'Anda bertanggung jawab penuh memastikan penggunaan fitur otomasi mematuhi Syarat Layanan dan Pedoman Komunitas platform pihak ketiga mana pun yang terhubung (termasuk <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">Discord</a>, Telegram, atau situs target). Aktivitas otomasi pada akun pengguna/self-account dapat melanggar aturan platform pihak ketiga dan memiliki risiko seperti pembatasan laju (rate-limit), sesi dicabut, atau penangguhan akun. Dengan menggunakan Platform ini, Anda memahami dan menanggung seluruh risiko tersebut secara sukarela.',
+        s6Title: '6. Kuota Pemakaian Wajar, Ketersediaan &amp; Penangguhan',
+        s6Body: 'Untuk menjaga layanan tetap gratis dan stabil bagi semua pengguna, Platform memberlakukan batas slot userbot, interval cek minimum, batas request per menit, dan circuit breaker otomatis. Kami berhak melakukan pemeliharaan, menyesuaikan kuota gratis, menghentikan worker yang bermasalah, atau memblokir permanen akun yang melanggar Ketentuan ini tanpa pemberitahuan sebelumnya.',
+        s7Title: '7. Penafian Jaminan &amp; Batasan Tanggung Jawab',
+        s7Body: 'Dorashin User Bot disediakan sebagaimana adanya (<strong>"AS IS"</strong>) dan sebagaimana tersedia (<strong>"AS AVAILABLE"</strong>) tanpa jaminan apa pun, baik tersurat maupun tersirat, termasuk jaminan uptime 100% tanpa gangguan. Sejauh diizinkan oleh hukum yang berlaku, <strong>DIAWW.DEV</strong> beserta pengelolanya tidak bertanggung jawab atas kerugian langsung, tidak langsung, insidental, maupun konsekuensial—termasuk kehilangan data, cookie kedaluwarsa, jadwal terlewat, atau tindakan pada akun pihak ketiga—yang timbul dari penggunaan Platform.',
+        s8Title: '8. Perubahan Ketentuan &amp; Kontak Pengelola',
+        s8Body: 'Kami berhak memperbarui Syarat &amp; Ketentuan ini kapan saja; penggunaan berkelanjutan setelah pembaruan berarti Anda menyetujui ketentuan yang telah direvisi. Untuk laporan penyalahgunaan, pemberitahuan hukum, atau pertanyaan dukungan, hubungi <a href="https://diaww.my.id" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold hover:underline">DIAWW.DEV (https://diaww.my.id)</a>.'
+      }
+    };
+
+    function setLang(lang) {
+      const next = lang === 'id' ? 'id' : 'en';
+      localStorage.setItem('dorashin_lang', next);
+      document.documentElement.lang = next;
+      document.getElementById('langBtnEn').className = next === 'en' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
+      document.getElementById('langBtnId').className = next === 'id' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (TERMS_I18N[next][k]) el.innerHTML = TERMS_I18N[next][k];
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(localStorage.getItem('dorashin_lang') || 'en');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
 </body>
+
 </html>

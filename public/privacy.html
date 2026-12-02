@@ -1,21 +1,242 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy • Dorashin Userbot Cloud</title>
+  <title>Privacy Policy • Dorashin User Bot (userbot.dorashin.my.id)</title>
+  <meta name="description"
+    content="Official Privacy Policy for Dorashin User Bot (userbot.dorashin.my.id). Learn how we collect Discord OAuth2 data, encrypt cookies/tokens with AES-256-GCM, and protect your deletion rights.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="DIAWW.DEV">
+  <meta name="theme-color" content="#38BDF8">
+  <link rel="canonical" href="https://userbot.dorashin.my.id/privacy">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://userbot.dorashin.my.id/privacy">
+  <meta property="og:title" content="Privacy Policy • Dorashin User Bot">
+  <meta property="og:description"
+    content="Official Privacy Policy for Dorashin User Bot covering Discord OAuth2 login, AES-256-GCM credential encryption, and data deletion rights.">
+  <meta property="og:image" content="https://userbot.dorashin.my.id/assets/avatar.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mochiypop+One&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            anime: ['"Mochiypop One"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .manga-dots {
+      background-color: #0b0f19;
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .anime-card {
+      background: #111827;
+      border: 2px solid #1e293b;
+      box-shadow: 4px 4px 0px 0px #0284c7;
+    }
+  </style>
 </head>
-<body class="bg-[#0b0f19] text-slate-200 min-h-screen p-6 sm:p-12">
-  <div class="max-w-3xl mx-auto bg-slate-900 border-2 border-slate-800 rounded-3xl p-6 sm:p-10 space-y-5">
-    <a href="/" class="text-xs font-bold text-sky-400 hover:underline">← Back to Dorashin Userbot Cloud</a>
-    <h1 class="text-2xl font-extrabold text-white">Privacy Policy</h1>
-    <p class="text-sm text-slate-400 leading-relaxed">
-      Dorashin Userbot Cloud requires Discord OAuth2 authentication (<code>identify</code> and <code>guilds</code>) solely to bind your workspace, encrypted cookies, automation rules, and logs to your verified Discord User ID.
-    </p>
-    <p class="text-sm text-slate-400 leading-relaxed">
-      All cookies, session strings, tokens, and proxy URLs submitted through the Web Dashboard are encrypted at rest using AES-256-GCM before storage in SQLite. You may revoke credentials or delete any userbot at any time.
-    </p>
-  </div>
+
+<body class="manga-dots text-slate-100 min-h-screen flex flex-col font-sans selection:bg-sky-500 selection:text-white">
+
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b-2 border-sky-500/30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/assets/avatar.jpg" alt="Dorashin User Bot"
+          class="w-9 h-9 rounded-xl object-cover border-2 border-sky-400">
+        <div>
+          <span class="font-anime font-extrabold text-white text-base sm:text-lg">Dorashin User Bot</span>
+          <span class="hidden sm:block text-[10px] text-sky-400 font-mono">userbot.dorashin.my.id</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl p-0.5 text-xs font-bold">
+          <button id="langBtnEn" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800">EN</button>
+          <button id="langBtnId" onclick="setLang('id')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white">ID</button>
+        </div>
+        <a href="/" class="text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
+          <span data-i18n="backHome">Back to Home</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-12 flex-1 w-full">
+    <article class="anime-card rounded-3xl p-6 sm:p-10 space-y-8">
+      <div class="border-b border-slate-800 pb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 rounded-full text-xs font-bold mb-3">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span data-i18n="badge">Official Privacy &amp; Data Protection Policy</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight" data-i18n="title">Privacy Policy</h1>
+        <p class="text-slate-400 text-xs sm:text-sm mt-2" data-i18n="meta">
+          Effective Date: December 2, 2026 • Applies to <strong>Dorashin User Bot</strong> (<span class="font-mono text-sky-400">https://userbot.dorashin.my.id</span>) operated by <strong>DIAWW.DEV</strong>.
+        </p>
+      </div>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s1Title">1. Scope &amp; Data Controller</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s1Body">
+          This Privacy Policy explains how <strong>Dorashin User Bot</strong> ("we", "our", "the Platform"), accessible at <code>https://userbot.dorashin.my.id</code> and maintained by <strong>DIAWW.DEV</strong>, collects, encrypts, processes, and deletes information when you sign in via Discord OAuth2 and use our Web Dashboard and userbot hosting services.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s2Title">2. Information We Collect</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s2Intro">
+          We follow strict data minimization principles and only collect data required to operate your userbot workspace securely:
+        </p>
+        <ul class="list-disc list-inside text-slate-300 text-sm space-y-1.5 pl-2" data-i18n="s2List">
+          <li><strong>Discord OAuth2 Identity (Mandatory):</strong> Your Discord User ID, username, display name, avatar URL, and basic guild list summary via official Discord <code>identify</code> and <code>guilds</code> read-only scopes. We never receive your Discord account password.</li>
+          <li><strong>Userbot Configurations:</strong> Bot names, platform modes, presence/AFK settings, automation rules, scheduled job parameters, custom User-Agent strings, target keep-alive URLs, and optional Discord Webhook alert URLs.</li>
+          <li><strong>Vault Credentials (Encrypted):</strong> Cookies, tokens, session strings, custom auth headers, and optional proxy URLs that you voluntarily submit into the Vault.</li>
+          <li><strong>Security &amp; Session Metadata:</strong> Signed session identifier, session expiry, browser User-Agent, IP address (for session protection &amp; abuse prevention), and execution audit logs (HTTP status codes, latency, rule hits).</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s3Title">3. Encryption &amp; How We Protect Your Data</h2>
+        <ul class="list-disc list-inside text-slate-300 text-sm space-y-1.5 pl-2" data-i18n="s3List">
+          <li><strong>AES-256-GCM Encryption at Rest:</strong> Every Cookie, Token, Session String, and Proxy URL submitted to the Vault is encrypted server-side using AES-256-GCM with a unique random 12-byte IV and authentication tag before being written to our SQLite database.</li>
+          <li><strong>Zero Plaintext Return:</strong> Once saved, raw credentials are never returned to the browser or API responses. Only masked previews (e.g. <code>sid=ab••••yz</code>) and cookie key names are displayed.</li>
+          <li><strong>Strict Tenant Isolation:</strong> Every database query and real-time Server-Sent Events (SSE) stream is scoped strictly to your authenticated <code>discord_id</code>. Other users cannot view, start, stop, or access your userbots or Vault.</li>
+          <li><strong>No Data Selling:</strong> We never sell, rent, trade, or share your personal data, Discord profile, or stored credentials with advertisers, data brokers, or unrelated third parties.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s4Title">4. Third-Party Services &amp; Outbound Connections</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s4Body">
+          When you activate a userbot, the Platform only sends outbound requests to destinations explicitly configured by you—such as the official Discord Gateway/API (for Always-Online presence, AFK auto-replies, or scheduled messages), your specified Target Keep-Alive URLs, or your specified Discord Webhook URLs. Authentication relies on Discord OAuth2 (governed by Discord's Privacy Policy).
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s5Title">5. Cookies &amp; Local Browser Storage</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s5Body">
+          We use strictly necessary storage only: (a) an <code>HttpOnly</code>, <code>SameSite=Lax</code>, HMAC-SHA256 signed session cookie (<code>dorashin_ub_sid</code>) to keep you authenticated, and (b) <code>localStorage</code> key <code>dorashin_lang</code> to remember your English/Indonesian language preference. We do not use advertising, fingerprinting, or third-party tracking cookies.
+        </p>
+      </section>
+
+      <section class="space-y-2.5">
+        <h2 class="text-base sm:text-lg font-extrabold text-sky-400" data-i18n="s6Title">6. Data Retention &amp; Deletion Rights</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s6Body">
+          You have full control over your data at all times. You may revoke any stored credential, clear execution logs, or permanently delete any userbot directly from the Web Dashboard—which immediately erases the encrypted payload and associated rules/schedules via cascading deletion. Execution logs are automatically capped at the latest 500 entries per userbot, and expired sessions are automatically purged. To request complete removal of your account record, contact the developer below.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 pt-4 border-t border-slate-800">
+        <h2 class="text-base sm:text-lg font-extrabold text-white" data-i18n="s7Title">7. Changes &amp; Contact Information</h2>
+        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="s7Body">
+          We may update this Privacy Policy periodically to reflect technical or legal changes. Any updates will be posted on this page with a revised effective date. For privacy questions, security disclosures, or data erasure requests, please contact the developer at <a href="https://diaww.my.id" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold hover:underline">DIAWW.DEV (https://diaww.my.id)</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="py-8 border-t-2 border-slate-800 bg-slate-950/90 text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span>&copy; 2026 Dorashin User Bot (<span class="text-sky-400">userbot.dorashin.my.id</span>) • Managed by </span>
+        <a href="https://diaww.my.id" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold hover:underline">DIAWW.DEV</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="/terms" class="hover:text-white transition">Terms of Service</a>
+        <span>•</span>
+        <a href="/privacy" class="text-sky-400 font-bold">Privacy Policy</a>
+        <span>•</span>
+        <a href="/" class="hover:text-white transition">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PRIVACY_I18N = {
+      en: {
+        backHome: 'Back to Home',
+        badge: 'Official Privacy &amp; Data Protection Policy',
+        title: 'Privacy Policy',
+        meta: 'Effective Date: December 2, 2026 • Applies to <strong>Dorashin User Bot</strong> (<span class="font-mono text-sky-400">https://userbot.dorashin.my.id</span>) operated by <strong>DIAWW.DEV</strong>.',
+        s1Title: '1. Scope &amp; Data Controller',
+        s1Body: 'This Privacy Policy explains how <strong>Dorashin User Bot</strong> ("we", "our", "the Platform"), accessible at <code>https://userbot.dorashin.my.id</code> and maintained by <strong>DIAWW.DEV</strong>, collects, encrypts, processes, and deletes information when you sign in via Discord OAuth2 and use our Web Dashboard and userbot hosting services.',
+        s2Title: '2. Information We Collect',
+        s2Intro: 'We follow strict data minimization principles and only collect data required to operate your userbot workspace securely:',
+        s2List: '<li><strong>Discord OAuth2 Identity (Mandatory):</strong> Your Discord User ID, username, display name, avatar URL, and basic guild list summary via official Discord <code>identify</code> and <code>guilds</code> read-only scopes. We never receive your Discord account password.</li><li><strong>Userbot Configurations:</strong> Bot names, platform modes, presence/AFK settings, automation rules, scheduled job parameters, custom User-Agent strings, target keep-alive URLs, and optional Discord Webhook alert URLs.</li><li><strong>Vault Credentials (Encrypted):</strong> Cookies, tokens, session strings, custom auth headers, and optional proxy URLs that you voluntarily submit into the Vault.</li><li><strong>Security &amp; Session Metadata:</strong> Signed session identifier, session expiry, browser User-Agent, IP address (for session protection &amp; abuse prevention), and execution audit logs (HTTP status codes, latency, rule hits).</li>',
+        s3Title: '3. Encryption &amp; How We Protect Your Data',
+        s3List: '<li><strong>AES-256-GCM Encryption at Rest:</strong> Every Cookie, Token, Session String, and Proxy URL submitted to the Vault is encrypted server-side using AES-256-GCM with a unique random 12-byte IV and authentication tag before being written to our SQLite database.</li><li><strong>Zero Plaintext Return:</strong> Once saved, raw credentials are never returned to the browser or API responses. Only masked previews (e.g. <code>sid=ab••••yz</code>) and cookie key names are displayed.</li><li><strong>Strict Tenant Isolation:</strong> Every database query and real-time Server-Sent Events (SSE) stream is scoped strictly to your authenticated <code>discord_id</code>. Other users cannot view, start, stop, or access your userbots or Vault.</li><li><strong>No Data Selling:</strong> We never sell, rent, trade, or share your personal data, Discord profile, or stored credentials with advertisers, data brokers, or unrelated third parties.</li>',
+        s4Title: '4. Third-Party Services &amp; Outbound Connections',
+        s4Body: 'When you activate a userbot, the Platform only sends outbound requests to destinations explicitly configured by you—such as the official Discord Gateway/API (for Always-Online presence, AFK auto-replies, or scheduled messages), your specified Target Keep-Alive URLs, or your specified Discord Webhook URLs. Authentication relies on Discord OAuth2 (governed by Discord\'s Privacy Policy).',
+        s5Title: '5. Cookies &amp; Local Browser Storage',
+        s5Body: 'We use strictly necessary storage only: (a) an <code>HttpOnly</code>, <code>SameSite=Lax</code>, HMAC-SHA256 signed session cookie (<code>dorashin_ub_sid</code>) to keep you authenticated, and (b) <code>localStorage</code> key <code>dorashin_lang</code> to remember your English/Indonesian language preference. We do not use advertising, fingerprinting, or third-party tracking cookies.',
+        s6Title: '6. Data Retention &amp; Deletion Rights',
+        s6Body: 'You have full control over your data at all times. You may revoke any stored credential, clear execution logs, or permanently delete any userbot directly from the Web Dashboard—which immediately erases the encrypted payload and associated rules/schedules via cascading deletion. Execution logs are automatically capped at the latest 500 entries per userbot, and expired sessions are automatically purged. To request complete removal of your account record, contact the developer below.',
+        s7Title: '7. Changes &amp; Contact Information',
+        s7Body: 'We may update this Privacy Policy periodically to reflect technical or legal changes. Any updates will be posted on this page with a revised effective date. For privacy questions, security disclosures, or data erasure requests, please contact the developer at <a href="https://diaww.my.id" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold hover:underline">DIAWW.DEV (https://diaww.my.id)</a>.'
+      },
+      id: {
+        backHome: 'Kembali ke Beranda',
+        badge: 'Kebijakan Privasi &amp; Perlindungan Data Resmi',
+        title: 'Kebijakan Privasi',
+        meta: 'Tanggal Berlaku: 2 Desember 2026 • Berlaku untuk <strong>Dorashin User Bot</strong> (<span class="font-mono text-sky-400">https://userbot.dorashin.my.id</span>) yang dikelola oleh <strong>DIAWW.DEV</strong>.',
+        s1Title: '1. Ruang Lingkup &amp; Pengendali Data',
+        s1Body: 'Kebijakan Privasi ini menjelaskan bagaimana <strong>Dorashin User Bot</strong> ("kami", "Platform"), yang dapat diakses di <code>https://userbot.dorashin.my.id</code> dan dikelola oleh <strong>DIAWW.DEV</strong>, mengumpulkan, mengenkripsi, memproses, dan menghapus informasi saat Anda login menggunakan Discord OAuth2 serta memakai Web Dashboard dan layanan hosting userbot kami.',
+        s2Title: '2. Informasi yang Kami Kumpulkan',
+        s2Intro: 'Kami menerapkan prinsip minimasi data dan hanya mengumpulkan data yang dibutuhkan untuk mengoperasikan ruang kerja userbot Anda secara aman:',
+        s2List: '<li><strong>Identitas Discord OAuth2 (Wajib):</strong> Discord User ID, username, nama tampilan, URL avatar, dan ringkasan daftar server melalui scope baca resmi Discord <code>identify</code> dan <code>guilds</code>. Kami tidak pernah menerima kata sandi akun Discord Anda.</li><li><strong>Konfigurasi Userbot:</strong> Nama bot, mode platform, pengaturan status/AFK, rule otomasi, jadwal pengiriman, User-Agent kustom, URL target keep-alive, dan URL Webhook Discord opsional.</li><li><strong>Kredensial Vault (Terenkripsi):</strong> Cookie, token, session string, header autentikasi kustom, dan URL proxy opsional yang Anda masukkan secara sukarela ke dalam Vault.</li><li><strong>Metadata Keamanan &amp; Sesi:</strong> ID sesi bertanda tangan, masa berlaku sesi, User-Agent browser, alamat IP (untuk perlindungan sesi &amp; pencegahan penyalahgunaan), dan log eksekusi (kode status HTTP, latensi, pemicu rule).</li>',
+        s3Title: '3. Enkripsi &amp; Cara Kami Melindungi Data Anda',
+        s3List: '<li><strong>Enkripsi AES-256-GCM Saat Tersimpan:</strong> Setiap Cookie, Token, Session String, dan URL Proxy yang dimasukkan ke Vault dienkripsi di sisi server memakai AES-256-GCM dengan IV acak 12-byte dan tag autentikasi sebelum disimpan ke database SQLite kami.</li><li><strong>Tanpa Pengembalian Plaintext:</strong> Setelah disimpan, kredensial mentah tidak pernah dikirim kembali ke browser maupun respons API. Hanya pratinjau tersamar (mis. <code>sid=ab••••yz</code>) dan nama key cookie yang ditampilkan.</li><li><strong>Isolasi Tenant Ketat:</strong> Setiap query database dan stream Server-Sent Events (SSE) dikunci khusus pada <code>discord_id</code> Anda yang terautentikasi. Pengguna lain tidak dapat melihat, menjalankan, menghentikan, atau mengakses userbot maupun Vault milik Anda.</li><li><strong>Tidak Ada Penjualan Data:</strong> Kami tidak pernah menjual, menyewakan, memperdagangkan, atau membagikan data pribadi, profil Discord, atau kredensial Anda kepada pengiklan, broker data, maupun pihak ketiga tidak terkait.</li>',
+        s4Title: '4. Layanan Pihak Ketiga &amp; Koneksi Keluar',
+        s4Body: 'Saat Anda mengaktifkan userbot, Platform hanya mengirim koneksi keluar ke tujuan yang Anda konfigurasi sendiri—seperti Discord Gateway/API resmi (untuk status Always-Online, balasan AFK, atau pesan terjadwal), URL Target Keep-Alive Anda, atau URL Discord Webhook Anda. Autentikasi menggunakan Discord OAuth2 (tunduk pada Kebijakan Privasi Discord).',
+        s5Title: '5. Cookie &amp; Penyimpanan Browser Lokal',
+        s5Body: 'Kami hanya memakai penyimpanan yang benar-benar diperlukan: (a) cookie sesi bertanda tangan HMAC-SHA256 dengan flag <code>HttpOnly</code> dan <code>SameSite=Lax</code> (<code>dorashin_ub_sid</code>) untuk menjaga login Anda, serta (b) kunci <code>localStorage</code> bernama <code>dorashin_lang</code> untuk menyimpan pilihan bahasa Inggris/Indonesia Anda. Kami tidak memakai cookie iklan, fingerprinting, atau pelacak pihak ketiga.',
+        s6Title: '6. Retensi Data &amp; Hak Penghapusan',
+        s6Body: 'Anda memiliki kendali penuh atas data Anda kapan saja. Anda dapat mencabut kredensial, membersihkan log eksekusi, atau menghapus permanen userbot langsung dari Web Dashboard—yang langsung menghapus payload terenkripsi beserta rule dan jadwal terkait. Log eksekusi dibatasi otomatis maksimal 500 entri terbaru per userbot, dan sesi kedaluwarsa otomatis dibersihkan. Untuk meminta penghapusan akun sepenuhnya, hubungi developer di bawah ini.',
+        s7Title: '7. Pembaruan &amp; Informasi Kontak',
+        s7Body: 'Kami dapat memperbarui Kebijakan Privasi ini secara berkala mengikuti perubahan teknis atau hukum. Setiap pembaruan akan ditampilkan di halaman ini dengan tanggal berlaku terbaru. Untuk pertanyaan privasi, laporan keamanan, atau permintaan penghapusan data, silakan hubungi developer melalui <a href="https://diaww.my.id" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold hover:underline">DIAWW.DEV (https://diaww.my.id)</a>.'
+      }
+    };
+
+    function setLang(lang) {
+      const next = lang === 'id' ? 'id' : 'en';
+      localStorage.setItem('dorashin_lang', next);
+      document.documentElement.lang = next;
+      document.getElementById('langBtnEn').className = next === 'en' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
+      document.getElementById('langBtnId').className = next === 'id' ? 'px-2.5 py-1 rounded-lg text-sky-400 bg-slate-800' : 'px-2.5 py-1 rounded-lg text-slate-400 hover:text-white';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (PRIVACY_I18N[next][k]) el.innerHTML = PRIVACY_I18N[next][k];
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLang(localStorage.getItem('dorashin_lang') || 'en');
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
 </body>
+
 </html>
