@@ -61,59 +61,73 @@
     }
   </script>
   <style>
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
+
     .manga-dots {
       background-color: #0b0f19;
       background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1.5px, transparent 1.5px);
       background-size: 22px 22px;
     }
+
     .anime-card {
       background: #111827;
       border: 2px solid #1e293b;
       box-shadow: 4px 4px 0px 0px #0284c7;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .anime-card:hover {
       transform: translate(-3px, -3px);
       box-shadow: 6px 6px 0px 0px #38bdf8;
     }
+
     .anime-card-yellow {
       background: #111827;
       border: 2px solid #334155;
       box-shadow: 4px 4px 0px 0px #d97706;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .anime-card-yellow:hover {
       transform: translate(-3px, -3px);
       box-shadow: 6px 6px 0px 0px #f59e0b;
     }
+
     .anime-card-indigo {
       background: #111827;
       border: 2px solid #334155;
       box-shadow: 4px 4px 0px 0px #4f46e5;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .anime-card-indigo:hover {
       transform: translate(-3px, -3px);
       box-shadow: 6px 6px 0px 0px #6366f1;
     }
+
     .anime-btn {
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.45);
     }
+
     .anime-btn:hover {
       transform: translate(-2px, -2px);
       box-shadow: 5px 5px 0px 0px rgba(0, 0, 0, 0.6);
     }
+
     .anime-btn:active {
       transform: translate(2px, 2px);
       box-shadow: 1px 1px 0px 0px rgba(0, 0, 0, 0.3);
     }
+
     .reveal-on-scroll {
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .reveal-on-scroll.is-revealed {
       opacity: 1;
       transform: translateY(0);
@@ -121,21 +135,25 @@
   </style>
 </head>
 
-<body class="manga-dots text-slate-100 min-h-screen flex flex-col font-sans selection:bg-shinYellow selection:text-slate-950 overflow-x-hidden">
+<body
+  class="manga-dots text-slate-100 min-h-screen flex flex-col font-sans selection:bg-shinYellow selection:text-slate-950 overflow-x-hidden">
 
   <!-- Cute Anime Preloader -->
   <div id="animePreloader"
     class="fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center transition-all duration-500 ease-out select-none">
     <div class="relative flex flex-col items-center">
       <div class="relative mb-4">
-        <div class="w-20 h-20 rounded-3xl border-2 border-sky-400 p-1 bg-slate-900 shadow-[4px_4px_0px_#0284c7] animate-bounce-slow">
+        <div
+          class="w-20 h-20 rounded-3xl border-2 border-sky-400 p-1 bg-slate-900 shadow-[4px_4px_0px_#0284c7] animate-bounce-slow">
           <img src="/assets/avatar.jpg" alt="Dorashin Chibi Avatar" class="w-full h-full object-cover rounded-2xl">
         </div>
         <span class="absolute -top-2 -right-2 text-2xl">🍡</span>
       </div>
-      <span class="font-anime text-base sm:text-lg text-white font-black" data-i18n="loaderText">Summoning Dorashin Userbot...</span>
+      <span class="font-anime text-base sm:text-lg text-white font-black" data-i18n="loaderText">Summoning Dorashin
+        Userbot...</span>
       <div class="w-40 h-2 bg-slate-800 rounded-full mt-3 overflow-hidden border border-slate-700">
-        <div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-indigo-400 rounded-full animate-pulse w-full"></div>
+        <div class="h-full bg-gradient-to-r from-sky-400 via-amber-400 to-indigo-400 rounded-full animate-pulse w-full">
+        </div>
       </div>
     </div>
   </div>
@@ -145,13 +163,16 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
       <a href="/" class="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
         <div class="relative shrink-0">
-          <img src="/assets/avatar.jpg" alt="Dorashin" class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl object-cover border-2 border-sky-400 shadow-[2px_2px_0px_#0284c7]">
-          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-slate-900 rounded-full"></span>
+          <img src="/assets/avatar.jpg" alt="Dorashin"
+            class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl object-cover border-2 border-sky-400 shadow-[2px_2px_0px_#0284c7]">
+          <span
+            class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-400 border-2 border-slate-900 rounded-full"></span>
         </div>
         <div>
           <div class="flex items-center gap-1.5">
             <span class="text-base sm:text-xl font-black tracking-tight text-white font-anime">Dorashin User Bot</span>
-            <span class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-bold border border-emerald-400/40">FREE</span>
+            <span
+              class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-bold border border-emerald-400/40">FREE</span>
           </div>
           <p class="hidden sm:block text-[11px] text-sky-300 font-medium">userbot.dorashin.my.id</p>
         </div>
@@ -160,7 +181,8 @@
       <nav class="hidden lg:flex items-center space-x-6 text-xs xl:text-sm font-bold text-slate-300">
         <a href="#modes" class="hover:text-sky-400 transition-colors" data-i18n="navModes">Userbot Modes</a>
         <a href="#workflow" class="hover:text-amber-300 transition-colors" data-i18n="navHow">Tutorial</a>
-        <a href="#features" class="hover:text-indigo-400 transition-colors" data-i18n="navFeatures">Security &amp; Features</a>
+        <a href="#features" class="hover:text-indigo-400 transition-colors" data-i18n="navFeatures">Security &amp;
+          Features</a>
         <a href="#live-status" class="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span data-i18n="navStatus">Live Status</span>
@@ -191,12 +213,23 @@
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobileNavDrawer" class="hidden lg:hidden px-4 pt-3 pb-5 border-t-2 border-sky-500/20 bg-slate-900/98 backdrop-blur-xl space-y-2">
-      <a href="#modes" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-sky-400 hover:bg-slate-800/60" data-i18n="navModes">Userbot Modes</a>
-      <a href="#workflow" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-amber-300 hover:bg-slate-800/60" data-i18n="navHow">Tutorial</a>
-      <a href="#features" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-indigo-400 hover:bg-slate-800/60" data-i18n="navFeatures">Security &amp; Features</a>
-      <a href="#live-status" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-emerald-400 hover:bg-slate-800/60" data-i18n="navStatus">Live Status</a>
-      <a href="#faq" onclick="toggleMobileNav()" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-amber-300 hover:bg-slate-800/60" data-i18n="navFaq">FAQ</a>
+    <div id="mobileNavDrawer"
+      class="hidden lg:hidden px-4 pt-3 pb-5 border-t-2 border-sky-500/20 bg-slate-900/98 backdrop-blur-xl space-y-2">
+      <a href="#modes" onclick="toggleMobileNav()"
+        class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-sky-400 hover:bg-slate-800/60"
+        data-i18n="navModes">Userbot Modes</a>
+      <a href="#workflow" onclick="toggleMobileNav()"
+        class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-amber-300 hover:bg-slate-800/60"
+        data-i18n="navHow">Tutorial</a>
+      <a href="#features" onclick="toggleMobileNav()"
+        class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-300 hover:text-indigo-400 hover:bg-slate-800/60"
+        data-i18n="navFeatures">Security &amp; Features</a>
+      <a href="#live-status" onclick="toggleMobileNav()"
+        class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-emerald-400 hover:bg-slate-800/60"
+        data-i18n="navStatus">Live Status</a>
+      <a href="#faq" onclick="toggleMobileNav()"
+        class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-bold text-amber-300 hover:bg-slate-800/60"
+        data-i18n="navFaq">FAQ</a>
       <a id="mobileCtaBtn" href="/login"
         class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs border-2 border-indigo-300 shadow">
         <i data-lucide="shield" class="w-4 h-4"></i>
@@ -211,19 +244,25 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border-2 border-emerald-400/40 text-xs font-bold text-emerald-300 shadow-[2px_2px_0px_#059669]">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border-2 border-emerald-400/40 text-xs font-bold text-emerald-300 shadow-[2px_2px_0px_#059669]">
               <span>🎁</span>
               <span data-i18n="heroBadge">100% Free Hosting • Mandatory Discord Login • Setup in Web Dashboard</span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
               <span data-i18n="heroTitle1">Free 24/7 Userbot Cloud,</span><br class="hidden sm:inline">
-              <span class="text-sky-400 font-anime" data-i18n="heroTitle2">Always Online, AFK Auto-Reply &amp; Scheduled Messages!</span>
+              <span class="text-sky-400 font-anime" data-i18n="heroTitle2">Always Online, AFK Auto-Reply &amp; Scheduled
+                Messages!</span>
             </h1>
 
-            <div class="bg-slate-900/90 border-2 border-sky-500/40 rounded-2xl p-4 shadow-[4px_4px_0px_#0284c7] max-w-2xl mx-auto lg:mx-0">
+            <div
+              class="bg-slate-900/90 border-2 border-sky-500/40 rounded-2xl p-4 shadow-[4px_4px_0px_#0284c7] max-w-2xl mx-auto lg:mx-0">
               <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="heroDesc">
-                Want your Discord account to stay <strong>Online 24/7</strong>, automatically reply when you're <strong>AFK</strong>, or send <strong>scheduled messages every few hours</strong> without leaving your PC on? Simply <strong>login with Discord</strong>, enter your Cookie or Token in the encrypted Web Dashboard, and we'll host it for free!
+                Want your Discord account to stay <strong>Online 24/7</strong>, automatically reply when you're
+                <strong>AFK</strong>, or send <strong>scheduled messages every few hours</strong> without leaving your
+                PC on? Simply <strong>login with Discord</strong>, enter your Cookie or Token in the encrypted Web
+                Dashboard, and we'll host it for free!
               </p>
             </div>
 
@@ -232,7 +271,8 @@
                 class="w-full sm:w-auto anime-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#5865F2] via-indigo-600 to-indigo-700 hover:from-[#4752C4] hover:to-indigo-600 text-white font-black text-sm border-2 border-indigo-300 shadow-[0_0_24px_rgba(88,101,242,0.4)] flex items-center justify-center gap-2.5">
                 <i data-lucide="log-in" class="w-4 h-4"></i>
                 <span id="heroPrimaryText" data-i18n="heroCtaLogin">Login with Discord (Free)</span>
-                <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full" data-i18n="badgeRequired">REQUIRED</span>
+                <span class="text-[10px] bg-amber-400 text-slate-950 font-black px-2 py-0.5 rounded-full"
+                  data-i18n="badgeRequired">REQUIRED</span>
               </a>
 
               <a href="#workflow"
@@ -243,9 +283,15 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400 pt-1">
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="wifi" class="w-3.5 h-3.5 text-emerald-400"></i> <span data-i18n="trust1">Always Online Only Mode</span></span>
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="message-square-reply" class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="trust2">AFK DM &amp; Mention Auto-Reply</span></span>
-              <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i> <span data-i18n="trust3">Send Message Every X Hours</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="wifi"
+                  class="w-3.5 h-3.5 text-emerald-400"></i> <span data-i18n="trust1">Always Online Only
+                  Mode</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="message-square-reply"
+                  class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="trust2">AFK DM &amp; Mention
+                  Auto-Reply</span></span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="clock"
+                  class="w-3.5 h-3.5 text-sky-400"></i> <span data-i18n="trust3">Send Message Every X
+                  Hours</span></span>
             </div>
           </div>
 
@@ -253,25 +299,32 @@
           <div class="lg:col-span-5 flex justify-center">
             <div class="relative w-full max-w-sm">
               <div class="anime-card rounded-3xl p-6 relative z-10 animate-float border-2 border-sky-400">
-                <div class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto mb-4 rounded-2xl overflow-hidden border-2 border-slate-700 shadow-[3px_3px_0px_#0284c7]">
+                <div
+                  class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto mb-4 rounded-2xl overflow-hidden border-2 border-slate-700 shadow-[3px_3px_0px_#0284c7]">
                   <img src="/assets/avatar.jpg" alt="Dorashin Mascot" class="w-full h-full object-cover">
                   <div class="absolute bottom-2 left-2 right-2 text-center">
-                    <span class="inline-block bg-sky-500 text-slate-950 text-xs font-black px-3 py-0.5 rounded-full border border-sky-300 shadow font-anime" data-i18n="mascotTitle">
+                    <span
+                      class="inline-block bg-sky-500 text-slate-950 text-xs font-black px-3 py-0.5 rounded-full border border-sky-300 shadow font-anime"
+                      data-i18n="mascotTitle">
                       Dorashin 24/7 Cloud
                     </span>
                   </div>
                 </div>
 
                 <div class="space-y-2.5">
-                  <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                  <div
+                    class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
                     <span class="text-slate-300 flex items-center gap-1.5 font-bold">
                       <i data-lucide="circle-dot" class="w-4 h-4 text-emerald-400"></i>
                       <span data-i18n="cardOnline">Always Online</span>
                     </span>
-                    <span class="text-emerald-300 font-black bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-500/30" data-i18n="cardOnlineVal">24/7 Presence</span>
+                    <span
+                      class="text-emerald-300 font-black bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-500/30"
+                      data-i18n="cardOnlineVal">24/7 Presence</span>
                   </div>
 
-                  <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                  <div
+                    class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
                     <span class="text-slate-300 flex items-center gap-1.5 font-bold">
                       <i data-lucide="moon" class="w-4 h-4 text-amber-400"></i>
                       <span data-i18n="cardAfk">AFK Responder</span>
@@ -279,7 +332,8 @@
                     <span class="text-amber-400 font-bold" data-i18n="cardAfkVal">DM &amp; @Mention</span>
                   </div>
 
-                  <div class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                  <div
+                    class="flex items-center justify-between text-xs bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
                     <span class="text-slate-300 flex items-center gap-1.5 font-bold">
                       <i data-lucide="send" class="w-4 h-4 text-sky-400"></i>
                       <span data-i18n="cardSchedule">Auto Sender</span>
@@ -303,33 +357,41 @@
               <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
               <span data-i18n="statusTitle">Live Userbot Cloud Telemetry</span>
             </h2>
-            <p class="text-xs sm:text-sm text-slate-400" data-i18n="statusDesc">Real-time health &amp; worker metrics hosted on Bun + TypeScript.</p>
+            <p class="text-xs sm:text-sm text-slate-400" data-i18n="statusDesc">Real-time health &amp; worker metrics
+              hosted on Bun + TypeScript.</p>
           </div>
-          <span id="pubRuntimeBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold self-start">
+          <span id="pubRuntimeBadge"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold self-start">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Operational
           </span>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="anime-card rounded-2xl p-4 sm:p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statUsers">Discord Users</div>
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statUsers">Discord
+              Users</div>
             <div id="pubUsersVal" class="text-2xl sm:text-3xl font-black text-white font-mono">0</div>
             <div class="text-[11px] text-sky-400 mt-1" data-i18n="statUsersSub">Free Verified Accounts</div>
           </div>
           <div class="anime-card-indigo rounded-2xl p-4 sm:p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statBots">Hosted Userbots</div>
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statBots">Hosted
+              Userbots</div>
             <div id="pubBotsVal" class="text-2xl sm:text-3xl font-black text-indigo-300 font-mono">0</div>
-            <div class="text-[11px] text-indigo-400 mt-1"><span id="pubRunningVal">0</span> <span data-i18n="statRunning">online 24/7</span></div>
+            <div class="text-[11px] text-indigo-400 mt-1"><span id="pubRunningVal">0</span> <span
+                data-i18n="statRunning">online 24/7</span></div>
           </div>
           <div class="anime-card-yellow rounded-2xl p-4 sm:p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statRuns">Heartbeats &amp; Probes</div>
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statRuns">Heartbeats
+              &amp; Probes</div>
             <div id="pubRunsVal" class="text-2xl sm:text-3xl font-black text-amber-300 font-mono">0</div>
             <div class="text-[11px] text-amber-400 mt-1" data-i18n="statRunsSub">Keep-alive &amp; health checks</div>
           </div>
           <div class="anime-card rounded-2xl p-4 sm:p-5">
-            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statTriggers">Auto-Replies &amp; Jobs</div>
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1" data-i18n="statTriggers">
+              Auto-Replies &amp; Jobs</div>
             <div id="pubTriggersVal" class="text-2xl sm:text-3xl font-black text-emerald-300 font-mono">0</div>
-            <div class="text-[11px] text-emerald-400 mt-1" data-i18n="statTriggersSub">AFK &amp; scheduled triggers</div>
+            <div class="text-[11px] text-emerald-400 mt-1" data-i18n="statTriggersSub">AFK &amp; scheduled triggers
+            </div>
           </div>
         </div>
       </div>
@@ -339,9 +401,13 @@
     <section id="modes" class="py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-3" data-i18n="modesBadge">100% FREE CLOUD MODES</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="modesTitle">Pick What You Need — All Free Inside One Dashboard</h2>
-          <p class="text-sm text-slate-400" data-i18n="modesDesc">Whether you just want your Discord status online 24/7 or full AFK &amp; periodic messaging automation.</p>
+          <span
+            class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-3"
+            data-i18n="modesBadge">100% FREE CLOUD MODES</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="modesTitle">Pick What You Need —
+            All Free Inside One Dashboard</h2>
+          <p class="text-sm text-slate-400" data-i18n="modesDesc">Whether you just want your Discord status online 24/7
+            or full AFK &amp; periodic messaging automation.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -350,7 +416,9 @@
               <i data-lucide="radio" class="w-5 h-5"></i>
             </div>
             <h3 class="text-base font-extrabold text-white mb-2" data-i18n="m1Title">Always-Online Only</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m1Desc">Keep your Discord account Online, Idle, or DND 24/7 with a Custom Status text (Playing / Watching / Listening) even when your PC is off.</p>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m1Desc">Keep your Discord account
+              Online, Idle, or DND 24/7 with a Custom Status text (Playing / Watching / Listening) even when your PC is
+              off.</p>
           </div>
 
           <div class="anime-card-yellow rounded-3xl p-6 reveal-on-scroll">
@@ -358,7 +426,9 @@
               <i data-lucide="moon-star" class="w-5 h-5"></i>
             </div>
             <h3 class="text-base font-extrabold text-white mb-2" data-i18n="m2Title">AFK Auto-Reply</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m2Desc">When someone sends you a DM or @mentions you while you are away, Dorashin automatically replies with your AFK message &amp; smart cooldown.</p>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m2Desc">When someone sends you a DM
+              or @mentions you while you are away, Dorashin automatically replies with your AFK message &amp; smart
+              cooldown.</p>
           </div>
 
           <div class="anime-card-indigo rounded-3xl p-6 reveal-on-scroll">
@@ -366,7 +436,9 @@
               <i data-lucide="send" class="w-5 h-5"></i>
             </div>
             <h3 class="text-base font-extrabold text-white mb-2" data-i18n="m3Title">Auto-Send Every X Hours</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m3Desc">Schedule automatic messages to any Discord Channel ID every X minutes/hours or daily at a fixed time — great for reminders or community updates.</p>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m3Desc">Schedule automatic messages
+              to any Discord Channel ID every X minutes/hours or daily at a fixed time — great for reminders or
+              community updates.</p>
           </div>
 
           <div class="anime-card rounded-3xl p-6 reveal-on-scroll">
@@ -374,7 +446,9 @@
               <i data-lucide="cookie" class="w-5 h-5"></i>
             </div>
             <h3 class="text-base font-extrabold text-white mb-2" data-i18n="m4Title">Cookie Keep-Alive Vault</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m4Desc">Paste Cookie-Editor JSON or HTTP Cookie headers to keep web sessions alive, monitor HTTP status, and get Discord Webhook alerts if cookies expire.</p>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="m4Desc">Paste Cookie-Editor JSON or
+              HTTP Cookie headers to keep web sessions alive, monitor HTTP status, and get Discord Webhook alerts if
+              cookies expire.</p>
           </div>
         </div>
       </div>
@@ -384,33 +458,51 @@
     <section id="workflow" class="py-16 bg-slate-900/30 border-y-2 border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold mb-3" data-i18n="howBadge">STEP-BY-STEP TUTORIAL</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="howTitle">How to Use Dorashin Userbot (Free)</h2>
+          <span
+            class="inline-block px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold mb-3"
+            data-i18n="howBadge">STEP-BY-STEP TUTORIAL</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="howTitle">How to Use Dorashin Userbot
+            (Free)</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="anime-card rounded-3xl p-5 reveal-on-scroll">
-            <div class="w-10 h-10 rounded-2xl bg-[#5865F2]/25 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-black mb-3">1</div>
+            <div
+              class="w-10 h-10 rounded-2xl bg-[#5865F2]/25 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-black mb-3">
+              1</div>
             <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step1Title">Login with Discord</h3>
-            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step1Desc">Mandatory OAuth2 login binds your free userbot slots and encrypted vault strictly to your Discord ID.</p>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step1Desc">Mandatory OAuth2 login binds your
+              free userbot slots and encrypted vault strictly to your Discord ID.</p>
           </div>
 
           <div class="anime-card-yellow rounded-3xl p-5 reveal-on-scroll">
-            <div class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center font-black mb-3">2</div>
-            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step2Title">Create Bot &amp; Paste Token/Cookie</h3>
-            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step2Desc">Click "+ New Bot", choose Discord Userbot (or Cookie Web), then paste your Token or Cookie into the AES-256-GCM Vault.</p>
+            <div
+              class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center font-black mb-3">
+              2</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step2Title">Create Bot &amp; Paste
+              Token/Cookie</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step2Desc">Click "+ New Bot", choose Discord
+              Userbot (or Cookie Web), then paste your Token or Cookie into the AES-256-GCM Vault.</p>
           </div>
 
           <div class="anime-card-indigo rounded-3xl p-5 reveal-on-scroll">
-            <div class="w-10 h-10 rounded-2xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-black mb-3">3</div>
-            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step3Title">Setup Presence, AFK or Schedule</h3>
-            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step3Desc">Pick Always-Online status, turn on AFK auto-reply, or add a Scheduled Message (Channel ID + interval every X hours).</p>
+            <div
+              class="w-10 h-10 rounded-2xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 flex items-center justify-center font-black mb-3">
+              3</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step3Title">Setup Presence, AFK or
+              Schedule</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step3Desc">Pick Always-Online status, turn on
+              AFK auto-reply, or add a Scheduled Message (Channel ID + interval every X hours).</p>
           </div>
 
           <div class="anime-card rounded-3xl p-5 reveal-on-scroll">
-            <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-black mb-3">4</div>
-            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step4Title">Press Start &amp; Monitor Live</h3>
-            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step4Desc">Click Start! Your userbot runs 24/7 on our Bun server and streams real-time logs to your dashboard.</p>
+            <div
+              class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center justify-center font-black mb-3">
+              4</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5" data-i18n="step4Title">Press Start &amp; Monitor Live
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="step4Desc">Click Start! Your userbot runs 24/7
+              on our Bun server and streams real-time logs to your dashboard.</p>
           </div>
         </div>
       </div>
@@ -420,8 +512,10 @@
     <section id="features" class="py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="featTitle">Security &amp; Automation Built-In</h2>
-          <p class="text-sm text-slate-400" data-i18n="featDesc">Engineered with Bun + TypeScript for speed, encryption, and safety guards.</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-3" data-i18n="featTitle">Security &amp;
+            Automation Built-In</h2>
+          <p class="text-sm text-slate-400" data-i18n="featDesc">Engineered with Bun + TypeScript for speed, encryption,
+            and safety guards.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -430,23 +524,29 @@
               <i data-lucide="lock" class="w-5 h-5"></i>
             </div>
             <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f1Title">AES-256-GCM Encrypted Vault</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f1Desc">Tokens &amp; cookies are encrypted before hitting SQLite and masked in every API response so plaintext secrets never leak.</p>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f1Desc">Tokens &amp; cookies are
+              encrypted before hitting SQLite and masked in every API response so plaintext secrets never leak.</p>
           </div>
 
           <div class="anime-card-yellow rounded-3xl p-6 reveal-on-scroll">
             <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4">
               <i data-lucide="shield-alert" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f2Title">Cooldown &amp; Rate-Limit Guard</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f2Desc">AFK cooldowns per user, request-per-minute caps, random jitter, and automatic circuit breaker protect your account from spam loops.</p>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f2Title">Cooldown &amp; Rate-Limit Guard
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f2Desc">AFK cooldowns per user,
+              request-per-minute caps, random jitter, and automatic circuit breaker protect your account from spam
+              loops.</p>
           </div>
 
           <div class="anime-card-indigo rounded-3xl p-6 reveal-on-scroll">
             <div class="w-11 h-11 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-4">
               <i data-lucide="terminal" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f3Title">Live SSE Terminal &amp; Webhooks</h3>
-            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f3Desc">Watch Gateway connections, AFK replies, and scheduled messages live in the console, plus get Discord Webhook alerts on expiry.</p>
+            <h3 class="text-base font-extrabold text-white mb-2" data-i18n="f3Title">Live SSE Terminal &amp; Webhooks
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="f3Desc">Watch Gateway connections,
+              AFK replies, and scheduled messages live in the console, plus get Discord Webhook alerts on expiry.</p>
           </div>
         </div>
       </div>
@@ -456,37 +556,52 @@
     <section id="faq" class="py-16 bg-slate-900/30 border-t-2 border-slate-800/80">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="faqTitle">Frequently Asked Questions 🍡</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="faqTitle">Frequently Asked Questions 🍡
+          </h2>
         </div>
 
         <div class="space-y-3">
           <div class="anime-card rounded-2xl overflow-hidden">
-            <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
+            <button onclick="toggleFaq(1)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
               <span data-i18n="faqQ1">Is Dorashin Userbot Cloud really free? Why is Discord login required?</span>
               <i id="faq-icon-1" data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform"></i>
             </button>
-            <div id="faq-ans-1" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3" data-i18n="faqA1">
-              Yes, it is 100% free! Mandatory Discord OAuth2 login ensures each user gets isolated slots and encrypted storage bound to their Discord ID, preventing abuse and unauthorized access.
+            <div id="faq-ans-1"
+              class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3"
+              data-i18n="faqA1">
+              Yes, it is 100% free! Mandatory Discord OAuth2 login ensures each user gets isolated slots and encrypted
+              storage bound to their Discord ID, preventing abuse and unauthorized access.
             </div>
           </div>
 
           <div class="anime-card rounded-2xl overflow-hidden">
-            <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
-              <span data-i18n="faqQ2">Can I use it just to keep my Discord status Always Online without sending messages?</span>
+            <button onclick="toggleFaq(2)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
+              <span data-i18n="faqQ2">Can I use it just to keep my Discord status Always Online without sending
+                messages?</span>
               <i id="faq-icon-2" data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform"></i>
             </button>
-            <div id="faq-ans-2" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3" data-i18n="faqA2">
-              Absolutely! Just leave AFK Auto-Reply OFF and don't add any schedules. Pick Online / Idle / DND + your custom status text and click Start — your account stays online 24/7 quietly.
+            <div id="faq-ans-2"
+              class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3"
+              data-i18n="faqA2">
+              Absolutely! Just leave AFK Auto-Reply OFF and don't add any schedules. Pick Online / Idle / DND + your
+              custom status text and click Start — your account stays online 24/7 quietly.
             </div>
           </div>
 
           <div class="anime-card rounded-2xl overflow-hidden">
-            <button onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
+            <button onclick="toggleFaq(3)"
+              class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-white">
               <span data-i18n="faqQ3">How do I send an automatic message every few hours to a Discord channel?</span>
               <i id="faq-icon-3" data-lucide="chevron-down" class="w-4 h-4 text-sky-400 transition-transform"></i>
             </button>
-            <div id="faq-ans-3" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3" data-i18n="faqA3">
-              Inside the Dashboard, open the Scheduled Tasks tab, select "Discord Channel Message", paste the target Channel ID (enable Developer Mode in Discord settings to copy ID), choose your interval (e.g. 120 minutes = 2 hours), type your message, and enable it!
+            <div id="faq-ans-3"
+              class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-400 border-t border-slate-800/80 pt-3"
+              data-i18n="faqA3">
+              Inside the Dashboard, open the Scheduled Tasks tab, select "Discord Channel Message", paste the target
+              Channel ID (enable Developer Mode in Discord settings to copy ID), choose your interval (e.g. 120 minutes
+              = 2 hours), type your message, and enable it!
             </div>
           </div>
         </div>
@@ -495,10 +610,13 @@
   </main>
 
   <footer class="border-t-2 border-slate-800 bg-slate-950/90 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <div class="flex items-center gap-2.5">
-        <img src="/assets/avatar.jpg" alt="Dorashin User Bot" class="w-7 h-7 rounded-lg object-cover border border-sky-400">
-        <span><strong class="text-white">Dorashin User Bot</strong> • <span class="text-sky-400">userbot.dorashin.my.id</span></span>
+        <img src="/assets/avatar.jpg" alt="Dorashin User Bot"
+          class="w-7 h-7 rounded-lg object-cover border border-sky-400">
+        <span><strong class="text-white">Dorashin User Bot</strong> • <span
+            class="text-sky-400">userbot.dorashin.my.id</span></span>
       </div>
       <div class="flex items-center gap-4">
         <a href="/login" class="hover:text-sky-400 transition">Login</a>
@@ -742,7 +860,7 @@
           document.getElementById('heroPrimaryText').setAttribute('data-i18n', 'heroCtaDashboard');
           setLanguage(currentLang);
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     function dismissPreloader() {
